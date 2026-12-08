@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Leen Shannak — The Road Ahead</title>
+  <meta name="description" content="Media, IT and web — a portfolio told like a film: the road so far, and the road ahead, from storytelling to building my own AI assistant." />
+  <meta name="theme-color" content="#0e0709" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%23f2a7c3' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23f2a7c3'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- ========== OPENING TITLES ========== -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="letterbox top"></div>
+    <div class="letterbox bottom"></div>
+    <div class="intro-stage">
+      <div class="leader"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="70"/><line x1="100" y1="0" x2="100" y2="200"/><line x1="0" y1="100" x2="200" y2="100"/><path class="sweep" d="M100 100 L100 12 A88 88 0 0 1 100 12 Z"/></svg><span id="leaderNum">3</span></div>
+      <p class="intro-presents"><span data-bind="studio">A Leen Shannak Production</span></p>
+      <h1 class="intro-title">The Road <em>Ahead</em></h1>
+    </div>
+    <button class="intro-skip" id="introSkip" type="button">Skip intro ›</button>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="#top" class="brand"><span class="brand-dot"></span><span data-bind="firstName">Leen</span></a>
+    <nav aria-label="Main">
+      <a href="#craft">Craft</a>
+      <a href="#road">The Plot</a>
+      <a href="#work">Filmography</a>
+      <a href="#awards">Awards</a>
+      <a href="#stills">Stills</a>
+      <a href="#credits">Credits</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" data-scene="hero">
+      <canvas id="stars" aria-hidden="true"></canvas>
+      <div class="hud" aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <defs>
+            <radialGradient id="core" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffe3ee" stop-opacity=".95"/>
+              <stop offset="40%" stop-color="#f2a7c3" stop-opacity=".35"/>
+              <stop offset="100%" stop-color="#f2a7c3" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="200" cy="200" r="70" fill="url(#core)" class="hud-core"/>
+          <g class="ring r1"><circle cx="200" cy="200" r="110" /></g>
+          <g class="ring r2"><circle cx="200" cy="200" r="140" /></g>
+          <g class="ring r3"><circle cx="200" cy="200" r="175" /></g>
+          <g class="ticks"></g>
+        </svg>
+      </div>
+
+      <div class="hero-inner">
+        <p class="eyebrow reveal"><span class="pulse"></span> Now showing · Media · IT · Web</p>
+        <h1 class="hero-title reveal">
+          <span class="line">Hi, I'm <em data-bind="firstName">Leen</em>.</span>
+          <span class="line">This is the film</span>
+          <span class="line">of the <span class="rose">future</span> I'm building.</span>
+        </h1>
+        <p class="hero-sub reveal" data-bind="tagline"></p>
+        <div class="hero-cta reveal">
+          <a href="#road" class="btn btn-primary">Roll the film <span aria-hidden="true">▶</span></a>
+          <a href="#credits" class="btn btn-ghost">Get in touch</a>
+        </div>
+      </div>
+
+      <div class="hero-meta reveal">
+        <div><span class="mono">Starring</span><strong data-bind="fullName">Leen Shannak</strong></div>
+        <div><span class="mono">Filmed in</span><strong data-bind="location">Jordan</strong></div>
+        <div><span class="mono">Studio</span><strong data-bind="study">HTU</strong></div>
+        <div><span class="mono">Next release</span><strong>StockNest</strong></div>
+      </div>
+    </section>
+
+    <!-- CRAFT -->
+    <section id="craft" class="section" data-scene="craft">
+      <div class="section-head reveal">
+        <span class="kicker mono">Scene 01 — The Craft</span>
+        <h2>Three disciplines, <em>one way of seeing.</em></h2>
+        <p>I work where storytelling meets systems. Media taught me how people feel; IT taught me how things work; the web is where both meet.</p>
+      </div>
+      <div class="craft-grid" id="craftGrid"></div>
+    </section>
+
+    <!-- ROAD -->
+    <section id="road" class="section road-section" data-scene="road">
+      <div class="section-head reveal">
+        <span class="kicker mono">Scene 02 — The Plot</span>
+        <h2>A roadmap of <em>life goals.</em></h2>
+        <p>Every milestone, the ones I've reached and the ones still on the horizon. Scroll, and the road draws itself.</p>
+        <ul class="legend">
+          <li><span class="dot done"></span>Reached</li>
+          <li><span class="dot now"></span>In production</li>
+          <li><span class="dot next"></span>Coming soon</li>
+        </ul>
+      </div>
+      <div class="road" id="road-wrap">
+        <svg class="road-svg" id="roadSvg" aria-hidden="true">
+          <defs>
+            <linearGradient id="roadGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000">
+              <stop offset="0%" stop-color="#e9c9a8"/>
+              <stop offset="55%" stop-color="#f2a7c3"/>
+              <stop offset="100%" stop-color="#c9b6ff"/>
+            </linearGradient>
+          </defs>
+          <path id="roadGhost" class="road-ghost"/>
+          <path id="roadPath" class="road-path"/>
+        </svg>
+        <ol class="milestones" id="milestones"></ol>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work" class="section" data-scene="work">
+      <div class="section-head reveal">
+        <span class="kicker mono">Scene 03 — Filmography</span>
+        <h2>Featured <em>productions.</em></h2>
+      </div>
+      <div class="work-grid" id="workGrid"></div>
+    </section>
+
+    <!-- SCREENING ROOM -->
+    <section id="screening" class="section screening" data-scene="screening">
+      <div class="section-head reveal">
+        <span class="kicker mono">Scene 04 — The Screening Room</span>
+        <h2>Reels, edits &amp; <em>AI-generated films.</em></h2>
+        <p>Motion work and generated videos. Press play.</p>
+      </div>
+      <div class="filmstrip reveal"><div class="reel-grid" id="reelGrid"></div></div>
+    </section>
+
+    <!-- AWARDS -->
+    <section id="awards" class="section awards-section" data-scene="awards">
+      <div class="section-head reveal">
+        <span class="kicker mono">Scene 05 — Awards &amp; Honors</span>
+        <h2>Certificates, <em>and the moments behind them.</em></h2>
+        <p>Swipe the photo stacks to flip through each night. Tap any certificate or photo to see it full size.</p>
+      </div>
+      <div class="awards" id="awardsList"></div>
+    </section>
+
+    <!-- STILLS -->
+    <section id="stills" class="section" data-scene="stills">
+      <div class="section-head reveal">
+        <span class="kicker mono">Scene 06 — Stills</span>
+        <h2>Frames from <em>the set.</em></h2>
+        <p>Photos from events, shoots and everything in between.</p>
+      </div>
+      <div class="stills" id="stillsGrid"></div>
+    </section>
+
+    <!-- GITHUB -->
+    <section id="source" class="section" data-scene="source">
+      <div class="section-head reveal">
+        <span class="kicker mono">Scene 07 — Behind the Scenes</span>
+        <h2>The source code, <em>straight from GitHub.</em></h2>
+        <p id="ghSummary">Live from my GitHub profile.</p>
+      </div>
+      <div class="repo-grid" id="repoGrid"></div>
+      <div class="center reveal"><a class="btn btn-ghost" id="ghLink" href="#" target="_blank" rel="noopener">See everything on GitHub ↗</a></div>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="manifesto reveal" data-scene="quote">
+      <p>“The best way to predict the future is to <em>build it</em>, one scene at a time.”</p>
+    </section>
+
+    <!-- CREDITS -->
+    <section id="credits" class="section credits" data-scene="credits">
+      <span class="kicker mono reveal">End Credits</span>
+      <h2 class="reveal">Let's make the <em>sequel</em> together.</h2>
+      <p class="reveal">Open to media projects, websites, internships, and anyone who wants to talk about AI assistants at 2am.</p>
+      <div class="roll reveal" id="roll"></div>
+      <div class="socials reveal" id="socials"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> <span data-bind="fullName">Leen Shannak</span>. No AI assistants were harmed in the making of this film. Yet.</span>
+    <a href="#top" class="mono">Rewind ↑</a>
+  </footer>
+
+  <!-- ========== LIGHTBOX ========== -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="lb-close" id="lbClose" type="button" aria-label="Close">×</button>
+    <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous">‹</button>
+    <figure class="lb-figure"><img id="lbImg" alt="" /><figcaption id="lbCap"></figcaption></figure>
+    <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next">›</button>
+  </div>
+
+  <!-- ========== NARRATOR ========== -->
+  <aside class="narrator" id="narrator" aria-live="polite">
+    <div class="bubble" id="bubble">
+      <button class="bubble-close" id="bubbleClose" type="button" aria-label="Hide narrator">×</button>
+      <span class="bubble-name mono" data-bind="firstName">Leen</span>
+      <p id="bubbleText"></p>
+      <span class="bubble-hint mono">tap me for more</span>
+    </div>
+    <button class="character pose-wave" id="character" type="button" aria-label="Talk to Leen">
+      <!-- Mini Leen — from the leen-buddy app, now with rings -->
+      <svg viewBox="384 84 140 252" class="leen-svg" aria-hidden="true">
+        <defs>
+          <g id="ring"><ellipse cx="0" cy="0" rx="7" ry="2.6" fill="none" stroke="#F2D58E" stroke-width="2.8"/><circle cx="0" cy="-3.4" r="3.4" fill="#FF7FB0" stroke="#FFE6F0" stroke-width="1"/><circle cx="-1" cy="-4.4" r="1" fill="#fff"/></g>
+        </defs>
+        <g class="legs">
+          <g class="leg leg-l"><path d="M446 266 L468 266 L468 326 L438 326 Z" fill="#24345E"/><line x1="456" y1="272" x2="453" y2="324" stroke="#3A4C7A" stroke-width="1.5"/><rect x="434" y="320" width="36" height="12" rx="6" fill="#F7F5F0" stroke="#C9C2B8"/></g>
+          <g class="leg leg-r"><path d="M472 266 L494 266 L502 326 L472 326 Z" fill="#24345E"/><line x1="484" y1="272" x2="487" y2="324" stroke="#3A4C7A" stroke-width="1.5"/><rect x="470" y="320" width="36" height="12" rx="6" fill="#F7F5F0" stroke="#C9C2B8"/></g>
+        </g>
+        <g class="upper">
+          <rect x="463" y="184" width="15" height="26" fill="#E8BE9E"/>
+          <path d="M444 206 Q470 198 496 206 L500 272 L440 272 Z" fill="#F7F5F0" stroke="#DDD6CC"/>
+          <path d="M444 208 L470 244 L496 208 L500 276 L440 276 Z" fill="#1F1B1B"/>
+          <circle cx="470" cy="256" r="2" fill="#5A5A5A"/><circle cx="470" cy="267" r="2" fill="#5A5A5A"/>
+          <path d="M460 204 L470 220 L480 204 L470 210 Z" fill="#F7F5F0" stroke="#DDD6CC"/>
+          <path d="M465 210 Q470 222 475 210" fill="none" stroke="#D4A54A"/>
+          <circle cx="470" cy="223" r="2.5" fill="#D4A54A"/>
+          <g class="head">
+            <g fill="#3B2A24"><ellipse cx="470" cy="134" rx="30" ry="30"/><circle cx="450" cy="114" r="11"/><circle cx="464" cy="107" r="11"/><circle cx="478" cy="107" r="11"/><circle cx="491" cy="114" r="11"/><circle cx="443" cy="128" r="10"/><circle cx="498" cy="128" r="10"/><circle cx="442" cy="143" r="10"/><circle cx="499" cy="143" r="10"/><circle cx="445" cy="158" r="9"/><circle cx="496" cy="158" r="9"/><circle cx="452" cy="168" r="7"/><circle cx="489" cy="168" r="7"/></g>
+            <g fill="none" stroke="#5E4438" stroke-width="2" stroke-linecap="round"><path d="M447 118 Q451 112 456 116"/><path d="M474 105 Q479 101 484 106"/><path d="M495 136 Q500 132 503 138"/><path d="M439 148 Q443 144 447 149"/><path d="M493 162 Q497 158 500 163"/></g>
+            <ellipse cx="471" cy="144" rx="20" ry="24" fill="#E8BE9E"/>
+            <g fill="#3B2A24"><circle cx="458" cy="122" r="7"/><circle cx="470" cy="119" r="8"/><circle cx="483" cy="122" r="7"/></g>
+            <circle cx="491" cy="156" r="2.5" fill="#D4A54A"/>
+            <ellipse cx="458" cy="151" rx="4" ry="2.4" fill="#F4A3BE" opacity=".55"/><ellipse cx="485" cy="151" rx="4" ry="2.4" fill="#F4A3BE" opacity=".55"/>
+            <g class="blink"><ellipse cx="483" cy="139" rx="5.8" ry="4.8" fill="#fff"/><circle cx="483" cy="139.3" r="4" fill="#3FA866" stroke="#1F5C38" stroke-width=".8"/><circle cx="483" cy="139.3" r="1.7" fill="#14251B"/><circle cx="484.4" cy="137.8" r="1.1" fill="#fff"/><path d="M477 137 Q483 132.4 489 137" fill="none" stroke="#2E2522" stroke-width="1.5" stroke-linecap="round"/></g>
+            <g class="blink"><ellipse cx="461" cy="139" rx="5.8" ry="4.8" fill="#fff"/><circle cx="461" cy="139.3" r="4" fill="#3FA866" stroke="#1F5C38" stroke-width=".8"/><circle cx="461" cy="139.3" r="1.7" fill="#14251B"/><circle cx="462.4" cy="137.8" r="1.1" fill="#fff"/><path d="M455 137 Q461 132.4 467 137" fill="none" stroke="#2E2522" stroke-width="1.5" stroke-linecap="round"/></g>
+            <path d="M478 128 Q483.5 124.5 489 128" fill="none" stroke="#2E2522" stroke-width="2" stroke-linecap="round"/>
+            <path d="M455 128 Q460.5 124.5 466 128" fill="none" stroke="#2E2522" stroke-width="2" stroke-linecap="round"/>
+            <path class="smile" d="M463 158 Q471 163 479 158" fill="none" stroke="#B5524A" stroke-width="2" stroke-linecap="round"/>
+            <ellipse class="mouth-open" cx="471" cy="160" rx="5" ry="4.5" fill="#7A2E2A" stroke="#B5524A" stroke-width="1.5"/>
+          </g>
+          <!-- camera on strap (idle + wave) -->
+          <g class="strap-cam">
+            <path d="M458 204 L458 232 M482 204 L482 232" fill="none" stroke="#1F1B1B" stroke-width="2"/>
+            <rect x="452" y="230" width="36" height="24" rx="5" fill="#1F1B1B"/><rect x="476" y="225" width="8" height="6" rx="2" fill="#1F1B1B"/>
+            <circle cx="466" cy="242" r="8" fill="#4A4A4A" stroke="#9A9590" stroke-width="2"/><circle cx="466" cy="242" r="3" fill="#F48FB8"/>
+          </g>
+          <!-- left arm down (idle + wave) -->
+          <g class="arm-l-down">
+            <line x1="447" y1="214" x2="434" y2="254" stroke="#DDD6CC" stroke-width="15" stroke-linecap="round"/><line x1="447" y1="214" x2="434" y2="254" stroke="#F7F5F0" stroke-width="12" stroke-linecap="round"/>
+            <circle cx="434" cy="262" r="7" fill="#E8BE9E"/><use href="#ring" x="433" y="265"/>
+          </g>
+          <!-- right arm: down (idle) -->
+          <g class="arm-r-down">
+            <line x1="493" y1="214" x2="506" y2="254" stroke="#DDD6CC" stroke-width="15" stroke-linecap="round"/><line x1="493" y1="214" x2="506" y2="254" stroke="#F7F5F0" stroke-width="12" stroke-linecap="round"/>
+            <circle cx="506" cy="262" r="7" fill="#E8BE9E"/><use href="#ring" x="507" y="265"/>
+          </g>
+          <!-- right arm: waving -->
+          <g class="arm-r-wave">
+            <line x1="493" y1="214" x2="512" y2="178" stroke="#DDD6CC" stroke-width="15" stroke-linecap="round"/><line x1="493" y1="214" x2="512" y2="178" stroke="#F7F5F0" stroke-width="12" stroke-linecap="round"/>
+            <circle cx="514" cy="170" r="7.5" fill="#E8BE9E"/><use href="#ring" x="514" y="174"/>
+          </g>
+          <!-- photo pose -->
+          <g class="photo">
+            <line x1="448" y1="216" x2="440" y2="196" stroke="#DDD6CC" stroke-width="15" stroke-linecap="round"/><line x1="448" y1="216" x2="440" y2="196" stroke="#F7F5F0" stroke-width="12" stroke-linecap="round"/>
+            <line x1="492" y1="216" x2="476" y2="198" stroke="#DDD6CC" stroke-width="15" stroke-linecap="round"/><line x1="492" y1="216" x2="476" y2="198" stroke="#F7F5F0" stroke-width="12" stroke-linecap="round"/>
+            <g transform="translate(0 28)">
+              <rect x="432" y="126" width="42" height="28" rx="6" fill="#1F1B1B"/><rect x="460" y="120" width="10" height="7" rx="2" fill="#1F1B1B"/>
+              <circle cx="446" cy="140" r="9" fill="#4A4A4A" stroke="#9A9590" stroke-width="2"/><circle cx="446" cy="140" r="3.5" fill="#F48FB8"/>
+              <circle cx="438" cy="160" r="7" fill="#E8BE9E"/><use href="#ring" x="438" y="163"/>
+              <circle cx="474" cy="162" r="7" fill="#E8BE9E"/><use href="#ring" x="474" y="165"/>
+              <g class="flash"><circle cx="422" cy="134" r="13" fill="#FFF4C8"/><g stroke="#F48FB8" stroke-width="3" stroke-linecap="round"><line x1="404" y1="134" x2="392" y2="134"/><line x1="410" y1="120" x2="400" y2="112"/><line x1="410" y1="148" x2="400" y2="156"/></g></g>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </button>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
