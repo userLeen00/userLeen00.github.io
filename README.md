@@ -1,28 +1,36 @@
 # The Road Ahead — Portfolio
 
-A portfolio drawn as a roadmap of life goals: media, IT and web, StockNest, and on the horizon, a personal AI assistant.
+Leen Shannak's portfolio: media on one side, computer science on the other, and one road through both. Live at https://userleen00.github.io
+
+![The opening screen](docs/screenshot.jpg)
 
 Plain HTML, CSS and JavaScript. No build step and no dependencies.
 
+## The files
+
+| File | What it is |
+| --- | --- |
+| `content.js` | **Edit this one.** Every word, photo, date, name and link |
+| `index.html`, `script.js` | The main page |
+| `htumun.html`, `mun.js` | The HTUMUN page |
+| `core.js` | Shared by both pages: photo viewer, reveal on scroll |
+| `assets/photo-sizes.js` | Width ÷ height of each photo. Optional for new photos |
+
 ## Edit your content
 
-Everything on the page comes from the `PROFILE` object at the top of [`script.js`](script.js):
+Everything comes from the `PROFILE` object in [`content.js`](content.js):
 
 | Field | What it controls |
 | --- | --- |
-| `firstName`, `location`, `study`, `tagline` | Hero text |
-| `craft` | The three discipline cards (Media, IT, Web) |
-| `road` | Roadmap milestones. `status` is `"done"`, `"now"` or `"next"`; `progress` is 0–100 |
-| `work` | Project cards. Set `link` to a real URL; `wide: true` makes a card full width |
-| `socials` | Contact buttons. Replace the placeholder URLs with your own |
-| `narrator` | What Mini Leen says in each scene (first line on arrival, next lines when tapped) |
-| `reels` | Screening Room videos (see below) |
-| `awards` | Awards & Honors: certificate, story, crew and a swipeable photo deck (see below) |
-| `stills` | Extra photos for the Stills gallery (see below) |
-| `credits` | The end-credits roll |
-| `github` | GitHub username; repos load live from it (hide some with `HIDE_REPOS`) |
-
-Add or remove milestones freely; the road redraws itself around them.
+| `firstName`, `location`, `study`, `tagline` | Opening screen |
+| `camera` | `roll` is the list of photos that shuffle, `every` is the number of seconds |
+| `worlds` | The two big panels, Media and IT, Web & Software |
+| `road` | The road. `kind` is `"media"` (pink) or `"tech"` (lilac); `pics` appear beside the card, or write a `note` |
+| `work` | Project cards. `shots` are the screenshots |
+| `reels` | Screening room videos. `feature: true` makes one big |
+| `awards` | Every event: certificate, story, people and photos. The album, the stills and the HTUMUN page all read from here, in this order |
+| `narrator` | What Mini Leen says |
+| `credits`, `socials` | The end of the page |
 
 ## Add your videos
 
@@ -98,8 +106,8 @@ then visit http://localhost:8000.
 
 ## My camera and photo album
 
-- The camera prints the photos listed in `camera.roll`, and `camera.portrait` is the photo on the opening screen (both near the top of `script.js`).
+- The camera prints the photos listed in `camera.roll`, and `camera.portrait` is the photo on the opening screen (both near the top of `content.js`).
 - Write the story on the back of any photo by adding `note: "..."` to it.
 - `stamp` on an award is the orange date on its photos. Add `date: "18 SEP 2026"` to one photo to change only that one.
-- The album makes one page per award by itself, using its first four photos.
-- After changing `styles.css` or `script.js`, change the `?v=` number in `index.html` so visitors get the new version right away.
+- The album makes one page per event by itself. The certificate always comes first.
+- After changing `styles.css` or any `.js` file, change the `?v=` number in `index.html` so visitors get the new version right away.

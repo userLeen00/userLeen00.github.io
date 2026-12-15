@@ -4,12 +4,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Leen Shannak — The Road Ahead</title>
-  <meta name="description" content="Media, IT and web — a portfolio told like a film: the road so far, and the road ahead, from storytelling to building my own AI assistant." />
+  <meta name="description" content="I film, I edit, I study computer science at HTU, and I'm building my own JARVIS. This is my real road, told like a film." />
+  <meta property="og:title" content="Leen Shannak — The Road Ahead" />
+  <meta property="og:description" content="Media and computer science, told like a film." />
+  <meta property="og:image" content="https://userleen00.github.io/assets/awards/htumun-25/photo-1.jpg" />
   <meta name="theme-color" content="#0e0709" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&family=Caveat:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261215" />
+  <link rel="stylesheet" href="styles.css?v=20261216" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%23f2a7c3' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23f2a7c3'/%3E%3C/svg%3E" />
 </head>
 <body>
@@ -34,12 +37,12 @@
     <a href="#top" class="brand"><span class="brand-dot"></span><span data-bind="firstName">Leen</span></a>
     <nav aria-label="Main">
       <a href="#camera">Camera</a>
-      <a href="#craft">Craft</a>
-      <a href="#road">The Plot</a>
-      <a href="#work">Filmography</a>
+      <a href="#worlds-section">Two worlds</a>
+      <a href="#road">My road</a>
+      <a href="#mun">HTUMUN</a>
+      <a href="#work">Projects</a>
       <a href="#awards">Awards</a>
-      <a href="#stills">Stills</a>
-      <a href="#credits">Credits</a>
+      <a href="#credits">Say hi</a>
     </nav>
   </header>
 
@@ -67,11 +70,11 @@
       <figure class="hero-photo reveal" id="heroPhoto"></figure>
 
       <div class="hero-inner">
-        <p class="eyebrow reveal"><span class="pulse"></span> Now showing · Media · IT · Web</p>
+        <p class="eyebrow reveal"><span class="pulse"></span> Now showing · Media &amp; computer science</p>
         <h1 class="hero-title reveal">
           <span class="line">Hi, I'm <em data-bind="firstName">Leen</em>.</span>
-          <span class="line">This is the film</span>
-          <span class="line">of the <span class="rose">future</span> I'm building.</span>
+          <span class="line">I film things.</span>
+          <span class="line">I also <span class="rose">build</span> them.</span>
         </h1>
         <p class="hero-sub reveal" data-bind="tagline"></p>
         <div class="hero-cta reveal">
@@ -84,7 +87,7 @@
         <div><span class="mono">Starring</span><strong data-bind="fullName">Leen Shannak</strong></div>
         <div><span class="mono">Filmed in</span><strong data-bind="location">Jordan</strong></div>
         <div><span class="mono">Studio</span><strong data-bind="study">HTU</strong></div>
-        <div><span class="mono">Next release</span><strong>StockNest</strong></div>
+        <div><span class="mono">Now building</span><strong>JARVIS</strong></div>
       </div>
     </section>
 
@@ -92,13 +95,12 @@
     <section id="camera" class="section camera-section" data-scene="camera">
       <div class="cam-grid">
         <div class="cam-text reveal">
-          <span class="kicker mono">Opening shot — My camera</span>
           <h2>I really love <em>cameras.</em></h2>
-          <p>At almost every event on this page, I was the one shooting, filming or editing. So instead of telling you about me, let me show you.</p>
+          <p>At almost every event on this page, I was the one shooting, filming or editing. So here I am for once, with the people I got to do it with.</p>
           <ol class="cam-steps">
-            <li>Press the shutter</li>
-            <li>Wait for the photo to develop</li>
-            <li>Flip it: the date and the story are on the back</li>
+            <li>The photos change by themselves</li>
+            <li>Press the shutter to print one</li>
+            <li>Tap it: the date and the story are on the back</li>
           </ol>
         </div>
         <div class="cam-stage">
@@ -125,7 +127,7 @@
             <span class="cam-count" id="camCount" aria-hidden="true">12</span>
           </button>
           <div class="print-slot" id="printSlot"><button type="button" class="print" id="print" aria-pressed="false" aria-label="Photo"></button></div>
-          <a class="print-link" id="printLink" href="#awards" hidden>Read the full story →</a>
+          <div class="print-foot"><button type="button" class="cam-pause" id="camPause">❚❚ Pause</button><a class="print-link" id="printLink" href="#awards" hidden>Read the full story →</a></div>
         </div>
       </div>
 
@@ -147,26 +149,24 @@
     </section>
 
     <!-- CRAFT -->
-    <section id="craft" class="section" data-scene="craft">
+    <section id="worlds-section" class="section worlds-section" data-scene="craft">
       <div class="section-head reveal">
-        <span class="kicker mono">Scene 01 — The Craft</span>
-        <h2>Three disciplines, <em>one way of seeing.</em></h2>
-        <p>I work where storytelling meets systems. Media taught me how people feel; IT taught me how things work; the web is where both meet.</p>
+        <h2>Media or tech? <em>Both, please.</em></h2>
+        <p>Half of my week is cameras and timelines. The other half is code, cables and robots. I stopped trying to choose.</p>
       </div>
-      <div class="craft-grid" id="craftGrid"></div>
+      <div class="worlds" id="worlds"></div>
     </section>
 
     <!-- ROAD -->
     <section id="road" class="section road-section" data-scene="road">
       <div class="section-head reveal">
-        <span class="kicker mono">Scene 02 — The Plot</span>
-        <h2>A roadmap of <em>life goals.</em></h2>
-        <p>Every milestone, the ones I've reached and the ones still on the horizon. Scroll, and the road draws itself.</p>
-        <ul class="legend">
-          <li><span class="dot done"></span>Reached</li>
-          <li><span class="dot now"></span>In production</li>
-          <li><span class="dot next"></span>Coming soon</li>
-        </ul>
+        <h2>My road <em>so far.</em></h2>
+        <p>Every competition, project and certificate, in the order I lived them. Keep scrolling, the photos come out as you go.</p>
+        <div class="road-filter" id="roadFilter" role="group" aria-label="Show on the road">
+          <button type="button" data-kind="all" aria-pressed="true">Everything</button>
+          <button type="button" data-kind="media" aria-pressed="false"><span class="dot media"></span>Media</button>
+          <button type="button" data-kind="tech" aria-pressed="false"><span class="dot tech"></span>IT &amp; software</button>
+        </div>
       </div>
       <div class="road" id="road-wrap">
         <svg class="road-svg" id="roadSvg" aria-hidden="true">
@@ -185,10 +185,25 @@
     </section>
 
     <!-- WORK -->
+    <!-- HTUMUN: a door to its own page -->
+    <section id="mun" class="section mun-section" data-scene="mun">
+      <a class="mun-door reveal" href="htumun.html">
+        <span class="mun-fan" id="munFan" aria-hidden="true"></span>
+        <span class="mun-text">
+          <span class="mun-line">It started with one media badge</span>
+          <span class="mun-title">HTUMUN</span>
+          <span class="mun-copy">In HTUMUN ’25 I was a media member, at my very first MUN. In 2026 I came back as Deputy Head of Media. It has its own page, because it deserves one.</span>
+          <span class="mun-count" id="munCount"></span>
+          <span class="btn btn-primary">Open the whole story <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
+    </section>
+
+    <!-- WORK -->
     <section id="work" class="section" data-scene="work">
       <div class="section-head reveal">
-        <span class="kicker mono">Scene 03 — Filmography</span>
-        <h2>Featured <em>productions.</em></h2>
+        <h2>Things I <em>built.</em></h2>
+        <p>Real screens from real projects. Tap any of them to see it big.</p>
       </div>
       <div class="work-grid" id="workGrid"></div>
     </section>
@@ -196,9 +211,8 @@
     <!-- SCREENING ROOM -->
     <section id="screening" class="section screening" data-scene="screening">
       <div class="section-head reveal">
-        <span class="kicker mono">Scene 04 — The Screening Room</span>
-        <h2>Reels, edits &amp; <em>AI-generated films.</em></h2>
-        <p>Motion work and generated videos. Press play.</p>
+        <h2>The <em>screening room.</em></h2>
+        <p>Videos I filmed, edited or made with my team. Sound on.</p>
       </div>
       <div class="filmstrip reveal"><div class="reel-grid" id="reelGrid"></div></div>
     </section>
@@ -206,27 +220,25 @@
     <!-- AWARDS -->
     <section id="awards" class="section awards-section" data-scene="awards">
       <div class="section-head reveal">
-        <span class="kicker mono">Scene 05 — Awards &amp; Honors</span>
         <h2>Certificates, <em>and the moments behind them.</em></h2>
-        <p>Swipe the photo stacks to flip through each night. Tap any certificate or photo to see it full size.</p>
+        <p>Swipe the photo stacks to flip through them. Tap a certificate to read it properly.</p>
       </div>
       <div class="awards" id="awardsList"></div>
+      <div class="center"><button type="button" class="btn btn-ghost" id="awardsMore" aria-controls="awardsList" aria-expanded="false"></button></div>
     </section>
 
     <!-- STILLS -->
-    <section id="stills" class="section" data-scene="stills">
-      <div class="section-head reveal">
-        <span class="kicker mono">Scene 06 — Stills</span>
-        <h2>Frames from <em>the set.</em></h2>
-        <p>Photos from events, shoots and everything in between.</p>
+    <section id="stills" class="stills-section" data-scene="stills">
+      <div class="stills-head reveal">
+        <div><h2>Frames from <em>the set.</em></h2><p>Everything that didn't fit in the album. Scroll it sideways.</p></div>
+        <div class="deck-ui"><button type="button" id="stillsPrev" aria-label="Scroll photos back">‹</button><button type="button" id="stillsNext" aria-label="Scroll photos forward">›</button></div>
       </div>
-      <div class="stills" id="stillsGrid"></div>
+      <div class="strip" id="stillsStrip" tabindex="0" role="region" aria-label="Photos from the set, scroll sideways"></div>
     </section>
 
     <!-- GITHUB -->
     <section id="source" class="section" data-scene="source">
       <div class="section-head reveal">
-        <span class="kicker mono">Scene 07 — Behind the Scenes</span>
         <h2>The source code, <em>straight from GitHub.</em></h2>
         <p id="ghSummary">Live from my GitHub profile.</p>
       </div>
@@ -236,21 +248,20 @@
 
     <!-- QUOTE -->
     <section class="manifesto reveal" data-scene="quote">
-      <p>“The best way to predict the future is to <em>build it</em>, one scene at a time.”</p>
+      <p>I love the moment when it finally works. <em>The shot, the code, the robot.</em> It is the same feeling.</p>
     </section>
 
     <!-- CREDITS -->
     <section id="credits" class="section credits" data-scene="credits">
-      <span class="kicker mono reveal">End Credits</span>
       <h2 class="reveal">Let's make the <em>sequel</em> together.</h2>
-      <p class="reveal">Open to media projects, websites, internships, and anyone who wants to talk about AI assistants at 2am.</p>
+      <p class="reveal">I'm open to media work, websites and internships. Or just come and talk to me about robots.</p>
       <div class="roll reveal" id="roll"></div>
       <div class="socials reveal" id="socials"></div>
     </section>
   </main>
 
   <footer class="footer">
-    <span>© <span id="year"></span> <span data-bind="fullName">Leen Shannak</span>. No AI assistants were harmed in the making of this film. Yet.</span>
+    <span>© <span data-year></span> <span data-bind="fullName">Leen Shannak</span>. Made with a camera and a lot of tabs open.</span>
     <a href="#top" class="mono">Rewind ↑</a>
   </footer>
 
@@ -340,6 +351,9 @@
     </button>
   </aside>
 
-  <script src="script.js?v=20261215"></script>
+  <script src="assets/photo-sizes.js?v=20261216"></script>
+  <script src="content.js?v=20261216"></script>
+  <script src="core.js?v=20261216"></script>
+  <script src="script.js?v=20261216"></script>
 </body>
 </html>

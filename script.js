@@ -1,477 +1,110 @@
-/* =========================================================
-   ✏️  EDIT YOUR CONTENT HERE — the whole page is generated
-   from this one object.
-   status: "done" (reached) | "now" (in production) | "next" (coming soon)
-   ========================================================= */
-const PROFILE = {
-  firstName: "Leen",
-  fullName: "Leen Shannak",
-  studio: "A Leen Shannak Production",
-  location: "Jordan",
-  study: "HTU",
-  github: "userLeen00", // repos load live from this account
-  tagline:
-    "I'm the one with the camera. I photograph, film and edit, I study IT at HTU, and I'm building my way to an AI assistant of my own. This is my road so far, and the road ahead.",
-
-  /* Mini Leen's lines, per scene. She speaks the first line when you
-     arrive at a scene; tapping her plays the next one. */
-  narrator: {
-    hero: ["Hi! I'm Mini Leen, your guide for tonight's screening. Scroll down and I'll walk you through it.", "Psst, the rings are new. Every chapter of this road earned one."],
-    camera: ["This is my favourite part. Press the shutter! 📸", "Tap the photo to flip it. There's a date and a story on the back.", "The album is down there too. One page for every event."],
-    craft: ["Three crafts: media, IT and web. I never could pick just one.", "Media taught me how people feel. IT taught me how things actually work."],
-    road: ["This is the plot. Gold is what I've reached, pink is what I'm filming right now, lilac is still a dream.", "Keep scrolling. The road draws itself as you go.", "Spoiler: the ending involves building my own JARVIS."],
-    work: ["The filmography. StockNest is the big one in production right now.", "Every project here started as a 'what if'."],
-    screening: ["Welcome to the screening room! These are my reels and AI-generated films.", "Grab popcorn. 🍿"],
-    awards: ["Awards night! Swipe the photos to see how each one happened.", "Best Recap was my favourite. Media and me, a winning team. 🏆", "172 volunteering hours in one year. Worth every minute. 💗", "International Week, MUN, MicroMouse, SUMO… busy fall!", "I film a robot called DeathRoll. Yes, it fights. 🤖"],
-    stills: ["Stills from the set. Tap any photo to see it big.", "I'm usually the one behind the camera, so these are rare!"],
-    source: ["Behind the scenes, this is my real GitHub, loaded live.", "Robots, salons, bakeries, health data... I build a bit of everything."],
-    quote: ["That's the whole philosophy, really."],
-    credits: ["Roll credits! Want to be in the sequel? Say hi below.", "Thanks for watching. 💗"],
-  },
-
-  /* 📷 The camera near the top. Each press of the shutter prints the next photo
-     in "roll" (use any photo that is already in an award below). "portrait" is
-     the photo of you on the opening screen. */
-  camera: {
-    portrait: { src: "assets/awards/htumun/photo-7.jpg", date: "26–28 SEP 2026", caption: "me, camera always on", focus: "62% 70%" },
-    roll: [
-      "assets/awards/htumun/photo-12.jpg",
-      "assets/awards/sumo/photo-1.jpg",
-      "assets/awards/volunteering/photo-1.jpg",
-      "assets/awards/media/photo-3.jpg",
-      "assets/awards/international-week/photo-2.jpg",
-      "assets/awards/htumun/photo-7.jpg",
-      "assets/awards/deathroll/photo-2.jpg",
-      "assets/awards/micromouse/photo-4.jpg",
-      "assets/awards/htumun/photo-5.jpg",
-      "assets/awards/media/photo-2.jpg",
-      "assets/awards/sumo/photo-7.jpg",
-      "assets/awards/volunteering/photo-3.jpg",
-    ],
-  },
-
-  craft: [
-    { title: "Media", icon: "camera", text: "Visual storytelling across photo, video, brand and AI-generated film. Content people stop scrolling for, and identities that feel like someone.", chips: ["Photography", "Video editing", "AI video", "Brand identity", "Social strategy"] },
-    { title: "IT", icon: "chip", text: "How machines think underneath: operating systems, processes, memory and networks. The foundation that makes everything else possible.", chips: ["Operating systems", "Cisco networking", "Packet Tracer", "Linux", "Hardware"] },
-    { title: "Web & Software", icon: "globe", text: "Where design and logic meet. Websites and systems that look considered and work hard, from front-end to database.", chips: ["HTML / CSS / JS", "PHP", "Java", "SQL", "Python"] },
-  ],
-
-  road: [
-    { when: "Act I", title: "The Spark", era: "Falling for media", status: "done", progress: 100, text: "Picked up a camera and never put it down. Learned that every frame is a decision, and every story has a structure.", tags: ["Photography", "Storytelling"] },
-    { when: "Act I", title: "A Visual Voice", era: "Media expertise", status: "done", progress: 100, text: "Brand identities, social content and edits for real accounts and events, then winning HTU Media's Best Recap competition and leading media for HTUMUN ’26.", tags: ["Branding", "Video", "Award winner"] },
-    { when: "Act II", title: "Learning to Build", era: "Software foundations", status: "done", progress: 100, text: "Java apps like CakeShop, data structures, a C records manager and a bakery SQL database. Logic, one program at a time.", tags: ["Java", "C", "SQL"] },
-    { when: "Act II", title: "Websites that Work", era: "Design meets code", status: "done", progress: 100, text: "A full gym website built from scratch in PHP, with coaches, courses, timetables and loyalty points. Then the StyleUp salon system.", tags: ["PHP", "Web design", "Systems"] },
-    { when: "Act II", title: "Into the Machine", era: "IT & networks at HTU", status: "now", progress: 65, text: "OS internals, CPU scheduling, memory management, IPC, and Cisco networks in Packet Tracer. Understanding the engine before driving it.", tags: ["OS", "Networking", "Cisco"] },
-    { when: "Act III", title: "Machines that Sense", era: "Robots & intelligence", status: "now", progress: 45, text: "A Micromouse robot that solves mazes, and stress detection from wearable signals with machine learning. The first pieces of an assistant.", tags: ["Robotics", "Python", "ML"] },
-    { when: "In production", title: "StockNest", era: "An inventory system that thinks ahead", status: "now", progress: 40, text: "Inventory and stock management with real-time levels, low-stock alerts, supplier tracking and reports, so small businesses never run out of what matters.", tags: ["Full-stack", "Database", "Dashboard"] },
-    { when: "Coming soon", title: "Media × Tech Studio", era: "Where both worlds merge", status: "next", progress: 10, text: "A creative-tech studio offering brand, AI film, content and web under one roof, for businesses that want to look good and run well.", tags: ["Entrepreneurship", "Clients"] },
-    { when: "The finale", title: "Project JARVIS", era: "My own AI assistant", status: "next", progress: 5, text: "The dream from the movies, built for real: a voice-driven personal AI that knows my schedule, runs my smart home, manages my projects and remembers context.", tags: ["AI", "Voice", "IoT", "Automation"] },
-    { when: "Post-credits", title: "Still Writing the Script", era: "The road keeps going", status: "next", progress: 0, text: "Some scenes aren't written yet. That's the point.", tags: ["To be continued"] },
-  ],
-
-  work: [
-    { title: "StockNest", type: "Inventory System · In production", text: "Smart inventory and stock management with alerts, supplier tracking and a dashboard designed for humans, not accountants.", art: "nest", wide: true, link: "#" },
-    { title: "Gym Website", type: "PHP · Web", text: "Built from scratch to a client brief: coaches, courses, gym plans, a timetable and loyalty points.", art: "web", link: "https://github.com/userLeen00/Website-HTUmaterial-Art" },
-    { title: "Micromouse", type: "Robotics", text: "A small autonomous robot that maps and solves a maze on its own.", art: "maze", link: "https://github.com/userLeen00/Micromouse-Robot" },
-    { title: "Stress Detection", type: "Python · Machine learning", text: "Detecting stress from wearable sensor data (WESAD), a first step toward an assistant that understands people.", art: "wave", link: "https://github.com/userLeen00/WESAD-Stress-Detection-CRP" },
-    { title: "Media Portfolio", type: "Photo · Video · Brand", text: "Selected shoots, edits and brand identities. Replace this link with your Behance, Instagram or Drive folder.", art: "lens", link: "#" },
-    { title: "Project JARVIS", type: "AI Assistant · Concept", text: "Research and early prototypes toward a personal voice assistant with memory and home automation.", art: "hud", wide: true, link: "#" },
-  ],
-
-  /* 🎬 Your videos. Put .mp4 files in assets/videos/ and use
-     src: "assets/videos/name.mp4", or paste a YouTube / Vimeo
-     embed link as embed: "https://www.youtube.com/embed/ID".
-     Leave src and embed empty to show a "coming soon" frame. */
-  reels: [
-    { title: "AI Film No. 1", note: "Higgsfield", src: "", embed: "" },
-    { title: "Brand Reel", note: "Edit", src: "", embed: "" },
-    { title: "AI Film No. 2", note: "Higgsfield", src: "", embed: "" },
-  ],
-
-  /* 🏆 Awards. Each one has its certificate, a photo stack and a story.
-     - badge: short label on the certificate ("Winner", "Organizer"...)
-     - story: one or more paragraphs, write as much as you like
-     - crew:  people you worked with, e.g. ["Leen Ayasra", "Sara ..."] (hidden when empty)
-     - crewTitle: heading above the names (default "Worked with")
-     - cover + coverCaption: use a photo instead of a certificate when there is none
-     - label: replaces "Award 01" above the frame, e.g. "Collaboration" (optional)
-     - link: { text, url }, a button under the story (optional)
-     - projects: [{ name, role }] list, with its heading in projectsTitle (optional)
-     - thanks: { name, text }, a special thank-you line (optional)
-     - photos: [{ src, caption }]; leave empty to show the certificate alone.
-       For tall photos add focus: "50% 75%" to choose which part the stack shows
-       Add note: "..." to write the story on the back of the photo
-     - stamp: the orange date printed on the photos; add date: "18 SEP 2026"
-       to a single photo when it was taken on a different day
-     Put the files in assets/awards/<folder>/ */
-  awards: [
-    {
-      title: "172 Hours of Volunteering",
-      short: "172 hours",
-      issuer: "Al Hussein Technical University · Office of the President & Student Affairs",
-      role: "Volunteer",
-      date: "Honoured on December 14, 2026",
-      badge: "172 hours",
-      certificate: "assets/awards/volunteering/certificate.jpg",
-      story: [
-        "On December 14, 2026, HTU honoured its student volunteers on stage, and I was one of them: 172 hours of volunteer work in a single academic year, 2025 / 2026.",
-        "Most of my volunteering happens behind a camera: covering events, helping HTU staff and giving student projects a voice. This one means a lot to me.",
-      ],
-      projectsTitle: "Where I've volunteered",
-      projects: [
-        { name: "HTU International Week", role: "Head of Media, with the International Relations Office" },
-        { name: "Engineering Design Expo", role: "Media officer" },
-        { name: "Engineering Managing Society", role: "Head of Media" },
-        { name: "HTUMUN ’26", role: "Deputy Head of Media" },
-        { name: "SUMO Robot Contest", role: "Volunteer and event filming" },
-        { name: "MicroMouse National Contest", role: "Recognised for helping organize it" },
-      ],
-      thanks: { name: "Eng. Muna Saadeh", text: "for helping me through this whole journey." },
-      crew: [],
-      stamp: "14 DEC 2026",
-      photos: [
-        { src: "assets/awards/volunteering/photo-1.jpg", caption: "172 hours, in my hands", focus: "50% 62%", note: "They called my name for 172 hours of volunteering in one year. I won't forget this day." },
-        { src: "assets/awards/volunteering/photo-2.jpg", caption: "Proud day, side by side", focus: "50% 42%" },
-        { src: "assets/awards/volunteering/photo-3.jpg", caption: "On stage at HTU", note: "HTU honoured its student volunteers, and this was my turn to walk up." },
-        { src: "assets/awards/volunteering/photo-4.jpg", caption: "Seen from the crowd", focus: "50% 55%" },
-        { src: "assets/awards/volunteering/photo-5.jpg", caption: "After the ceremony, all smiles" },
-      ],
-    },
-    {
-      title: "HTU International Week",
-      short: "International Week",
-      issuer: "Office of International Relations · Al Hussein Technical University",
-      role: "Head of Media",
-      date: "November 10 – 12, 2026",
-      badge: "Head of Media",
-      stamp: "10–12 NOV 2026",
-      cover: "assets/awards/international-week/photo-1.jpg",
-      coverCaption: "The International Week team",
-      story: [
-        "As Head of Media, I led full coverage of all three days of International Week, from feed posts to live stories of every activity.",
-        "I worked side by side with my lovely media team and the logistics team, who kept the whole event moving.",
-      ],
-      crewTitle: "My media team",
-      crew: ["Saba Obaidat", "Raghad Malas", "Leen Ayasra", "Rand"],
-      photos: [
-        { src: "assets/awards/international-week/photo-2.jpg", caption: "International Day food corner", note: "Three days, countless posts and stories. I was Head of Media, running from stand to stand with my team." },
-        { src: "assets/awards/international-week/photo-3.jpg", caption: "With the team at the food stalls", focus: "50% 40%" },
-        { src: "assets/awards/international-week/photo-4.jpg", caption: "Coffee break between shoots" },
-      ],
-    },
-    {
-      title: "HTU Media Best Recap Competition",
-      short: "Best Recap",
-      issuer: "HTU Media · Dean of Student Affairs",
-      role: "1st place · Videography & editing",
-      date: "2026",
-      badge: "1st place",
-      stamp: "12 NOV 2026",
-      certificate: "assets/awards/media/certificate.jpg",
-      story: [
-        "First place! Our one-minute recap of International Week won the HTU Media club's Best Recap competition, announced on stage as the best International Week video.",
-        "Leen Ayasra and I shot it together, and I did all of the video editing, late nights included.",
-      ],
-      crew: ["Leen Ayasra"],
-      photos: [
-        { src: "assets/awards/media/photo-1.jpg", caption: "Receiving the Certificate of Achievement" },
-        { src: "assets/awards/media/photo-2.jpg", caption: "“And the winners are…”", note: "Best International Week video. Leen Ayasra and I filmed it, I edited it, and we won first place." },
-        { src: "assets/awards/media/photo-3.jpg", caption: "Late-night edit of the winning recap", note: "Timeline full, city lights behind the screen. This edit won first place." },
-      ],
-    },
-    {
-      title: "DeathRoll · Combat Robot Team",
-      short: "DeathRoll",
-      issuer: "HTU Hackerspace",
-      role: "Media coverage & editing",
-      date: "2026",
-      badge: "2nd place team",
-      stamp: "18 NOV 2026",
-      cover: "assets/awards/deathroll/photo-1.jpg",
-      coverCaption: "The DeathRoll team with the RoboFight trophy",
-      story: [
-        "DeathRoll is the combat robot whose team took 2nd place at RoboFight 2026, Jordan's first robot combat championship.",
-        "I joined the team as its fifth member, alongside four teammates and our supervisor. My part is media coverage and editing: filming the robot and telling its story.",
-      ],
-      crew: [],
-      photos: [
-        { src: "assets/awards/deathroll/photo-2.jpg", caption: "The runner-up trophy, next to DeathRoll", note: "Runner-up at RoboFight 2026. My job is to make sure everyone sees this robot fight." },
-        { src: "assets/awards/deathroll/photo-3.jpg", caption: "Team photo with the trophy", focus: "50% 100%" },
-        { src: "assets/awards/deathroll/photo-4.jpg", caption: "Planning with the team", focus: "50% 72%", date: "2026" },
-      ],
-    },
-    {
-      title: "MicroMouse 2026 National Contest",
-      short: "MicroMouse",
-      issuer: "IEEE RAS Student Chapter · Al Hussein Technical University",
-      role: "Contestant",
-      date: "October 5, 2026",
-      badge: "Appreciation",
-      certificate: "assets/awards/micromouse/certificate.jpg",
-      stamp: "5 OCT 2026",
-      story: [
-        "Recognised for exceptional skill, leadership and creativity in organizing and running the 2026 MicroMouse Robot National Contest, where autonomous robots race to solve a maze.",
-        "I was on the contest floor too, competing with a robot built around an ESP32.",
-      ],
-      crew: [],
-      photos: [
-        { src: "assets/awards/micromouse/photo-1.jpg", caption: "Certificate in hand", focus: "50% 50%" },
-        { src: "assets/awards/micromouse/photo-2.jpg", caption: "Contest day" },
-        { src: "assets/awards/micromouse/photo-3.jpg", caption: "Contestant badges, next to the maze", focus: "50% 95%" },
-        { src: "assets/awards/micromouse/photo-4.jpg", caption: "The robot, powered on", focus: "50% 62%", date: "4 OCT 2026", note: "An ESP32, a motor driver and a lot of soldering, awake one day before the contest." },
-        { src: "assets/awards/micromouse/photo-5.jpg", caption: "Soldered board: ESP32, motor driver and power", date: "OCT 2026" },
-        { src: "assets/awards/micromouse/photo-6.jpg", caption: "ESP32, the robot’s brain", focus: "50% 35%", date: "1 OCT 2026" },
-        { src: "assets/awards/micromouse/photo-7.jpg", caption: "Motor and encoder", focus: "50% 60%", date: "1 OCT 2026" },
-        { src: "assets/awards/micromouse/photo-8.jpg", caption: "TMC2225 motor driver", focus: "50% 28%", date: "1 OCT 2026" },
-        { src: "assets/awards/micromouse/photo-9.jpg", caption: "The driver’s heat sink", focus: "50% 68%", date: "1 OCT 2026" },
-        { src: "assets/awards/micromouse/photo-10.jpg", caption: "Motion sensor", focus: "50% 75%", date: "OCT 2026" },
-        { src: "assets/awards/micromouse/photo-11.jpg", caption: "ESP32 up close", focus: "50% 55%", date: "OCT 2026" },
-      ],
-    },
-    {
-      title: "HTUMUN ’26",
-      short: "HTUMUN",
-      issuer: "HTU Model United Nations",
-      role: "Deputy Head of Media",
-      date: "September 26 – 28, 2026",
-      badge: "Organizer",
-      certificate: "assets/awards/htumun/certificate.jpg",
-      stamp: "26–28 SEP 2026",
-      story: [
-        "Organized HTUMUN ’26 as Deputy Head of Media, leading coverage across three days of committees, debate and ceremonies.",
-      ],
-      crew: [],
-      photos: [
-        { src: "assets/awards/htumun/photo-16.jpg", caption: "The official HTUMUN team photo" },
-        { src: "assets/awards/htumun/photo-1.jpg", caption: "On the podium at HTUMUN ’26" },
-        { src: "assets/awards/htumun/photo-2.jpg", caption: "Reviewing shots with the media team", date: "26 SEP 2026" },
-        { src: "assets/awards/htumun/photo-3.jpg", caption: "Certificate selfie" },
-        { src: "assets/awards/htumun/photo-4.jpg", caption: "Part of the HTUMUN crew" },
-        { src: "assets/awards/htumun/photo-5.jpg", caption: "Writing on the knafeh in pistachio", focus: "50% 55%", note: "Some stories are written in pistachio." },
-        { src: "assets/awards/htumun/photo-6.jpg", caption: "Outside the Security Council" },
-        { src: "assets/awards/htumun/photo-7.jpg", caption: "Camera always on me", focus: "50% 75%", note: "Badge on, camera on my shoulder. Three days of HTUMUN as Deputy Head of Media." },
-        { src: "assets/awards/htumun/photo-8.jpg", caption: "Conference smiles" },
-        { src: "assets/awards/htumun/photo-9.jpg", caption: "With the media team", focus: "50% 75%" },
-        { src: "assets/awards/htumun/photo-10.jpg", caption: "Conference mascot approved", focus: "50% 74%" },
-        { src: "assets/awards/htumun/photo-11.jpg", caption: "Behind the podium" },
-        { src: "assets/awards/htumun/photo-12.jpg", caption: "Caught on camera", focus: "50% 74%", note: "A photo of a photo. I really do love cameras." },
-        { src: "assets/awards/htumun/photo-13.jpg", caption: "Speaking at the podium" },
-        { src: "assets/awards/htumun/photo-14.jpg", caption: "Gavel moment" },
-        { src: "assets/awards/htumun/photo-15.jpg", caption: "The stage before everyone arrived", focus: "50% 40%" },
-      ],
-    },
-    {
-      title: "SUMO Robot Contest 2026",
-      short: "SUMO",
-      issuer: "Al Hussein Technical University · Office of the President",
-      role: "Volunteer",
-      date: "September 17, 2026",
-      badge: "Appreciation",
-      certificate: "assets/awards/sumo/certificate.jpg",
-      stamp: "SEP 2026",
-      story: [
-        "Volunteered at the SUMO Robot Contest 2026, where robots battle to push each other out of the ring, and captured the action on camera.",
-      ],
-      crew: [],
-      photos: [
-        { src: "assets/awards/sumo/photo-5.jpg", caption: "At the SUMO Contest 2026 backdrop", date: "18 SEP 2026" },
-        { src: "assets/awards/sumo/photo-1.jpg", caption: "Filming the matches", date: "18 SEP 2026", note: "Robots pushing each other out of the ring, and me on the floor trying to get the shot." },
-        { src: "assets/awards/sumo/photo-2.jpg", caption: "The volunteer crew" },
-        { src: "assets/awards/sumo/photo-3.jpg", caption: "Team photo" },
-        { src: "assets/awards/sumo/photo-9.jpg", caption: "Contest day, arenas full", date: "18 SEP 2026" },
-        { src: "assets/awards/sumo/photo-8.jpg", caption: "On the edge of the arena", date: "18 SEP 2026" },
-        { src: "assets/awards/sumo/photo-6.jpg", caption: "After the crowd went home", date: "18 SEP 2026" },
-        { src: "assets/awards/sumo/photo-7.jpg", caption: "The same moment, on my camera", focus: "50% 70%", date: "18 SEP 2026", note: "The theatre was empty and the arenas were quiet. One last photo on my camera." },
-        { src: "assets/awards/sumo/photo-4.jpg", caption: "Thank you to our amazing volunteers" },
-      ],
-    },
-    {
-      label: "Course",
-      title: "Building Web & Mobile Apps with Vibe Coding Tools",
-      short: "Kernel",
-      issuer: "Kernel",
-      role: "Course attendee",
-      date: "November 2026",
-      badge: "Course",
-      stamp: "NOV 2026",
-      cover: "assets/awards/kernel/photo-1.jpg",
-      coverCaption: "At Kernel",
-      story: [
-        "I attended this course by Kernel, an AI company, on building web and mobile apps using vibe coding tools.",
-      ],
-      thanks: { name: "Eng. Abdullah Alghwairi", text: "founder and CEO of Kernel, who taught the course." },
-      link: { text: "See the post on Instagram", url: "https://www.instagram.com/p/DfQJ2A3No6P/" },
-      crew: [],
-      photos: [],
-    },
-  ],
-
-  /* 📸 Stills: any photos you want in the gallery. Award photos are added
-     automatically; add your own here, e.g. { src: "assets/stills/shoot-1.jpg", caption: "..." } */
-  stills: [],
-  includeAwardPhotosInStills: true,
-
-  credits: [
-    ["Directed by", "Leen Shannak"],
-    ["Written by", "Leen Shannak"],
-    ["Starring", "Mini Leen"],
-    ["Media & Design", "Leen Shannak"],
-    ["Engineering", "Leen Shannak"],
-    ["Filmed at", "HTU, Jordan"],
-  ],
-
-  socials: [
-    { label: "GitHub", icon: "github", url: "https://github.com/userLeen00" },
-    { label: "LinkedIn", icon: "linkedin", url: "https://linkedin.com/in/your-profile" },
-    { label: "Instagram", icon: "instagram", url: "https://instagram.com/your-handle" },
-    { label: "Email me", icon: "mail", url: "mailto:you@example.com" },
-  ],
-};
-
-/* Repos to leave off the GitHub section */
-const HIDE_REPOS = ["userLeen00", "raghad-birthday"];
-
-/* Fallback if GitHub can't be reached (fetched 2026-12-04) */
-const REPO_FALLBACK = [
-  { name: "WESAD-Stress-Detection-CRP", language: "Python", description: "" },
-  { name: "Website-HTUmaterial-Art", language: "PHP", description: "Gym website developed from scratch under requested requirements: coaches, courses, gym plans, timetable and loyalty points." },
-  { name: "Java-Data-Structures", language: "Java", description: "" },
-  { name: "CakeShopJava", language: "Java", description: "A customer interface to choose cakes from a menu and check out with a receipt, built twice: OOP and event-driven." },
-  { name: "Database-Bakery", language: "", description: "A SQL database to manage a bakery." },
-  { name: "My-Hakeem-Prototype", language: "", description: "" },
-  { name: "Networking-Packet-Tracer", language: "", description: "" },
-  { name: "StyleUp-Salon-System", language: "", description: "" },
-  { name: "Healthcare-Predictive-Flow", language: "", description: "" },
-  { name: "People-Records-Manager-C", language: "", description: "" },
-  { name: "Micromouse-Robot", language: "", description: "" },
-].map((r) => ({ ...r, html_url: `https://github.com/userLeen00/${r.name}` }));
-
-/* ========================================================= */
-
-const ICONS = {
-  camera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.6l1.4-2h7l1.4 2h1.6A2.5 2.5 0 0 1 21 8.5v9A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="4"/></svg>',
-  chip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>',
-  globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>',
-  github: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>',
-  linkedin: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z"/></svg>',
-  instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>',
-  mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
-  play: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
-  laurel: '<svg class="laurel" viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M42 72C22 64 12 46 14 22"/><path d="M78 72c20-8 30-26 28-50"/>' +
-    [[16,30,-50],[18,42,-40],[22,53,-28],[29,62,-15],[38,68,-2]].map(([x,y,r]) => `<ellipse cx="${x}" cy="${y}" rx="7" ry="3.2" transform="rotate(${r} ${x} ${y})"/><ellipse cx="${120 - x}" cy="${y}" rx="7" ry="3.2" transform="rotate(${-r} ${120 - x} ${y})"/>`).join("") +
-    '<path d="M60 20l3.5 7.2 7.9 1.1-5.7 5.6 1.3 7.9L60 38l-7 3.8 1.3-7.9-5.7-5.6 7.9-1.1z" fill="currentColor" fill-opacity=".2"/></svg>',
-};
-
-const P = { rose: "#f2a7c3", champ: "#e9c9a8", lilac: "#c9b6ff" };
+/* The page itself. Your words, photos and links live in content.js */
 const ART = {
-  nest: `<div class="art" style="background:radial-gradient(circle at 75% 40%,rgba(242,167,195,.25),transparent 45%),linear-gradient(135deg,#1c0d13,#0e0709)">
-    <svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">
-      ${[60,110,80,150,120,180,140].map((h, i) => `<rect x="${430 + i * 48}" y="${230 - h}" width="30" height="${h}" rx="4" fill="${P.rose}" fill-opacity="${0.18 + i * 0.09}"/>`).join("")}
-      <polyline points="445,150 493,110 541,135 589,80 637,100 685,55 733,70" fill="none" stroke="${P.champ}" stroke-width="2"/>
-      ${Array.from({ length: 4 }, (_, r) => Array.from({ length: 6 }, (_, c) => `<rect x="${40 + c * 52}" y="${50 + r * 52}" width="40" height="40" rx="8" fill="none" stroke="${P.rose}" stroke-opacity="${(r + c) % 3 ? 0.18 : 0.6}"/>`).join("")).join("")}
-    </svg></div>`,
-  lens: `<div class="art" style="background:radial-gradient(circle at 50% 55%,#2e1620 0%,#0e0709 65%)">
-    <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">
-      ${[90, 70, 52, 34].map((r, i) => `<circle cx="200" cy="118" r="${r}" fill="none" stroke="${P.rose}" stroke-opacity="${0.15 + i * 0.18}" stroke-width="${i === 3 ? 2 : 1}"/>`).join("")}
-      ${Array.from({ length: 6 }, (_, i) => `<line x1="200" y1="118" x2="${200 + Math.cos(i * 1.047) * 34}" y2="${118 + Math.sin(i * 1.047) * 34}" stroke="${P.rose}" stroke-opacity=".5"/>`).join("")}
-      <circle cx="230" cy="92" r="7" fill="#fbeef2" fill-opacity=".7"/>
-    </svg></div>`,
-  web: `<div class="art" style="background:linear-gradient(160deg,#1a0e14,#0e0709)">
-    <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">
-      <rect x="70" y="40" width="260" height="160" rx="10" fill="#1f1015" stroke="#ffffff" stroke-opacity=".12"/>
-      <circle cx="88" cy="56" r="4" fill="${P.rose}"/><circle cx="102" cy="56" r="4" fill="#fff" fill-opacity=".2"/><circle cx="116" cy="56" r="4" fill="#fff" fill-opacity=".2"/>
-      <rect x="90" y="82" width="120" height="14" rx="3" fill="#fbeef2" fill-opacity=".8"/>
-      <rect x="90" y="104" width="90" height="8" rx="3" fill="#fff" fill-opacity=".2"/>
-      <rect x="90" y="128" width="54" height="18" rx="9" fill="${P.rose}"/>
-      <rect x="230" y="82" width="80" height="94" rx="8" fill="${P.lilac}" fill-opacity=".15" stroke="${P.lilac}" stroke-opacity=".4"/>
-      <rect x="90" y="160" width="120" height="6" rx="3" fill="#fff" fill-opacity=".1"/>
-    </svg></div>`,
-  maze: `<div class="art" style="background:linear-gradient(160deg,#160b10,#0e0709)">
-    <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%" fill="none" stroke-linecap="round">
-      <path d="M110 30h180v165H110zM140 30v50h40M200 60v60h-60M230 30v40h30M260 100h30M230 100v60M140 140h60v30M170 195v-25M260 130v40h-30" stroke="${P.champ}" stroke-opacity=".55" stroke-width="3"/>
-      <path d="M125 45 V95 H190 V135 H215 V180 H275" stroke="${P.rose}" stroke-width="2.5" stroke-dasharray="5 6"/>
-      <rect x="266" y="172" width="18" height="16" rx="4" fill="${P.rose}"/>
-    </svg></div>`,
-  wave: `<div class="art" style="background:radial-gradient(circle at 50% 50%,rgba(201,182,255,.14),transparent 60%),#0e0709">
-    <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%" fill="none">
-      <path d="M0 120 L80 120 L95 90 L110 150 L125 60 L140 140 L155 120 L230 120 L245 100 L260 135 L275 120 L400 120" stroke="${P.rose}" stroke-width="2.5"/>
-      <path d="M0 160 C60 140 100 180 160 160 S260 140 320 165 S380 150 400 155" stroke="${P.lilac}" stroke-opacity=".6" stroke-width="1.5"/>
-      <path d="M0 80 C70 95 120 65 190 80 S300 95 400 75" stroke="${P.champ}" stroke-opacity=".4" stroke-width="1.5"/>
-    </svg></div>`,
-  hud: `<div class="art" style="background:radial-gradient(circle at 50% 50%,rgba(242,167,195,.18),transparent 50%),#0b0507">
-    <svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">
-      ${[40, 70, 100, 135].map((r, i) => `<circle cx="400" cy="150" r="${r}" fill="none" stroke="${i % 2 ? P.lilac : P.rose}" stroke-opacity="${0.6 - i * 0.1}" stroke-dasharray="${["2 6", "80 20", "1 4", "140 40 10 40"][i]}"><animateTransform attributeName="transform" type="rotate" from="0 400 150" to="${i % 2 ? -360 : 360} 400 150" dur="${20 + i * 15}s" repeatCount="indefinite"/></circle>`).join("")}
-      <circle cx="400" cy="150" r="16" fill="#ffe3ee" fill-opacity=".85"/>
-      ${Array.from({ length: 28 }, (_, i) => { const h = 6 + Math.abs(Math.sin(i * 0.7)) * 40; return `<rect x="${80 + i * 8}" y="${150 - h / 2}" width="3" height="${h}" rx="1.5" fill="${P.rose}" fill-opacity=".5"/>`; }).join("")}
-      ${Array.from({ length: 28 }, (_, i) => { const h = 6 + Math.abs(Math.cos(i * 0.6)) * 40; return `<rect x="${500 + i * 8}" y="${150 - h / 2}" width="3" height="${h}" rx="1.5" fill="${P.lilac}" fill-opacity=".5"/>`; }).join("")}
-    </svg></div>`,
+  network: `<svg class="art-net" viewBox="0 0 640 400" role="img" aria-label="One head office in Amman connected to five branches">
+    ${[[110,80],[530,80],[70,270],[570,270],[320,350]].map(([x, y], i) => `<line x1="320" y1="180" x2="${x}" y2="${y}"/><circle class="pkt" r="5"><animateMotion dur="${2.4 + i * 0.35}s" repeatCount="indefinite" path="M320 180 L${x} ${y}"/></circle><g transform="translate(${x} ${y})"><circle r="30"/><text y="5">Branch ${i + 1}</text></g>`).join("")}
+    <g class="hq" transform="translate(320 180)"><circle r="50"/><text y="-2">Amman</text><text y="18">HQ</text></g></svg>`,
 };
 
 const LANG_COLORS = { Python: "#3572A5", JavaScript: "#f1e05a", Java: "#b07219", PHP: "#4F5D95", C: "#a8b9cc", "C++": "#f34b7d", HTML: "#e34c26", CSS: "#663399", TypeScript: "#3178c6" };
-const STATUS_LABEL = { done: "Reached", now: "In production", next: "Coming soon" };
-const $ = (s, el = document) => el.querySelector(s);
-const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const ext = (u) => (/^https?:/.test(u) ? 'target="_blank" rel="noopener"' : "");
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const store = {
-  get(k) { try { return sessionStorage.getItem(k); } catch { return null; } },
-  set(k, v) { try { sessionStorage.setItem(k, v); } catch {} },
-};
 
-/* ---------- render ---------- */
-document.querySelectorAll("[data-bind]").forEach((el) => { const v = PROFILE[el.dataset.bind]; if (v) el.textContent = v; });
-document.title = `${PROFILE.fullName} — The Road Ahead`;
-$("#year").textContent = new Date().getFullYear();
+/* ---------- two worlds ---------- */
+$("#worlds").innerHTML = PROFILE.worlds.map((w) => {
+  const big = w.clip
+    ? `<figure class="tile big"><video src="${esc(w.clip.src)}" poster="${esc(w.clip.poster)}" muted loop playsinline preload="none" aria-label="${esc(w.clip.caption)}"></video><figcaption>${esc(w.clip.caption)}</figcaption></figure>`
+    : `<button type="button" class="tile big" data-k="0"><img src="${esc(w.hero.src)}" alt="${esc(w.hero.caption)}" loading="lazy"><figcaption>${esc(w.hero.caption)}</figcaption></button>`;
+  const off = w.clip ? 0 : 1;
+  return `<article class="world ${w.kind} reveal">
+    <div class="world-text">
+      <div class="world-icons"><span>${ICONS[w.icon]}</span>${w.icon2 ? `<span>${ICONS[w.icon2]}</span>` : ""}</div>
+      <p class="world-line">${esc(w.line)}</p>
+      <h3>${esc(w.title)}</h3>
+      <p>${esc(w.text)}</p>
+      <dl class="facts">${w.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+      <ul class="chips">${w.chips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+      <a class="btn btn-ghost" href="${esc(w.link.url)}">${esc(w.link.text)} <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="mosaic">${big}${w.tiles.map((t, k) => `<button type="button" class="tile" data-k="${k + off}"><img src="${esc(t.src)}" alt="${esc(t.caption)}" loading="lazy"${t.focus ? ` style="object-position:${esc(t.focus)}"` : ""}><figcaption>${esc(t.caption)}</figcaption></button>`).join("")}</div>
+  </article>`;
+}).join("");
+document.querySelectorAll(".world").forEach((el, i) => {
+  const w = PROFILE.worlds[i], list = [...(w.hero ? [w.hero] : []), ...w.tiles];
+  el.addEventListener("click", (e) => { const b = e.target.closest("button.tile"); if (b) openLightbox(list, +b.dataset.k); });
+});
 
-$("#craftGrid").innerHTML = PROFILE.craft.map((c, i) => `
-  <article class="craft reveal" style="transition-delay:${i * 0.12}s">
-    <span class="craft-num">0${i + 1}</span>
-    <div class="craft-icon">${ICONS[c.icon] || ""}</div>
-    <h3>${esc(c.title)}</h3><p>${esc(c.text)}</p>
-    <ul class="chips">${c.chips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-  </article>`).join("");
-
+/* ---------- the road: the card on one side, its photos on the other ---------- */
 $("#milestones").innerHTML = PROFILE.road.map((m, i) => `
-  <li class="milestone ${i % 2 ? "right" : "left"} ${m.status}">
+  <li class="milestone ${m.kind} ${m.status}" data-i="${i}">
     <span class="node"></span>
     <article class="card">
-      <div class="card-top"><span class="when">${esc(m.when)}</span><span class="status ${m.status}">${STATUS_LABEL[m.status]}</span></div>
+      <div class="card-top"><span class="when">${esc(m.when)}</span></div>
       <h3>${esc(m.title)}</h3><div class="era">${esc(m.era)}</div><p>${esc(m.text)}</p>
-      <div class="bar-label"><span>Progress</span><span>${m.progress}%</span></div>
-      <div class="bar"><span data-w="${m.progress}"></span></div>
       <ul class="chips">${m.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+      ${m.link ? `<a class="more-link" href="${esc(m.link)}" ${ext(m.link)} aria-label="See more: ${esc(m.title)}">${/github\.com/.test(m.link) ? "See the code" : m.status === "next" ? "Say hi" : "See more"} <span aria-hidden="true">→</span></a>` : ""}
     </article>
+    <div class="side n${m.pics.length}">${m.pics.length
+      ? m.pics.map((p, k) => `<button type="button" class="pic p${k} ${(PHOTO_RATIO[p] || 1) < 0.95 ? "tall" : ""}" data-k="${k}" aria-label="Open photo: ${esc(captionOf(p) || m.title)}"><img src="${esc(p)}" alt="" loading="lazy"></button>`).join("")
+      : `<p class="sticky">${esc(m.note || "")}</p>`}</div>
   </li>`).join("");
-
-$("#workGrid").innerHTML = PROFILE.work.map((w) => `
-  <a class="work reveal ${w.wide ? "wide" : ""}" href="${esc(w.link)}" ${ext(w.link)}>
-    <div class="work-visual">${ART[w.art] || ""}<span class="label">${esc(w.title)}</span></div>
-    <div class="work-body">
-      <span class="mono" style="color:var(--muted)">${esc(w.type)}</span>
-      <h3>${esc(w.title)}</h3><p>${esc(w.text)}</p>
-      <span class="work-link">${/github\.com/.test(w.link) ? "View the code" : "View project"} <span>→</span></span>
-    </div>
-  </a>`).join("");
-
-$("#reelGrid").innerHTML = PROFILE.reels.map((r) => {
-  const media = r.embed
-    ? `<div class="reel"><iframe src="${esc(r.embed)}" title="${esc(r.title)}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>`
-    : r.src
-      ? `<div class="reel"><video src="${esc(r.src)}" controls preload="metadata" playsinline ${r.poster ? `poster="${esc(r.poster)}"` : ""}></video></div>`
-      : `<div class="reel empty"><span class="play">${ICONS.play}</span><span class="soon">Premiering soon</span></div>`;
-  return `<figure>${media}<figcaption class="reel-cap"><span>${esc(r.title)}</span><span class="mono">${esc(r.note)}</span></figcaption></figure>`;
-}).join("");
-
-/* ---------- photos: every photo knows its date, caption and event ---------- */
-PROFILE.awards.forEach((a, i) => {
-  a.pics = [...(a.cover ? [{ src: a.cover, caption: a.coverCaption }] : []), ...(a.photos || [])]
-    .map((p) => Object.assign(p, { date: p.date || a.stamp || "", event: a.title, award: i, note: p.note || (a.story || [])[0] || "" }));
+$("#milestones").addEventListener("click", (e) => {
+  const b = e.target.closest(".pic"); if (!b) return;
+  const m = PROFILE.road[+b.closest(".milestone").dataset.i];
+  openLightbox(m.pics.map((src) => ({ src, caption: captionOf(src) || m.title })), +b.dataset.k);
 });
-const ALL_PICS = PROFILE.awards.flatMap((a) => a.pics);
-const stamp = (d) => (d ? `<span class="stamp" aria-hidden="true">${esc(d)}</span>` : "");
+function layoutRoad(kind) {
+  let n = 0;
+  document.querySelectorAll(".milestone").forEach((el) => {
+    const show = kind === "all" || el.classList.contains(kind) || el.classList.contains("both");
+    el.hidden = !show;
+    if (show) { el.classList.toggle("left", n % 2 === 0); el.classList.toggle("right", n % 2 === 1); n += 1; }
+  });
+  document.querySelectorAll("#roadFilter button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.kind === kind)));
+}
+layoutRoad("all");
+$("#roadFilter").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { layoutRoad(b.dataset.kind); buildRoad(); } });
+
+/* ---------- projects: real screenshots ---------- */
+$("#workGrid").innerHTML = PROFILE.work.map((w, i) => {
+  const s = w.shots || [];
+  const visual = w.art ? `<div class="shot-stage">${ART[w.art]}</div>`
+    : w.phone ? `<div class="phones">${s.map((p, k) => `<button type="button" class="phone" data-k="${k}" aria-label="Open: ${esc(p.caption)}"><img src="${esc(p.src)}" alt="${esc(p.caption)}" loading="lazy"></button>`).join("")}</div>`
+    : `<div class="shot-stage"><button type="button" class="shot" data-k="0" aria-label="Open screenshot: ${esc(s[0].caption)}"><img src="${esc(s[0].src)}" alt="${esc(s[0].caption)}" loading="lazy"></button><span class="shot-cap">${esc(s[0].caption)}</span></div>
+       ${s.length > 1 ? `<div class="thumbs" role="group" aria-label="${esc(w.title)} screenshots">${s.map((p, k) => `<button type="button" data-k="${k}" aria-label="${esc(p.caption)}" aria-pressed="${k === 0}"><img src="${esc(p.src)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}`;
+  return `<article class="work reveal ${w.wide ? "wide" : ""}" data-i="${i}">
+    <div class="work-visual">${visual}</div>
+    <div class="work-body">
+      <span class="work-type">${esc(w.type)}</span>
+      <h3>${esc(w.title)}</h3><p>${esc(w.text)}</p>
+      ${w.points ? `<ul class="points">${w.points.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+      <ul class="chips">${w.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+      ${w.link ? `<a class="more-link" href="${esc(w.link)}" ${ext(w.link)} aria-label="${esc(w.linkText || "View the code")}: ${esc(w.title)}">${esc(w.linkText || "View the code")} <span aria-hidden="true">→</span></a>` : `<span class="lock">${esc(w.lock || "")}</span>`}
+    </div>
+  </article>`;
+}).join("");
+$("#workGrid").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  const card = b.closest(".work"), w = PROFILE.work[+card.dataset.i], k = +b.dataset.k;
+  if (!b.closest(".thumbs")) { openLightbox(w.shots, k); return; }
+  const main = $(".shot", card), p = w.shots[k];
+  main.dataset.k = k; main.setAttribute("aria-label", `Open screenshot: ${p.caption}`);
+  $("img", main).src = p.src; $("img", main).alt = p.caption; $(".shot-cap", card).textContent = p.caption;
+  card.querySelectorAll(".thumbs button").forEach((t) => t.setAttribute("aria-pressed", String(t === b)));
+});
+
+$("#reelGrid").innerHTML = PROFILE.reels.map(reelHTML).join("");
+
+/* ---------- the HTUMUN door ---------- */
+(() => {
+  const now = PROFILE.awards.find((a) => a.id === "mun26"), then = PROFILE.awards.find((a) => a.id === "mun25");
+  const pick = [then.photos[0], now.photos.find((p) => /photo-2\.jpg/.test(p.src)), now.photos.find((p) => /photo-18\.jpg/.test(p.src)), now.photos.find((p) => /photo-21\.jpg/.test(p.src))];
+  $("#munFan").innerHTML = pick.map((p, k) => `<span class="fan f${k}"><img src="${esc(p.src)}" alt="" loading="lazy" style="object-position:${esc(p.focus || "50% 50%")}"></span>`).join("");
+  $("#munCount").textContent = `${now.photos.length + then.photos.length} photos · ${MUN.videos.length} videos · 1 certificate`;
+})();
 
 /* ---------- awards ---------- */
+let shown = 0;
 $("#awardsList").innerHTML = PROFILE.awards.map((a, i) => {
+  if (a.page) return "";
+  const num = ++shown;
   const hasPhotos = a.photos && a.photos.length;
   const deck = hasPhotos ? `
     <div class="deck-wrap reveal">
@@ -486,14 +119,15 @@ $("#awardsList").innerHTML = PROFILE.awards.map((a, i) => {
       <span class="deck-hint mono">swipe or drag the photo</span>
     </div>` : "";
   return `
-  <article class="award-scene ${hasPhotos ? "" : "solo"} ${i % 2 ? "flip" : ""}" id="award-${i}" data-award="${i}">
+  <article class="award-scene ${hasPhotos ? "" : "solo"} ${num % 2 ? "" : "flip"}" id="award-${a.id}" data-award="${i}">
     <div class="award-main reveal">
-      <div class="award-num">${a.label ? esc(a.label) : `Award ${String(i + 1).padStart(2, "0")}`}</div>
+      <div class="award-num">${a.label ? esc(a.label) : `No. ${String(num).padStart(2, "0")}`}</div>
       <div class="cert-frame">
         <button type="button" class="cert" aria-label="View the ${esc(a.title)} ${a.certificate ? "certificate" : "photo"} full size">
-          ${a.badge ? `<span class="cert-badge ${i % 2 ? "rose" : ""}">★ ${esc(a.badge)}</span>` : ""}
-          <img src="${esc(a.certificate || a.cover)}" alt="${a.certificate ? `${esc(a.title)} certificate awarded to ${esc(PROFILE.fullName)}` : esc(a.coverCaption || a.title)}" loading="lazy">
+          ${a.badge ? `<span class="cert-badge ${a.kind}">★ ${esc(a.badge)}</span>` : ""}
+          <img src="${esc(a.certificate || a.cover)}" alt="${a.certificate ? `${esc(a.title)} certificate awarded to ${esc(PROFILE.fullName)}` : esc(a.coverCaption || a.title)}" loading="lazy"${!a.certificate && a.coverFocus ? ` style="object-position:${esc(a.coverFocus)}"` : ""}>
         </button>
+        ${a.moreCertificates ? `<div class="cert-more">${a.moreCertificates.map((m, k) => `<button type="button" data-c="${k + 1}" aria-label="Open ${esc(m.caption)}"><img src="${esc(m.src)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
       </div>
       <div class="award-info">
         <div class="award-meta"><span class="role">${esc(a.role)}</span><span>${esc(a.date)}</span></div>
@@ -510,16 +144,43 @@ $("#awardsList").innerHTML = PROFILE.awards.map((a, i) => {
   </article>`;
 }).join("");
 
-/* ---------- stills ---------- */
-const STILLS = [
-  ...PROFILE.stills,
-  ...(PROFILE.includeAwardPhotosInStills ? ALL_PICS.map((p) => ({ src: p.src, date: p.date, caption: p.caption ? `${p.caption} · ${p.event}` : p.event })) : []),
-];
-$("#stillsGrid").innerHTML = STILLS.map((s, i) => `
-  <button type="button" class="still reveal" data-i="${i}" aria-label="Open photo: ${esc(s.caption || "")}">
-    <img src="${esc(s.src)}" alt="${esc(s.caption || "")}" loading="lazy">${stamp(s.date)}<figcaption>${esc(s.caption || "")}</figcaption>
-  </button>`).join("");
-if (!STILLS.length) $("#stills").remove();
+/* the first few are open; the button (or a link to a hidden one) opens the rest */
+(() => {
+  const scenes = [...document.querySelectorAll(".award-scene")], btn = $("#awardsMore"), FIRST = 4;
+  const set = (open) => {
+    scenes.forEach((el, k) => { el.hidden = !open && k >= FIRST; });
+    btn.textContent = open ? "Show fewer" : `Show all ${scenes.length} stories`;
+    btn.setAttribute("aria-expanded", String(open));
+  };
+  btn.addEventListener("click", () => { const open = btn.getAttribute("aria-expanded") !== "true"; set(open); if (!open) scenes[FIRST - 1].scrollIntoView({ block: "center" }); });
+  const jump = (hash) => { const el = hash.startsWith("#award-") && document.getElementById(hash.slice(1)); if (!el) return false; if (el.hidden) set(true); el.scrollIntoView({ block: "start", behavior: reduceMotion ? "auto" : "smooth" }); return true; };
+  document.addEventListener("click", (e) => { const a = e.target.closest('a[href^="#award-"]'); if (a && jump(a.getAttribute("href"))) { e.preventDefault(); history.replaceState(null, "", a.getAttribute("href")); } });
+  set(false);
+  if (location.hash) addEventListener("load", () => jump(location.hash));
+})();
+
+/* ---------- stills: two rows you scroll sideways ---------- */
+(() => {
+  const seen = new Set();
+  const queues = PROFILE.awards.map((a) => a.pics.slice(0, a.stillsMax || 14));
+  const list = [...PROFILE.stills];
+  if (PROFILE.includeAwardPhotosInStills) while (queues.some((q) => q.length)) queues.forEach((q) => { const p = q.shift(); if (p && !seen.has(p.src)) { seen.add(p.src); list.push({ src: p.src, date: p.date, focus: p.focus, caption: p.caption ? `${p.caption} · ${p.event}` : p.event }); } });
+  if (!list.length) { $("#stills").remove(); return; }
+  const rows = [[], []], w = [0, 0];
+  list.forEach((p, i) => { const r = Math.max(0.6, Math.min(1.6, PHOTO_RATIO[p.src] || 1.33)), k = w[0] <= w[1] ? 0 : 1; rows[k].push({ p, i, r }); w[k] += r; });
+  const strip = $("#stillsStrip");
+  strip.innerHTML = rows.map((row) => `<div class="strip-row">${row.map(({ p, i, r }) => `<button type="button" class="still" data-i="${i}" style="--r:${r}" aria-label="Open photo: ${esc(p.caption || "")}"><img src="${esc(p.src)}" alt="" loading="lazy" draggable="false"${p.focus ? ` style="object-position:${esc(p.focus)}"` : ""}>${stamp(p.date)}<figcaption>${esc(p.caption || "")}</figcaption></button>`).join("")}</div>`).join("");
+  const step = (d) => strip.scrollBy({ left: d * strip.clientWidth * 0.8, behavior: reduceMotion ? "auto" : "smooth" });
+  $("#stillsPrev").addEventListener("click", () => step(-1));
+  $("#stillsNext").addEventListener("click", () => step(1));
+  const ends = () => { $("#stillsPrev").disabled = strip.scrollLeft < 8; $("#stillsNext").disabled = strip.scrollLeft > strip.scrollWidth - strip.clientWidth - 8; };
+  strip.addEventListener("scroll", ends, { passive: true }); addEventListener("resize", ends); ends();
+  let drag = null, moved = false; // drag with the mouse; fingers scroll by themselves
+  strip.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" || e.button) return; drag = { x: e.clientX, left: strip.scrollLeft }; moved = false; });
+  addEventListener("pointermove", (e) => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 6) { moved = true; strip.classList.add("dragging"); } strip.scrollLeft = drag.left - dx; });
+  addEventListener("pointerup", () => { drag = null; strip.classList.remove("dragging"); });
+  strip.addEventListener("click", (e) => { if (moved) { moved = false; return; } const b = e.target.closest(".still"); if (b) openLightbox(list, +b.dataset.i); });
+})();
 
 $("#roll").innerHTML = `<dl>${PROFILE.credits.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
 $("#socials").innerHTML = PROFILE.socials.map((s) => `<a class="social" href="${esc(s.url)}" ${ext(s.url)}>${ICONS[s.icon] || ""}${esc(s.label)}</a>`).join("");
@@ -527,7 +188,7 @@ $("#socials").innerHTML = PROFILE.socials.map((s) => `<a class="social" href="${
 /* ---------- GitHub (live, with fallback) ---------- */
 const prettyName = (n) => n.replace(/[-_]+/g, " ");
 function renderRepos(repos, live) {
-  const list = repos.filter((r) => !HIDE_REPOS.includes(r.name) && !r.fork);
+  const list = repos.filter((r) => !HIDE_REPOS.includes(r.name) && !r.fork && r.size !== 0);
   $("#repoGrid").innerHTML = list.map((r) => `
     <a class="repo reveal in" href="${esc(r.html_url)}" target="_blank" rel="noopener">
       <h3>${esc(prettyName(r.name))}</h3>
@@ -546,28 +207,12 @@ fetch(`https://api.github.com/users/${PROFILE.github}/repos?per_page=100&sort=pu
   .then((repos) => { if (Array.isArray(repos) && repos.length) { renderRepos(repos, true); buildRoad(); } })
   .catch(() => {});
 
-/* ---------- lightbox ---------- */
-const lb = { el: $("#lightbox"), img: $("#lbImg"), cap: $("#lbCap"), list: [], i: 0, last: null };
-function lbShow() { const it = lb.list[lb.i]; lb.img.src = it.src; lb.img.alt = it.caption || ""; lb.cap.textContent = [it.caption, it.date].filter(Boolean).join(" · "); const many = lb.list.length > 1; $("#lbPrev").hidden = !many; $("#lbNext").hidden = !many; }
-function openLightbox(list, i) { lb.list = list; lb.i = i; lb.last = document.activeElement; lbShow(); lb.el.hidden = false; document.body.style.overflow = "hidden"; $("#lbClose").focus(); }
-function closeLightbox() { lb.el.hidden = true; document.body.style.overflow = ""; lb.last && lb.last.focus && lb.last.focus(); }
-const lbStep = (d) => { lb.i = (lb.i + d + lb.list.length) % lb.list.length; lbShow(); };
-$("#lbClose").addEventListener("click", closeLightbox);
-$("#lbPrev").addEventListener("click", () => lbStep(-1));
-$("#lbNext").addEventListener("click", () => lbStep(1));
-lb.el.addEventListener("click", (e) => { if (e.target === lb.el) closeLightbox(); });
-addEventListener("keydown", (e) => {
-  if (lb.el.hidden) return;
-  if (e.key === "Escape") closeLightbox();
-  if (e.key === "ArrowRight") lbStep(1);
-  if (e.key === "ArrowLeft") lbStep(-1);
-});
-
 /* certificates: gentle 3D tilt + sheen, tap to view full size */
-const CERT_LIST = PROFILE.awards.map((a) => ({ src: a.certificate || a.cover, date: a.certificate ? "" : a.stamp, caption: a.certificate ? `${a.title} · ${a.role}` : a.coverCaption || a.title }));
 document.querySelectorAll(".award-scene").forEach((scene) => {
-  const i = +scene.dataset.award, cert = $(".cert", scene);
-  cert.addEventListener("click", () => openLightbox(CERT_LIST, i));
+  const a = PROFILE.awards[+scene.dataset.award], cert = $(".cert", scene);
+  const certs = a.certificate ? [{ src: a.certificate, caption: `${a.title} · certificate` }, ...(a.moreCertificates || [])] : [{ src: a.cover, date: a.stamp, caption: a.coverCaption || a.title }];
+  cert.addEventListener("click", () => openLightbox(certs, 0));
+  scene.querySelectorAll(".cert-more button").forEach((b) => b.addEventListener("click", () => openLightbox(certs, +b.dataset.c)));
   if (reduceMotion || matchMedia("(hover: none)").matches) return;
   cert.addEventListener("pointermove", (e) => {
     const r = cert.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
@@ -638,10 +283,7 @@ document.querySelectorAll(".award-scene").forEach((scene) => {
   layout();
 });
 
-/* stills open in the viewer */
-document.querySelectorAll(".still").forEach((s) => s.addEventListener("click", () => openLightbox(STILLS, +s.dataset.i)));
-
-/* ---------- my camera: press the shutter, a photo prints; tap it to flip ---------- */
+/* ---------- my camera: the photos shuffle by themselves; press the shutter to print one; tap it to flip ---------- */
 (() => {
   const me = PROFILE.camera.portrait;
   $("#heroPhoto").innerHTML = `<img src="${esc(me.src)}" alt="${esc(PROFILE.fullName)}" style="object-position:${esc(me.focus || "50% 50%")}">${stamp(me.date)}<figcaption>${esc(me.caption)}</figcaption>`;
@@ -668,8 +310,27 @@ document.querySelectorAll(".still").forEach((s) => s.addEventListener("click", (
     print.setAttribute("aria-pressed", String(print.classList.contains("flipped")));
     $("#printLink").hidden = false;
   };
+  const setLink = (p) => { $("#printLink").href = p.page || `#award-${p.award}`; };
+  const paint = (p) => {
+    print.setAttribute("aria-label", `${p.caption}, ${p.date}. Flip the photo to read its story`);
+    print.innerHTML = `<span class="print-face front"><img src="${esc(p.src)}" alt="" draggable="false" style="object-position:${esc(p.focus || "50% 50%")}">${stamp(p.date)}<span class="print-cap">${esc(p.caption)}</span></span>
+      <span class="print-face back"><span class="back-date">${esc(p.date)}</span><span class="back-event">${esc(p.event)}</span><span class="back-note">${esc(p.note)}</span></span>`;
+  };
+  // every two seconds the next photo slides on top of the pile
+  const shuffle = () => {
+    i = (i + 1) % roll.length;
+    const p = roll[i], up = roll[(i + 1) % roll.length], old = print.cloneNode(true);
+    slot.querySelectorAll(".ghost").forEach((g) => g.remove());
+    old.removeAttribute("id"); old.classList.add("ghost"); old.tabIndex = -1; old.setAttribute("aria-hidden", "true");
+    slot.classList.remove("printing", "shuffle"); slot.classList.add("out");
+    slot.prepend(old); setTimeout(() => old.remove(), 620);
+    paint(p); setLink(p); counter.textContent = String(roll.length - i).padStart(2, "0");
+    void slot.offsetWidth; slot.classList.add("shuffle");
+    lens.src = up.src; lens.style.objectPosition = up.focus || "50% 50%";
+  };
   const shoot = (byHand) => {
     if (busy) return;
+    slot.classList.remove("shuffle");
     busy = true;
     i = (i + 1) % roll.length;
     const p = roll[i], upNext = roll[(i + 1) % roll.length];
@@ -678,10 +339,8 @@ document.querySelectorAll(".still").forEach((s) => s.addEventListener("click", (
       if (!reduceMotion) { const f = document.createElement("div"); f.className = "screen-flash"; document.body.appendChild(f); setTimeout(() => f.remove(), 600); }
     }
     flip(false);
-    print.setAttribute("aria-label", `${p.caption}, ${p.date}. Flip the photo to read its story`);
-    print.innerHTML = `<span class="print-face front"><img src="${esc(p.src)}" alt="" draggable="false" style="object-position:${esc(p.focus || "50% 50%")}">${stamp(p.date)}<span class="print-cap">${esc(p.caption)}</span></span>
-      <span class="print-face back"><span class="back-date">${esc(p.date)}</span><span class="back-event">${esc(p.event)}</span><span class="back-note">${esc(p.note)}</span></span>`;
-    $("#printLink").href = `#award-${p.award}`;
+    paint(p);
+    setLink(p);
     counter.textContent = String(roll.length - i).padStart(2, "0");
     slot.classList.remove("out", "printing"); void slot.offsetWidth; slot.classList.add("printing");
     setTimeout(() => { slot.classList.add("out"); lens.src = upNext.src; lens.style.objectPosition = upNext.focus || "50% 50%"; busy = false; }, reduceMotion ? 0 : 1500);
@@ -694,23 +353,42 @@ document.querySelectorAll(".still").forEach((s) => s.addEventListener("click", (
   print.addEventListener("pointerup", (e) => { if (x0 !== null && Math.abs(e.clientX - x0) > 30) { flip(); print.dataset.swiped = "1"; } x0 = null; });
   print.addEventListener("click", () => { if (print.dataset.swiped) { delete print.dataset.swiped; return; } flip(); });
 
+  // the shuffle waits while you look: not on hover, not when a photo is flipped, not off screen
+  roll.forEach((p) => { const im = new Image(); p.preload = () => { im.src = p.src; }; });
+  let paused = reduceMotion, visible = false, hold = 0;
+  const btn = $("#camPause");
+  const label = () => { btn.textContent = paused ? "▶ Shuffle" : "❚❚ Pause"; btn.setAttribute("aria-label", paused ? "Start shuffling the photos" : "Pause the photos"); };
+  btn.addEventListener("click", () => { paused = !paused; if (!paused) { flip(false); hold = 0; } label(); }); label();
+  cam.addEventListener("click", () => { hold = Date.now() + 5000; });
+  let over = false;
+  slot.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") over = true; });
+  slot.addEventListener("pointerleave", () => { over = false; });
   lens.src = roll[0].src;
-  const first = new IntersectionObserver((en) => { if (en.some((e) => e.isIntersecting)) { first.disconnect(); if (i < 0) shoot(false); } }, { threshold: 0.35 });
-  first.observe(cam);
+  new IntersectionObserver((en) => {
+    visible = en[en.length - 1].isIntersecting;
+    if (visible && i < 0) { shoot(false); hold = Date.now() + 3000; }
+  }, { threshold: 0.35 }).observe(cam);
+  setInterval(() => {
+    roll[(i + 2) % roll.length].preload();
+    if (paused || !visible || over || busy || document.hidden || !lb.el.hidden || print.classList.contains("flipped") || print.matches(":focus-visible") || Date.now() < hold) return;
+    shuffle();
+  }, (PROFILE.camera.every || 2) * 1000);
 })();
 
 /* ---------- the photo album: one spread per event ---------- */
 (() => {
-  const pages = PROFILE.awards.filter((a) => a.pics.length), book = $("#book"), tabs = $("#albumTabs");
+  const pages = PROFILE.awards.filter((a) => a.pics.length || a.certificate), book = $("#book"), tabs = $("#albumTabs");
   if (!pages.length) { $("#album").remove(); return; }
   const SHORT = (a) => a.short || a.title;
+  // the certificate is always glued in first
+  const inBook = (a) => [...(a.certificate ? [{ src: a.certificate, caption: "My certificate", date: "", cert: true }] : []), ...a.pics, ...(a.moreCertificates || [])];
   let at = 0, turning = false;
-  const snap = (p, k) => `<button type="button" class="snap s${k}" data-k="${k}" aria-label="Open photo: ${esc(p.caption)}, ${esc(p.date)}"><img src="${esc(p.src)}" alt="" loading="lazy" style="object-position:${esc(p.focus || "50% 50%")}">${stamp(p.date)}<span>${esc(p.caption)}</span></button>`;
+  const snap = (p, k) => `<button type="button" class="snap s${k} ${p.cert ? "is-cert" : ""}" data-k="${k}" aria-label="Open photo: ${esc(p.caption)}, ${esc(p.date)}"><img src="${esc(p.src)}" alt="" loading="lazy" style="object-position:${esc(p.focus || "50% 50%")}">${stamp(p.date)}<span>${esc(p.caption)}</span></button>`;
   const draw = () => {
-    const a = pages[at], pics = a.pics.slice(0, 4), right = pics.slice(1);
-    $("#pageL").innerHTML = `<span class="page-date">${esc(a.stamp || a.date)}</span><h3>${esc(a.title)}</h3><p>${esc((a.story || [])[0] || "")}</p>${right.length ? snap(pics[0], 0) : ""}<a href="#award-${PROFILE.awards.indexOf(a)}">the whole story →</a>`;
+    const a = pages[at], all = inBook(a), pics = all.slice(0, 4), right = pics.slice(1);
+    $("#pageL").innerHTML = `<span class="page-date">${esc(a.stamp || a.date)}</span><h3>${esc(a.title)}</h3><p>${esc((a.story || [])[0] || "")}</p>${right.length ? snap(pics[0], 0) : ""}<a href="${a.page || `#award-${a.id}`}">the whole story →</a>`;
     $("#pageR").className = `page page-r n${right.length || 1}`;
-    $("#pageR").innerHTML = (right.length ? right.map((p, k) => snap(p, k + 1)) : [snap(pics[0], 0)]).join("") + (a.pics.length > 4 ? `<span class="more">+ ${a.pics.length - 4} more</span>` : "");
+    $("#pageR").innerHTML = (right.length ? right.map((p, k) => snap(p, k + 1)) : [snap(pics[0], 0)]).join("") + (all.length > 4 ? `<button type="button" class="more" data-k="4">+ ${all.length - 4} more, tap to see them</button>` : "");
     $("#albumCount").textContent = `${at + 1} / ${pages.length}`;
     tabs.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-current", k === at ? "true" : "false"));
   };
@@ -730,7 +408,7 @@ document.querySelectorAll(".still").forEach((s) => s.addEventListener("click", (
   tabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) go(+b.dataset.k); });
   $("#albumPrev").addEventListener("click", () => go(at - 1));
   $("#albumNext").addEventListener("click", () => go(at + 1));
-  book.addEventListener("click", (e) => { const b = e.target.closest(".snap"); if (b) openLightbox(pages[at].pics, +b.dataset.k); });
+  book.addEventListener("click", (e) => { const b = e.target.closest("button[data-k]"); if (b) openLightbox(inBook(pages[at]), +b.dataset.k); });
   let x0 = null;
   book.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
   book.addEventListener("touchend", (e) => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) go(at + (dx < 0 ? 1 : -1)); });
@@ -771,14 +449,7 @@ document.querySelectorAll(".still").forEach((s) => s.addEventListener("click", (
   addEventListener("resize", () => { resize(); if (reduceMotion) draw(); });
 })();
 
-/* ---------- reveal on scroll ---------- */
-const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-  if (!e.isIntersecting) return;
-  e.target.classList.add("in");
-  e.target.querySelectorAll(".bar span").forEach((b) => (b.style.width = b.dataset.w + "%"));
-  io.unobserve(e.target);
-}), { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
-document.querySelectorAll(".reveal, .milestone").forEach((el) => io.observe(el));
+startReveal();
 
 /* ---------- the road path ---------- */
 const wrap = $("#road-wrap"), svg = $("#roadSvg"), path = $("#roadPath"), ghost = $("#roadGhost");
@@ -787,7 +458,7 @@ function buildRoad() {
   const box = wrap.getBoundingClientRect();
   svg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
   $("#roadGrad").setAttribute("y2", box.height); // userSpaceOnUse so a straight (mobile) line still gets a stroke
-  const pts = [...wrap.querySelectorAll(".node")].map((n) => { const r = n.getBoundingClientRect(); return { x: r.left - box.left + r.width / 2, y: r.top - box.top + r.height / 2 }; });
+  const pts = [...wrap.querySelectorAll(".milestone:not([hidden]) .node")].map((n) => { const r = n.getBoundingClientRect(); return { x: r.left - box.left + r.width / 2, y: r.top - box.top + r.height / 2 }; });
   if (!pts.length) return;
   const mobile = innerWidth <= 780;
   const cx = mobile ? pts[0].x : box.width / 2;
@@ -814,7 +485,7 @@ function drawRoad() {
 /* ---------- Mini Leen, the narrator ---------- */
 const narrator = $("#narrator"), bubble = $("#bubble"), textEl = $("#bubbleText"), character = $("#character");
 let scene = "hero", lineIdx = {}, typing = null, bubbleOpen = true;
-const POSES = { hero: "pose-wave", camera: "pose-photo", credits: "pose-wave", craft: "pose-photo", screening: "pose-photo", awards: "pose-wave", stills: "pose-photo" };
+const POSES = { hero: "pose-wave", camera: "pose-photo", credits: "pose-wave", craft: "pose-photo", screening: "pose-photo", awards: "pose-wave", mun: "pose-photo", stills: "pose-photo" };
 
 function setPose(name) { character.classList.remove("pose-wave", "pose-photo"); if (name) character.classList.add(name); }
 let tuck = null;
