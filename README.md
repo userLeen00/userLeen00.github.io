@@ -45,6 +45,7 @@ Each award gets a folder in `assets/awards/` holding a straightened `certificate
   projectsTitle: "Where I've volunteered", // optional list with its heading
   projects: [{ name: "HTUMUN ’26", role: "Deputy Head of Media" }],
   thanks: { name: "Eng. Muna Saadeh", text: "for helping me." }, // optional
+  // tall photo? add focus: "50% 75%" to a photo to choose the part the stack shows
   photos: [                              // the swipeable deck; leave [] for none
     { src: "assets/awards/media/photo-1.jpg", caption: "Receiving the certificate" },
   ],

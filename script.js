@@ -72,7 +72,8 @@ const PROFILE = {
      - crew:  people you worked with, e.g. ["Leen Ayasra", "Sara ..."] (hidden when empty)
      - projects: [{ name, role }] list, with its heading in projectsTitle (optional)
      - thanks: { name, text }, a special thank-you line (optional)
-     - photos: [{ src, caption }]; leave empty to show the certificate alone
+     - photos: [{ src, caption }]; leave empty to show the certificate alone.
+       For tall photos add focus: "50% 75%" to choose which part the stack shows
      Put the files in assets/awards/<folder>/ */
   awards: [
     {
@@ -93,7 +94,7 @@ const PROFILE = {
         { name: "Engineering Managing Society", role: "Head of Media" },
         { name: "HTUMUN ’26", role: "Deputy Head of Media" },
         { name: "SUMO Robot Contest", role: "Volunteer and event filming" },
-        { name: "MicroMouse National Contest", role: "Organizing team" },
+        { name: "MicroMouse National Contest", role: "Recognised for helping organize it" },
       ],
       thanks: { name: "Eng. Muna Saadeh", text: "for helping me through this whole journey." },
       crew: [],
@@ -119,15 +120,28 @@ const PROFILE = {
     {
       title: "MicroMouse 2026 National Contest",
       issuer: "IEEE RAS Student Chapter · Al Hussein Technical University",
-      role: "Organizing team",
+      role: "Contestant",
       date: "October 5, 2026",
       badge: "Appreciation",
       certificate: "assets/awards/micromouse/certificate.jpg",
       story: [
         "Recognised for exceptional skill, leadership and creativity in organizing and running the 2026 MicroMouse Robot National Contest, where autonomous robots race to solve a maze.",
+        "I was on the contest floor too, competing with a robot built around an ESP32.",
       ],
       crew: [],
-      photos: [],
+      photos: [
+        { src: "assets/awards/micromouse/photo-1.jpg", caption: "Certificate in hand", focus: "50% 50%" },
+        { src: "assets/awards/micromouse/photo-2.jpg", caption: "Contest day" },
+        { src: "assets/awards/micromouse/photo-3.jpg", caption: "Contestant badges, next to the maze", focus: "50% 95%" },
+        { src: "assets/awards/micromouse/photo-4.jpg", caption: "The robot, powered on", focus: "50% 62%" },
+        { src: "assets/awards/micromouse/photo-5.jpg", caption: "Soldered board: ESP32, motor driver and power" },
+        { src: "assets/awards/micromouse/photo-6.jpg", caption: "ESP32, the robot’s brain", focus: "50% 35%" },
+        { src: "assets/awards/micromouse/photo-7.jpg", caption: "Motor and encoder", focus: "50% 60%" },
+        { src: "assets/awards/micromouse/photo-8.jpg", caption: "TMC2225 motor driver", focus: "50% 28%" },
+        { src: "assets/awards/micromouse/photo-9.jpg", caption: "The driver’s heat sink", focus: "50% 68%" },
+        { src: "assets/awards/micromouse/photo-10.jpg", caption: "Motion sensor", focus: "50% 75%" },
+        { src: "assets/awards/micromouse/photo-11.jpg", caption: "ESP32 up close", focus: "50% 55%" },
+      ],
     },
     {
       title: "HTUMUN ’26",
@@ -141,8 +155,22 @@ const PROFILE = {
       ],
       crew: [],
       photos: [
+        { src: "assets/awards/htumun/photo-16.jpg", caption: "The official HTUMUN team photo" },
         { src: "assets/awards/htumun/photo-1.jpg", caption: "On the podium at HTUMUN ’26" },
         { src: "assets/awards/htumun/photo-2.jpg", caption: "Reviewing shots with the media team" },
+        { src: "assets/awards/htumun/photo-3.jpg", caption: "Certificate selfie" },
+        { src: "assets/awards/htumun/photo-4.jpg", caption: "Part of the HTUMUN crew" },
+        { src: "assets/awards/htumun/photo-5.jpg", caption: "Writing on the knafeh in pistachio", focus: "50% 55%" },
+        { src: "assets/awards/htumun/photo-6.jpg", caption: "Outside the Security Council" },
+        { src: "assets/awards/htumun/photo-7.jpg", caption: "Camera always on me", focus: "50% 75%" },
+        { src: "assets/awards/htumun/photo-8.jpg", caption: "Conference smiles" },
+        { src: "assets/awards/htumun/photo-9.jpg", caption: "With the media team", focus: "50% 75%" },
+        { src: "assets/awards/htumun/photo-10.jpg", caption: "Conference mascot approved", focus: "50% 74%" },
+        { src: "assets/awards/htumun/photo-11.jpg", caption: "Behind the podium" },
+        { src: "assets/awards/htumun/photo-12.jpg", caption: "Caught on camera", focus: "50% 74%" },
+        { src: "assets/awards/htumun/photo-13.jpg", caption: "Speaking at the podium" },
+        { src: "assets/awards/htumun/photo-14.jpg", caption: "Gavel moment" },
+        { src: "assets/awards/htumun/photo-15.jpg", caption: "The stage before everyone arrived", focus: "50% 40%" },
       ],
     },
     {
@@ -157,9 +185,14 @@ const PROFILE = {
       ],
       crew: [],
       photos: [
+        { src: "assets/awards/sumo/photo-5.jpg", caption: "At the SUMO Contest 2026 backdrop" },
         { src: "assets/awards/sumo/photo-1.jpg", caption: "Filming the matches" },
         { src: "assets/awards/sumo/photo-2.jpg", caption: "The volunteer crew" },
         { src: "assets/awards/sumo/photo-3.jpg", caption: "Team photo" },
+        { src: "assets/awards/sumo/photo-9.jpg", caption: "Contest day, arenas full" },
+        { src: "assets/awards/sumo/photo-8.jpg", caption: "On the edge of the arena" },
+        { src: "assets/awards/sumo/photo-6.jpg", caption: "After the crowd went home" },
+        { src: "assets/awards/sumo/photo-7.jpg", caption: "The same moment, on my camera", focus: "50% 70%" },
         { src: "assets/awards/sumo/photo-4.jpg", caption: "Thank you to our amazing volunteers" },
       ],
     },
@@ -327,7 +360,7 @@ $("#awardsList").innerHTML = PROFILE.awards.map((a, i) => {
   const deck = hasPhotos ? `
     <div class="deck-wrap reveal">
       <div class="deck" tabindex="0" role="group" aria-roledescription="photo stack" aria-label="${esc(a.title)} photos, use arrow keys to flip">
-        ${a.photos.map((p, j) => `<figure class="deck-card" data-j="${j}"><img src="${esc(p.src)}" alt="${esc(p.caption || a.title)}" loading="lazy" draggable="false"><figcaption>${esc(p.caption || "")}</figcaption></figure>`).join("")}
+        ${a.photos.map((p, j) => `<figure class="deck-card" data-j="${j}"><img src="${esc(p.src)}" alt="${esc(p.caption || a.title)}" loading="lazy" draggable="false"${p.focus ? ` style="object-position:${esc(p.focus)}"` : ""}><figcaption>${esc(p.caption || "")}</figcaption></figure>`).join("")}
       </div>
       <div class="deck-ui">
         <button type="button" class="deck-prev" aria-label="Previous photo">‹</button>
