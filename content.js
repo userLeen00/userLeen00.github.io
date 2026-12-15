@@ -123,7 +123,7 @@ const PROFILE = {
     { title: "JARVIS", type: "Desktop assistant · Still growing", wide: true, phone: true,
       text: "My own assistant for the Mac: a glowing pink orb that floats on my desktop. I say “Hey Jarvis” and it listens, on my Mac only, then answers in text or out loud.",
       points: ["Small questions go to Gemini, personal or harder ones go to Claude, and every answer says who replied.", "It always asks me before it uses Claude.", "Only Claude can see the facts about me, and my keys stay in the Mac's Keychain.", "Next: my calendar, my mail and my music."],
-      tags: ["Electron", "JavaScript", "Swift", "On-device voice"], lock: "Private code, happy to demo it",
+      tags: ["Electron", "JavaScript", "Swift", "On-device voice"], link: "https://github.com/userLeen00/jarvis",
       shots: [{ src: "assets/projects/jarvis-1.jpg", caption: "JARVIS at home on my desktop" }, { src: "assets/projects/jarvis-2.jpg", caption: "“I'm listening…”" }, { src: "assets/projects/jarvis-3.jpg", caption: "I asked it what projects I have done" }] },
     { title: "StockNest", type: "Warehouse system · PHP & MySQL",
       text: "An inventory system for a furniture warehouse. Staff record stock and damaged items, the manager follows move requests, and reports show what is running low.",
