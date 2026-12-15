@@ -72,6 +72,8 @@ const PROFILE = {
      - crew:  people you worked with, e.g. ["Leen Ayasra", "Sara ..."] (hidden when empty)
      - crewTitle: heading above the names (default "Worked with")
      - cover + coverCaption: use a photo instead of a certificate when there is none
+     - label: replaces "Award 01" above the frame, e.g. "Collaboration" (optional)
+     - link: { text, url }, a button under the story (optional)
      - projects: [{ name, role }] list, with its heading in projectsTitle (optional)
      - thanks: { name, text }, a special thank-you line (optional)
      - photos: [{ src, caption }]; leave empty to show the certificate alone.
@@ -218,6 +220,23 @@ const PROFILE = {
         { src: "assets/awards/sumo/photo-7.jpg", caption: "The same moment, on my camera", focus: "50% 70%" },
         { src: "assets/awards/sumo/photo-4.jpg", caption: "Thank you to our amazing volunteers" },
       ],
+    },
+    {
+      label: "Collaboration",
+      title: "Building Apps with Vibe Coding Tools",
+      issuer: "Kernel · Broccoli Platform",
+      role: "Worked with Kernel",
+      date: "November 2026",
+      badge: "Kernel",
+      cover: "assets/awards/kernel/photo-1.jpg",
+      coverCaption: "At Kernel",
+      story: [
+        "I worked with Kernel, an AI company, on a free lecture about building web and mobile apps using vibe coding tools.",
+        "The lecture was given by Eng. Abdullah Alghwairi, Kernel's founder and CEO, and announced with Broccoli Platform.",
+      ],
+      link: { text: "See the post on Instagram", url: "https://www.instagram.com/p/DfQJ2A3No6P/" },
+      crew: [],
+      photos: [],
     },
   ],
 
@@ -395,7 +414,7 @@ $("#awardsList").innerHTML = PROFILE.awards.map((a, i) => {
   return `
   <article class="award-scene ${hasPhotos ? "" : "solo"} ${i % 2 ? "flip" : ""}" data-award="${i}">
     <div class="award-main reveal">
-      <div class="award-num">Award ${String(i + 1).padStart(2, "0")}</div>
+      <div class="award-num">${a.label ? esc(a.label) : `Award ${String(i + 1).padStart(2, "0")}`}</div>
       <div class="cert-frame">
         <button type="button" class="cert" aria-label="View the ${esc(a.title)} ${a.certificate ? "certificate" : "photo"} full size">
           ${a.badge ? `<span class="cert-badge ${i % 2 ? "rose" : ""}">★ ${esc(a.badge)}</span>` : ""}
@@ -407,6 +426,7 @@ $("#awardsList").innerHTML = PROFILE.awards.map((a, i) => {
         <h3>${esc(a.title)}</h3>
         <div class="issuer">${esc(a.issuer)}</div>
         ${(a.story || []).map((s) => `<p class="story">${esc(s)}</p>`).join("")}
+        ${a.link ? `<a class="award-link" href="${esc(a.link.url)}" ${ext(a.link.url)}>${esc(a.link.text)} <span>→</span></a>` : ""}
         ${a.projects && a.projects.length ? `<div class="projects"><span class="mono">${esc(a.projectsTitle || "Projects")}</span><ul>${a.projects.map((p) => `<li><strong>${esc(p.name)}</strong><span>${esc(p.role || "")}</span></li>`).join("")}</ul></div>` : ""}
         ${a.thanks ? `<p class="thanks"><span class="mono">Special thanks</span><strong>${esc(a.thanks.name)}</strong> ${esc(a.thanks.text || "")}</p>` : ""}
         ${a.crew && a.crew.length ? `<div class="crew"><span class="mono">${esc(a.crewTitle || "Worked with")}</span><ul class="chips">${a.crew.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>` : ""}

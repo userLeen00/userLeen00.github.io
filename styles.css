@@ -287,6 +287,8 @@ em { font-family: var(--serif); font-style: italic; font-weight: 300; color: var
 .award-info .issuer { font-family: var(--serif); font-style: italic; color: var(--champ); margin-bottom: 16px; }
 .award-info .story { color: var(--muted); font-size: .98rem; max-width: 560px; }
 .award-info .story + .story { margin-top: 10px; }
+.award-link { display: inline-flex; gap: 8px; margin-top: 22px; padding: 12px 20px; border: 1px solid rgba(242,167,195,.35); border-radius: 999px; color: var(--rose); font-size: .9rem; transition: background .3s var(--ease); }
+.award-link:hover, .award-link:focus-visible { background: rgba(242,167,195,.1); }
 .crew { margin-top: 20px; }
 .crew .mono { color: var(--muted); font-size: .62rem; display: block; margin-bottom: 8px; }
 .projects { margin-top: 26px; }
