@@ -43,7 +43,7 @@ Browsers only allow sound after a click, so the opening screen asks first. The b
 - To change the music, replace `assets/sounds/music.mp3`. Use music you are allowed to publish.
 - The volumes are in the `VOL` line at the top of `sound.js`.
 - A video with `feature: true`, and a road stop with a `clip`, play by themselves when you scroll to them (only if the sound is on).
-- Where the sounds come from: `assets/sounds/CREDITS.txt`. Keep the music credit in the footer.
+- Where the sounds come from: `assets/sounds/CREDITS.txt`. All are public domain.
 
 ## Add your videos
 
