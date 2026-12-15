@@ -11,12 +11,13 @@ const PROFILE = {
   study: "HTU",
   github: "userLeen00", // repos load live from this account
   tagline:
-    "From stories told through a lens, to systems that run businesses, to an AI assistant of my own. This is the road so far, and the road ahead.",
+    "I'm the one with the camera. I photograph, film and edit, I study IT at HTU, and I'm building my way to an AI assistant of my own. This is my road so far, and the road ahead.",
 
   /* Mini Leen's lines, per scene. She speaks the first line when you
      arrive at a scene; tapping her plays the next one. */
   narrator: {
     hero: ["Hi! I'm Mini Leen, your guide for tonight's screening. Scroll down and I'll walk you through it.", "Psst, the rings are new. Every chapter of this road earned one."],
+    camera: ["This is my favourite part. Press the shutter! 📸", "Tap the photo to flip it. There's a date and a story on the back.", "The album is down there too. One page for every event."],
     craft: ["Three crafts: media, IT and web. I never could pick just one.", "Media taught me how people feel. IT taught me how things actually work."],
     road: ["This is the plot. Gold is what I've reached, pink is what I'm filming right now, lilac is still a dream.", "Keep scrolling. The road draws itself as you go.", "Spoiler: the ending involves building my own JARVIS."],
     work: ["The filmography. StockNest is the big one in production right now.", "Every project here started as a 'what if'."],
@@ -26,6 +27,27 @@ const PROFILE = {
     source: ["Behind the scenes, this is my real GitHub, loaded live.", "Robots, salons, bakeries, health data... I build a bit of everything."],
     quote: ["That's the whole philosophy, really."],
     credits: ["Roll credits! Want to be in the sequel? Say hi below.", "Thanks for watching. 💗"],
+  },
+
+  /* 📷 The camera near the top. Each press of the shutter prints the next photo
+     in "roll" (use any photo that is already in an award below). "portrait" is
+     the photo of you on the opening screen. */
+  camera: {
+    portrait: { src: "assets/awards/htumun/photo-7.jpg", date: "26–28 SEP 2026", caption: "me, camera always on", focus: "62% 70%" },
+    roll: [
+      "assets/awards/htumun/photo-12.jpg",
+      "assets/awards/sumo/photo-1.jpg",
+      "assets/awards/volunteering/photo-1.jpg",
+      "assets/awards/media/photo-3.jpg",
+      "assets/awards/international-week/photo-2.jpg",
+      "assets/awards/htumun/photo-7.jpg",
+      "assets/awards/deathroll/photo-2.jpg",
+      "assets/awards/micromouse/photo-4.jpg",
+      "assets/awards/htumun/photo-5.jpg",
+      "assets/awards/media/photo-2.jpg",
+      "assets/awards/sumo/photo-7.jpg",
+      "assets/awards/volunteering/photo-3.jpg",
+    ],
   },
 
   craft: [
@@ -78,17 +100,21 @@ const PROFILE = {
      - thanks: { name, text }, a special thank-you line (optional)
      - photos: [{ src, caption }]; leave empty to show the certificate alone.
        For tall photos add focus: "50% 75%" to choose which part the stack shows
+       Add note: "..." to write the story on the back of the photo
+     - stamp: the orange date printed on the photos; add date: "18 SEP 2026"
+       to a single photo when it was taken on a different day
      Put the files in assets/awards/<folder>/ */
   awards: [
     {
       title: "172 Hours of Volunteering",
+      short: "172 hours",
       issuer: "Al Hussein Technical University · Office of the President & Student Affairs",
       role: "Volunteer",
-      date: "Academic year 2025 / 2026",
+      date: "Honoured on December 14, 2026",
       badge: "172 hours",
       certificate: "assets/awards/volunteering/certificate.jpg",
       story: [
-        "HTU thanked me for outstanding effort and active participation in serving the community: 172 hours of volunteer work in a single academic year.",
+        "On December 14, 2026, HTU honoured its student volunteers on stage, and I was one of them: 172 hours of volunteer work in a single academic year, 2025 / 2026.",
         "Most of my volunteering happens behind a camera: covering events, helping HTU staff and giving student projects a voice. This one means a lot to me.",
       ],
       projectsTitle: "Where I've volunteered",
@@ -102,14 +128,23 @@ const PROFILE = {
       ],
       thanks: { name: "Eng. Muna Saadeh", text: "for helping me through this whole journey." },
       crew: [],
-      photos: [],
+      stamp: "14 DEC 2026",
+      photos: [
+        { src: "assets/awards/volunteering/photo-1.jpg", caption: "172 hours, in my hands", focus: "50% 62%", note: "They called my name for 172 hours of volunteering in one year. I won't forget this day." },
+        { src: "assets/awards/volunteering/photo-2.jpg", caption: "Proud day, side by side", focus: "50% 42%" },
+        { src: "assets/awards/volunteering/photo-3.jpg", caption: "On stage at HTU", note: "HTU honoured its student volunteers, and this was my turn to walk up." },
+        { src: "assets/awards/volunteering/photo-4.jpg", caption: "Seen from the crowd", focus: "50% 55%" },
+        { src: "assets/awards/volunteering/photo-5.jpg", caption: "After the ceremony, all smiles" },
+      ],
     },
     {
       title: "HTU International Week",
+      short: "International Week",
       issuer: "Office of International Relations · Al Hussein Technical University",
       role: "Head of Media",
       date: "November 10 – 12, 2026",
       badge: "Head of Media",
+      stamp: "10–12 NOV 2026",
       cover: "assets/awards/international-week/photo-1.jpg",
       coverCaption: "The International Week team",
       story: [
@@ -119,17 +154,19 @@ const PROFILE = {
       crewTitle: "My media team",
       crew: ["Saba Obaidat", "Raghad Malas", "Leen Ayasra", "Rand"],
       photos: [
-        { src: "assets/awards/international-week/photo-2.jpg", caption: "International Day food corner" },
+        { src: "assets/awards/international-week/photo-2.jpg", caption: "International Day food corner", note: "Three days, countless posts and stories. I was Head of Media, running from stand to stand with my team." },
         { src: "assets/awards/international-week/photo-3.jpg", caption: "With the team at the food stalls", focus: "50% 40%" },
         { src: "assets/awards/international-week/photo-4.jpg", caption: "Coffee break between shoots" },
       ],
     },
     {
       title: "HTU Media Best Recap Competition",
+      short: "Best Recap",
       issuer: "HTU Media · Dean of Student Affairs",
       role: "1st place · Videography & editing",
       date: "2026",
       badge: "1st place",
+      stamp: "12 NOV 2026",
       certificate: "assets/awards/media/certificate.jpg",
       story: [
         "First place! Our one-minute recap of International Week won the HTU Media club's Best Recap competition, announced on stage as the best International Week video.",
@@ -138,16 +175,18 @@ const PROFILE = {
       crew: ["Leen Ayasra"],
       photos: [
         { src: "assets/awards/media/photo-1.jpg", caption: "Receiving the Certificate of Achievement" },
-        { src: "assets/awards/media/photo-2.jpg", caption: "“And the winners are…”" },
-        { src: "assets/awards/media/photo-3.jpg", caption: "Late-night edit of the winning recap" },
+        { src: "assets/awards/media/photo-2.jpg", caption: "“And the winners are…”", note: "Best International Week video. Leen Ayasra and I filmed it, I edited it, and we won first place." },
+        { src: "assets/awards/media/photo-3.jpg", caption: "Late-night edit of the winning recap", note: "Timeline full, city lights behind the screen. This edit won first place." },
       ],
     },
     {
       title: "DeathRoll · Combat Robot Team",
+      short: "DeathRoll",
       issuer: "HTU Hackerspace",
       role: "Media coverage & editing",
       date: "2026",
       badge: "2nd place team",
+      stamp: "18 NOV 2026",
       cover: "assets/awards/deathroll/photo-1.jpg",
       coverCaption: "The DeathRoll team with the RoboFight trophy",
       story: [
@@ -156,18 +195,20 @@ const PROFILE = {
       ],
       crew: [],
       photos: [
-        { src: "assets/awards/deathroll/photo-2.jpg", caption: "The runner-up trophy, next to DeathRoll" },
+        { src: "assets/awards/deathroll/photo-2.jpg", caption: "The runner-up trophy, next to DeathRoll", note: "Runner-up at RoboFight 2026. My job is to make sure everyone sees this robot fight." },
         { src: "assets/awards/deathroll/photo-3.jpg", caption: "Team photo with the trophy", focus: "50% 100%" },
-        { src: "assets/awards/deathroll/photo-4.jpg", caption: "Planning with the team", focus: "50% 72%" },
+        { src: "assets/awards/deathroll/photo-4.jpg", caption: "Planning with the team", focus: "50% 72%", date: "2026" },
       ],
     },
     {
       title: "MicroMouse 2026 National Contest",
+      short: "MicroMouse",
       issuer: "IEEE RAS Student Chapter · Al Hussein Technical University",
       role: "Contestant",
       date: "October 5, 2026",
       badge: "Appreciation",
       certificate: "assets/awards/micromouse/certificate.jpg",
+      stamp: "5 OCT 2026",
       story: [
         "Recognised for exceptional skill, leadership and creativity in organizing and running the 2026 MicroMouse Robot National Contest, where autonomous robots race to solve a maze.",
         "I was on the contest floor too, competing with a robot built around an ESP32.",
@@ -177,23 +218,25 @@ const PROFILE = {
         { src: "assets/awards/micromouse/photo-1.jpg", caption: "Certificate in hand", focus: "50% 50%" },
         { src: "assets/awards/micromouse/photo-2.jpg", caption: "Contest day" },
         { src: "assets/awards/micromouse/photo-3.jpg", caption: "Contestant badges, next to the maze", focus: "50% 95%" },
-        { src: "assets/awards/micromouse/photo-4.jpg", caption: "The robot, powered on", focus: "50% 62%" },
-        { src: "assets/awards/micromouse/photo-5.jpg", caption: "Soldered board: ESP32, motor driver and power" },
-        { src: "assets/awards/micromouse/photo-6.jpg", caption: "ESP32, the robot’s brain", focus: "50% 35%" },
-        { src: "assets/awards/micromouse/photo-7.jpg", caption: "Motor and encoder", focus: "50% 60%" },
-        { src: "assets/awards/micromouse/photo-8.jpg", caption: "TMC2225 motor driver", focus: "50% 28%" },
-        { src: "assets/awards/micromouse/photo-9.jpg", caption: "The driver’s heat sink", focus: "50% 68%" },
-        { src: "assets/awards/micromouse/photo-10.jpg", caption: "Motion sensor", focus: "50% 75%" },
-        { src: "assets/awards/micromouse/photo-11.jpg", caption: "ESP32 up close", focus: "50% 55%" },
+        { src: "assets/awards/micromouse/photo-4.jpg", caption: "The robot, powered on", focus: "50% 62%", date: "4 OCT 2026", note: "An ESP32, a motor driver and a lot of soldering, awake one day before the contest." },
+        { src: "assets/awards/micromouse/photo-5.jpg", caption: "Soldered board: ESP32, motor driver and power", date: "OCT 2026" },
+        { src: "assets/awards/micromouse/photo-6.jpg", caption: "ESP32, the robot’s brain", focus: "50% 35%", date: "1 OCT 2026" },
+        { src: "assets/awards/micromouse/photo-7.jpg", caption: "Motor and encoder", focus: "50% 60%", date: "1 OCT 2026" },
+        { src: "assets/awards/micromouse/photo-8.jpg", caption: "TMC2225 motor driver", focus: "50% 28%", date: "1 OCT 2026" },
+        { src: "assets/awards/micromouse/photo-9.jpg", caption: "The driver’s heat sink", focus: "50% 68%", date: "1 OCT 2026" },
+        { src: "assets/awards/micromouse/photo-10.jpg", caption: "Motion sensor", focus: "50% 75%", date: "OCT 2026" },
+        { src: "assets/awards/micromouse/photo-11.jpg", caption: "ESP32 up close", focus: "50% 55%", date: "OCT 2026" },
       ],
     },
     {
       title: "HTUMUN ’26",
+      short: "HTUMUN",
       issuer: "HTU Model United Nations",
       role: "Deputy Head of Media",
       date: "September 26 – 28, 2026",
       badge: "Organizer",
       certificate: "assets/awards/htumun/certificate.jpg",
+      stamp: "26–28 SEP 2026",
       story: [
         "Organized HTUMUN ’26 as Deputy Head of Media, leading coverage across three days of committees, debate and ceremonies.",
       ],
@@ -201,17 +244,17 @@ const PROFILE = {
       photos: [
         { src: "assets/awards/htumun/photo-16.jpg", caption: "The official HTUMUN team photo" },
         { src: "assets/awards/htumun/photo-1.jpg", caption: "On the podium at HTUMUN ’26" },
-        { src: "assets/awards/htumun/photo-2.jpg", caption: "Reviewing shots with the media team" },
+        { src: "assets/awards/htumun/photo-2.jpg", caption: "Reviewing shots with the media team", date: "26 SEP 2026" },
         { src: "assets/awards/htumun/photo-3.jpg", caption: "Certificate selfie" },
         { src: "assets/awards/htumun/photo-4.jpg", caption: "Part of the HTUMUN crew" },
-        { src: "assets/awards/htumun/photo-5.jpg", caption: "Writing on the knafeh in pistachio", focus: "50% 55%" },
+        { src: "assets/awards/htumun/photo-5.jpg", caption: "Writing on the knafeh in pistachio", focus: "50% 55%", note: "Some stories are written in pistachio." },
         { src: "assets/awards/htumun/photo-6.jpg", caption: "Outside the Security Council" },
-        { src: "assets/awards/htumun/photo-7.jpg", caption: "Camera always on me", focus: "50% 75%" },
+        { src: "assets/awards/htumun/photo-7.jpg", caption: "Camera always on me", focus: "50% 75%", note: "Badge on, camera on my shoulder. Three days of HTUMUN as Deputy Head of Media." },
         { src: "assets/awards/htumun/photo-8.jpg", caption: "Conference smiles" },
         { src: "assets/awards/htumun/photo-9.jpg", caption: "With the media team", focus: "50% 75%" },
         { src: "assets/awards/htumun/photo-10.jpg", caption: "Conference mascot approved", focus: "50% 74%" },
         { src: "assets/awards/htumun/photo-11.jpg", caption: "Behind the podium" },
-        { src: "assets/awards/htumun/photo-12.jpg", caption: "Caught on camera", focus: "50% 74%" },
+        { src: "assets/awards/htumun/photo-12.jpg", caption: "Caught on camera", focus: "50% 74%", note: "A photo of a photo. I really do love cameras." },
         { src: "assets/awards/htumun/photo-13.jpg", caption: "Speaking at the podium" },
         { src: "assets/awards/htumun/photo-14.jpg", caption: "Gavel moment" },
         { src: "assets/awards/htumun/photo-15.jpg", caption: "The stage before everyone arrived", focus: "50% 40%" },
@@ -219,34 +262,38 @@ const PROFILE = {
     },
     {
       title: "SUMO Robot Contest 2026",
+      short: "SUMO",
       issuer: "Al Hussein Technical University · Office of the President",
       role: "Volunteer",
       date: "September 17, 2026",
       badge: "Appreciation",
       certificate: "assets/awards/sumo/certificate.jpg",
+      stamp: "SEP 2026",
       story: [
         "Volunteered at the SUMO Robot Contest 2026, where robots battle to push each other out of the ring, and captured the action on camera.",
       ],
       crew: [],
       photos: [
-        { src: "assets/awards/sumo/photo-5.jpg", caption: "At the SUMO Contest 2026 backdrop" },
-        { src: "assets/awards/sumo/photo-1.jpg", caption: "Filming the matches" },
+        { src: "assets/awards/sumo/photo-5.jpg", caption: "At the SUMO Contest 2026 backdrop", date: "18 SEP 2026" },
+        { src: "assets/awards/sumo/photo-1.jpg", caption: "Filming the matches", date: "18 SEP 2026", note: "Robots pushing each other out of the ring, and me on the floor trying to get the shot." },
         { src: "assets/awards/sumo/photo-2.jpg", caption: "The volunteer crew" },
         { src: "assets/awards/sumo/photo-3.jpg", caption: "Team photo" },
-        { src: "assets/awards/sumo/photo-9.jpg", caption: "Contest day, arenas full" },
-        { src: "assets/awards/sumo/photo-8.jpg", caption: "On the edge of the arena" },
-        { src: "assets/awards/sumo/photo-6.jpg", caption: "After the crowd went home" },
-        { src: "assets/awards/sumo/photo-7.jpg", caption: "The same moment, on my camera", focus: "50% 70%" },
+        { src: "assets/awards/sumo/photo-9.jpg", caption: "Contest day, arenas full", date: "18 SEP 2026" },
+        { src: "assets/awards/sumo/photo-8.jpg", caption: "On the edge of the arena", date: "18 SEP 2026" },
+        { src: "assets/awards/sumo/photo-6.jpg", caption: "After the crowd went home", date: "18 SEP 2026" },
+        { src: "assets/awards/sumo/photo-7.jpg", caption: "The same moment, on my camera", focus: "50% 70%", date: "18 SEP 2026", note: "The theatre was empty and the arenas were quiet. One last photo on my camera." },
         { src: "assets/awards/sumo/photo-4.jpg", caption: "Thank you to our amazing volunteers" },
       ],
     },
     {
       label: "Course",
       title: "Building Web & Mobile Apps with Vibe Coding Tools",
+      short: "Kernel",
       issuer: "Kernel",
       role: "Course attendee",
       date: "November 2026",
       badge: "Course",
+      stamp: "NOV 2026",
       cover: "assets/awards/kernel/photo-1.jpg",
       coverCaption: "At Kernel",
       story: [
@@ -415,13 +462,21 @@ $("#reelGrid").innerHTML = PROFILE.reels.map((r) => {
   return `<figure>${media}<figcaption class="reel-cap"><span>${esc(r.title)}</span><span class="mono">${esc(r.note)}</span></figcaption></figure>`;
 }).join("");
 
+/* ---------- photos: every photo knows its date, caption and event ---------- */
+PROFILE.awards.forEach((a, i) => {
+  a.pics = [...(a.cover ? [{ src: a.cover, caption: a.coverCaption }] : []), ...(a.photos || [])]
+    .map((p) => Object.assign(p, { date: p.date || a.stamp || "", event: a.title, award: i, note: p.note || (a.story || [])[0] || "" }));
+});
+const ALL_PICS = PROFILE.awards.flatMap((a) => a.pics);
+const stamp = (d) => (d ? `<span class="stamp" aria-hidden="true">${esc(d)}</span>` : "");
+
 /* ---------- awards ---------- */
 $("#awardsList").innerHTML = PROFILE.awards.map((a, i) => {
   const hasPhotos = a.photos && a.photos.length;
   const deck = hasPhotos ? `
     <div class="deck-wrap reveal">
       <div class="deck" tabindex="0" role="group" aria-roledescription="photo stack" aria-label="${esc(a.title)} photos, use arrow keys to flip">
-        ${a.photos.map((p, j) => `<figure class="deck-card" data-j="${j}"><img src="${esc(p.src)}" alt="${esc(p.caption || a.title)}" loading="lazy" draggable="false"${p.focus ? ` style="object-position:${esc(p.focus)}"` : ""}><figcaption>${esc(p.caption || "")}</figcaption></figure>`).join("")}
+        ${a.photos.map((p, j) => `<figure class="deck-card" data-j="${j}"><img src="${esc(p.src)}" alt="${esc(p.caption || a.title)}" loading="lazy" draggable="false"${p.focus ? ` style="object-position:${esc(p.focus)}"` : ""}>${stamp(p.date)}<figcaption>${esc(p.caption || "")}</figcaption></figure>`).join("")}
       </div>
       <div class="deck-ui">
         <button type="button" class="deck-prev" aria-label="Previous photo">‹</button>
@@ -431,7 +486,7 @@ $("#awardsList").innerHTML = PROFILE.awards.map((a, i) => {
       <span class="deck-hint mono">swipe or drag the photo</span>
     </div>` : "";
   return `
-  <article class="award-scene ${hasPhotos ? "" : "solo"} ${i % 2 ? "flip" : ""}" data-award="${i}">
+  <article class="award-scene ${hasPhotos ? "" : "solo"} ${i % 2 ? "flip" : ""}" id="award-${i}" data-award="${i}">
     <div class="award-main reveal">
       <div class="award-num">${a.label ? esc(a.label) : `Award ${String(i + 1).padStart(2, "0")}`}</div>
       <div class="cert-frame">
@@ -458,11 +513,11 @@ $("#awardsList").innerHTML = PROFILE.awards.map((a, i) => {
 /* ---------- stills ---------- */
 const STILLS = [
   ...PROFILE.stills,
-  ...(PROFILE.includeAwardPhotosInStills ? PROFILE.awards.flatMap((a) => [...(a.cover ? [{ src: a.cover, caption: a.coverCaption }] : []), ...(a.photos || [])].map((p) => ({ src: p.src, caption: p.caption ? `${p.caption} · ${a.title}` : a.title }))) : []),
+  ...(PROFILE.includeAwardPhotosInStills ? ALL_PICS.map((p) => ({ src: p.src, date: p.date, caption: p.caption ? `${p.caption} · ${p.event}` : p.event })) : []),
 ];
 $("#stillsGrid").innerHTML = STILLS.map((s, i) => `
   <button type="button" class="still reveal" data-i="${i}" aria-label="Open photo: ${esc(s.caption || "")}">
-    <img src="${esc(s.src)}" alt="${esc(s.caption || "")}" loading="lazy"><figcaption>${esc(s.caption || "")}</figcaption>
+    <img src="${esc(s.src)}" alt="${esc(s.caption || "")}" loading="lazy">${stamp(s.date)}<figcaption>${esc(s.caption || "")}</figcaption>
   </button>`).join("");
 if (!STILLS.length) $("#stills").remove();
 
@@ -493,7 +548,7 @@ fetch(`https://api.github.com/users/${PROFILE.github}/repos?per_page=100&sort=pu
 
 /* ---------- lightbox ---------- */
 const lb = { el: $("#lightbox"), img: $("#lbImg"), cap: $("#lbCap"), list: [], i: 0, last: null };
-function lbShow() { const it = lb.list[lb.i]; lb.img.src = it.src; lb.img.alt = it.caption || ""; lb.cap.textContent = it.caption || ""; const many = lb.list.length > 1; $("#lbPrev").hidden = !many; $("#lbNext").hidden = !many; }
+function lbShow() { const it = lb.list[lb.i]; lb.img.src = it.src; lb.img.alt = it.caption || ""; lb.cap.textContent = [it.caption, it.date].filter(Boolean).join(" · "); const many = lb.list.length > 1; $("#lbPrev").hidden = !many; $("#lbNext").hidden = !many; }
 function openLightbox(list, i) { lb.list = list; lb.i = i; lb.last = document.activeElement; lbShow(); lb.el.hidden = false; document.body.style.overflow = "hidden"; $("#lbClose").focus(); }
 function closeLightbox() { lb.el.hidden = true; document.body.style.overflow = ""; lb.last && lb.last.focus && lb.last.focus(); }
 const lbStep = (d) => { lb.i = (lb.i + d + lb.list.length) % lb.list.length; lbShow(); };
@@ -509,7 +564,7 @@ addEventListener("keydown", (e) => {
 });
 
 /* certificates: gentle 3D tilt + sheen, tap to view full size */
-const CERT_LIST = PROFILE.awards.map((a) => ({ src: a.certificate || a.cover, caption: a.certificate ? `${a.title} · ${a.role}` : a.coverCaption || a.title }));
+const CERT_LIST = PROFILE.awards.map((a) => ({ src: a.certificate || a.cover, date: a.certificate ? "" : a.stamp, caption: a.certificate ? `${a.title} · ${a.role}` : a.coverCaption || a.title }));
 document.querySelectorAll(".award-scene").forEach((scene) => {
   const i = +scene.dataset.award, cert = $(".cert", scene);
   cert.addEventListener("click", () => openLightbox(CERT_LIST, i));
@@ -585,6 +640,102 @@ document.querySelectorAll(".award-scene").forEach((scene) => {
 
 /* stills open in the viewer */
 document.querySelectorAll(".still").forEach((s) => s.addEventListener("click", () => openLightbox(STILLS, +s.dataset.i)));
+
+/* ---------- my camera: press the shutter, a photo prints; tap it to flip ---------- */
+(() => {
+  const me = PROFILE.camera.portrait;
+  $("#heroPhoto").innerHTML = `<img src="${esc(me.src)}" alt="${esc(PROFILE.fullName)}" style="object-position:${esc(me.focus || "50% 50%")}">${stamp(me.date)}<figcaption>${esc(me.caption)}</figcaption>`;
+
+  const roll = PROFILE.camera.roll.map((src) => ALL_PICS.find((p) => p.src === src)).filter(Boolean);
+  const cam = $("#cam"), slot = $("#printSlot"), print = $("#print"), lens = $("#lensPhoto"), counter = $("#camCount");
+  if (!roll.length) { $("#camera").remove(); return; }
+  let i = -1, busy = false, audio = null;
+
+  const click = () => { // a tiny mechanical shutter sound, made in the browser
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      [0, 0.09].forEach((t, k) => {
+        const len = 0.035, buf = audio.createBuffer(1, audio.sampleRate * len, audio.sampleRate), d = buf.getChannelData(0);
+        for (let n = 0; n < d.length; n++) d[n] = (Math.random() * 2 - 1) * Math.pow(1 - n / d.length, 4);
+        const src = audio.createBufferSource(), f = audio.createBiquadFilter(), g = audio.createGain();
+        src.buffer = buf; f.type = "bandpass"; f.frequency.value = k ? 1900 : 3100; g.gain.value = 0.35;
+        src.connect(f).connect(g).connect(audio.destination); src.start(audio.currentTime + t);
+      });
+    } catch {}
+  };
+  const flip = (on) => {
+    print.classList.toggle("flipped", on);
+    print.setAttribute("aria-pressed", String(print.classList.contains("flipped")));
+    $("#printLink").hidden = false;
+  };
+  const shoot = (byHand) => {
+    if (busy) return;
+    busy = true;
+    i = (i + 1) % roll.length;
+    const p = roll[i], upNext = roll[(i + 1) % roll.length];
+    if (byHand) {
+      click(); cam.classList.add("pressed"); setTimeout(() => cam.classList.remove("pressed"), 180);
+      if (!reduceMotion) { const f = document.createElement("div"); f.className = "screen-flash"; document.body.appendChild(f); setTimeout(() => f.remove(), 600); }
+    }
+    flip(false);
+    print.setAttribute("aria-label", `${p.caption}, ${p.date}. Flip the photo to read its story`);
+    print.innerHTML = `<span class="print-face front"><img src="${esc(p.src)}" alt="" draggable="false" style="object-position:${esc(p.focus || "50% 50%")}">${stamp(p.date)}<span class="print-cap">${esc(p.caption)}</span></span>
+      <span class="print-face back"><span class="back-date">${esc(p.date)}</span><span class="back-event">${esc(p.event)}</span><span class="back-note">${esc(p.note)}</span></span>`;
+    $("#printLink").href = `#award-${p.award}`;
+    counter.textContent = String(roll.length - i).padStart(2, "0");
+    slot.classList.remove("out", "printing"); void slot.offsetWidth; slot.classList.add("printing");
+    setTimeout(() => { slot.classList.add("out"); lens.src = upNext.src; lens.style.objectPosition = upNext.focus || "50% 50%"; busy = false; }, reduceMotion ? 0 : 1500);
+  };
+  cam.addEventListener("click", () => shoot(true));
+
+  // tap or swipe the photo to flip it
+  let x0 = null;
+  print.addEventListener("pointerdown", (e) => { x0 = e.clientX; });
+  print.addEventListener("pointerup", (e) => { if (x0 !== null && Math.abs(e.clientX - x0) > 30) { flip(); print.dataset.swiped = "1"; } x0 = null; });
+  print.addEventListener("click", () => { if (print.dataset.swiped) { delete print.dataset.swiped; return; } flip(); });
+
+  lens.src = roll[0].src;
+  const first = new IntersectionObserver((en) => { if (en.some((e) => e.isIntersecting)) { first.disconnect(); if (i < 0) shoot(false); } }, { threshold: 0.35 });
+  first.observe(cam);
+})();
+
+/* ---------- the photo album: one spread per event ---------- */
+(() => {
+  const pages = PROFILE.awards.filter((a) => a.pics.length), book = $("#book"), tabs = $("#albumTabs");
+  if (!pages.length) { $("#album").remove(); return; }
+  const SHORT = (a) => a.short || a.title;
+  let at = 0, turning = false;
+  const snap = (p, k) => `<button type="button" class="snap s${k}" data-k="${k}" aria-label="Open photo: ${esc(p.caption)}, ${esc(p.date)}"><img src="${esc(p.src)}" alt="" loading="lazy" style="object-position:${esc(p.focus || "50% 50%")}">${stamp(p.date)}<span>${esc(p.caption)}</span></button>`;
+  const draw = () => {
+    const a = pages[at], pics = a.pics.slice(0, 4), right = pics.slice(1);
+    $("#pageL").innerHTML = `<span class="page-date">${esc(a.stamp || a.date)}</span><h3>${esc(a.title)}</h3><p>${esc((a.story || [])[0] || "")}</p>${right.length ? snap(pics[0], 0) : ""}<a href="#award-${PROFILE.awards.indexOf(a)}">the whole story →</a>`;
+    $("#pageR").className = `page page-r n${right.length || 1}`;
+    $("#pageR").innerHTML = (right.length ? right.map((p, k) => snap(p, k + 1)) : [snap(pics[0], 0)]).join("") + (a.pics.length > 4 ? `<span class="more">+ ${a.pics.length - 4} more</span>` : "");
+    $("#albumCount").textContent = `${at + 1} / ${pages.length}`;
+    tabs.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-current", k === at ? "true" : "false"));
+  };
+  const go = (to) => {
+    to = (to + pages.length) % pages.length;
+    if (turning || to === at) return;
+    if (reduceMotion) { at = to; draw(); return; }
+    const fwd = to > at; turning = true;
+    book.classList.add(fwd ? "out-r" : "out-l");
+    setTimeout(() => {
+      at = to; draw();
+      book.classList.remove("out-r", "out-l"); book.classList.add(fwd ? "in-l" : "in-r");
+      setTimeout(() => { book.classList.remove("in-l", "in-r"); turning = false; }, 380);
+    }, 300);
+  };
+  tabs.innerHTML = pages.map((a, k) => `<button type="button" data-k="${k}">${esc(SHORT(a))}</button>`).join("");
+  tabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) go(+b.dataset.k); });
+  $("#albumPrev").addEventListener("click", () => go(at - 1));
+  $("#albumNext").addEventListener("click", () => go(at + 1));
+  book.addEventListener("click", (e) => { const b = e.target.closest(".snap"); if (b) openLightbox(pages[at].pics, +b.dataset.k); });
+  let x0 = null;
+  book.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  book.addEventListener("touchend", (e) => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) go(at + (dx < 0 ? 1 : -1)); });
+  draw();
+})();
 
 /* ---------- HUD ticks ---------- */
 (() => {
@@ -663,7 +814,7 @@ function drawRoad() {
 /* ---------- Mini Leen, the narrator ---------- */
 const narrator = $("#narrator"), bubble = $("#bubble"), textEl = $("#bubbleText"), character = $("#character");
 let scene = "hero", lineIdx = {}, typing = null, bubbleOpen = true;
-const POSES = { hero: "pose-wave", credits: "pose-wave", craft: "pose-photo", screening: "pose-photo", awards: "pose-wave", stills: "pose-photo" };
+const POSES = { hero: "pose-wave", camera: "pose-photo", credits: "pose-wave", craft: "pose-photo", screening: "pose-photo", awards: "pose-wave", stills: "pose-photo" };
 
 function setPose(name) { character.classList.remove("pose-wave", "pose-photo"); if (name) character.classList.add(name); }
 let tuck = null;

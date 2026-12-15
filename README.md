@@ -95,3 +95,11 @@ then visit http://localhost:8000.
 
 3. On GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → `main` / `root` → Save**.
 4. After a minute your site is live at the URL shown on that page.
+
+## My camera and photo album
+
+- The camera prints the photos listed in `camera.roll`, and `camera.portrait` is the photo on the opening screen (both near the top of `script.js`).
+- Write the story on the back of any photo by adding `note: "..."` to it.
+- `stamp` on an award is the orange date on its photos. Add `date: "18 SEP 2026"` to one photo to change only that one.
+- The album makes one page per award by itself, using its first four photos.
+- After changing `styles.css` or `script.js`, change the `?v=` number in `index.html` so visitors get the new version right away.

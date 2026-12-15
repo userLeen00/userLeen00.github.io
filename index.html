@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#0e0709" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&family=Caveat:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261215" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%23f2a7c3' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23f2a7c3'/%3E%3C/svg%3E" />
 </head>
 <body>
@@ -33,6 +33,7 @@
   <header class="nav">
     <a href="#top" class="brand"><span class="brand-dot"></span><span data-bind="firstName">Leen</span></a>
     <nav aria-label="Main">
+      <a href="#camera">Camera</a>
       <a href="#craft">Craft</a>
       <a href="#road">The Plot</a>
       <a href="#work">Filmography</a>
@@ -63,6 +64,8 @@
         </svg>
       </div>
 
+      <figure class="hero-photo reveal" id="heroPhoto"></figure>
+
       <div class="hero-inner">
         <p class="eyebrow reveal"><span class="pulse"></span> Now showing · Media · IT · Web</p>
         <h1 class="hero-title reveal">
@@ -82,6 +85,64 @@
         <div><span class="mono">Filmed in</span><strong data-bind="location">Jordan</strong></div>
         <div><span class="mono">Studio</span><strong data-bind="study">HTU</strong></div>
         <div><span class="mono">Next release</span><strong>StockNest</strong></div>
+      </div>
+    </section>
+
+    <!-- MY CAMERA + ALBUM -->
+    <section id="camera" class="section camera-section" data-scene="camera">
+      <div class="cam-grid">
+        <div class="cam-text reveal">
+          <span class="kicker mono">Opening shot — My camera</span>
+          <h2>I really love <em>cameras.</em></h2>
+          <p>At almost every event on this page, I was the one shooting, filming or editing. So instead of telling you about me, let me show you.</p>
+          <ol class="cam-steps">
+            <li>Press the shutter</li>
+            <li>Wait for the photo to develop</li>
+            <li>Flip it: the date and the story are on the back</li>
+          </ol>
+        </div>
+        <div class="cam-stage">
+          <button type="button" class="cam" id="cam" aria-label="Press the shutter to print the next photo">
+            <svg viewBox="0 0 420 270" aria-hidden="true">
+              <defs>
+                <linearGradient id="camBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbd3e0"/><stop offset="1" stop-color="#e58fae"/></linearGradient>
+                <linearGradient id="camDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1b26"/><stop offset="1" stop-color="#1d0c12"/></linearGradient>
+              </defs>
+              <g class="cam-shutter"><rect x="318" y="8" width="52" height="26" rx="9" fill="#e9c9a8"/><rect x="318" y="8" width="52" height="8" rx="4" fill="#fff" opacity=".35"/></g>
+              <rect x="52" y="16" width="64" height="20" rx="7" fill="#c9728f"/>
+              <rect x="8" y="28" width="404" height="236" rx="34" fill="url(#camBody)"/>
+              <rect x="8" y="104" width="404" height="104" fill="url(#camDark)"/>
+              <rect x="38" y="50" width="76" height="38" rx="9" fill="#fff6df" stroke="#c9728f" stroke-width="3"/>
+              <path d="M50 50v38M62 50v38M74 50v38M86 50v38M98 50v38" stroke="#e9c9a8" stroke-width="1.5"/>
+              <rect x="306" y="50" width="72" height="38" rx="9" fill="#1d0c12" stroke="#c9728f" stroke-width="3"/>
+              <rect x="314" y="56" width="26" height="12" rx="4" fill="#c9b6ff" opacity=".55"/>
+              <circle cx="210" cy="142" r="98" fill="#f7bfd3"/><circle cx="210" cy="142" r="88" fill="#1d0c12"/><circle cx="210" cy="142" r="76" fill="none" stroke="#e9c9a8" stroke-width="2"/>
+              <path d="M62 132c-8-9-21 0-14 10l14 13 14-13c7-10-6-19-14-10z" fill="#f2a7c3"/>
+              <text x="358" y="162" text-anchor="middle" fill="#e9c9a8" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="21">Leen</text>
+              <rect x="66" y="236" width="288" height="12" rx="6" fill="#1d0c12"/>
+            </svg>
+            <span class="lens"><img id="lensPhoto" alt=""><span class="glass"></span></span>
+            <span class="cam-count" id="camCount" aria-hidden="true">12</span>
+          </button>
+          <div class="print-slot" id="printSlot"><button type="button" class="print" id="print" aria-pressed="false" aria-label="Photo"></button></div>
+          <a class="print-link" id="printLink" href="#awards" hidden>Read the full story →</a>
+        </div>
+      </div>
+
+      <div class="album reveal" id="album">
+        <div class="album-head">
+          <h3>My photo <em>album</em></h3>
+          <div class="album-tabs" id="albumTabs" role="group" aria-label="Album pages"></div>
+        </div>
+        <div class="book" id="book">
+          <div class="page page-l" id="pageL"></div>
+          <div class="page page-r" id="pageR"></div>
+        </div>
+        <div class="deck-ui album-ui">
+          <button type="button" id="albumPrev" aria-label="Previous page">‹</button>
+          <span id="albumCount"></span>
+          <button type="button" id="albumNext" aria-label="Next page">›</button>
+        </div>
       </div>
     </section>
 
@@ -279,6 +340,6 @@
     </button>
   </aside>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=20261215"></script>
 </body>
 </html>
