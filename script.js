@@ -21,7 +21,7 @@ const PROFILE = {
     road: ["This is the plot. Gold is what I've reached, pink is what I'm filming right now, lilac is still a dream.", "Keep scrolling. The road draws itself as you go.", "Spoiler: the ending involves building my own JARVIS."],
     work: ["The filmography. StockNest is the big one in production right now.", "Every project here started as a 'what if'."],
     screening: ["Welcome to the screening room! These are my reels and AI-generated films.", "Grab popcorn. 🍿"],
-    awards: ["Awards night! Swipe the photos to see how each one happened.", "Best Recap was my favourite. Media and me, a winning team. 🏆", "172 volunteering hours in one year. Worth every minute. 💗", "MUN, MicroMouse, SUMO… busy fall!"],
+    awards: ["Awards night! Swipe the photos to see how each one happened.", "Best Recap was my favourite. Media and me, a winning team. 🏆", "172 volunteering hours in one year. Worth every minute. 💗", "International Week, MUN, MicroMouse, SUMO… busy fall!"],
     stills: ["Stills from the set. Tap any photo to see it big.", "I'm usually the one behind the camera, so these are rare!"],
     source: ["Behind the scenes, this is my real GitHub, loaded live.", "Robots, salons, bakeries, health data... I build a bit of everything."],
     quote: ["That's the whole philosophy, really."],
@@ -70,6 +70,8 @@ const PROFILE = {
      - badge: short label on the certificate ("Winner", "Organizer"...)
      - story: one or more paragraphs, write as much as you like
      - crew:  people you worked with, e.g. ["Leen Ayasra", "Sara ..."] (hidden when empty)
+     - crewTitle: heading above the names (default "Worked with")
+     - cover + coverCaption: use a photo instead of a certificate when there is none
      - projects: [{ name, role }] list, with its heading in projectsTitle (optional)
      - thanks: { name, text }, a special thank-you line (optional)
      - photos: [{ src, caption }]; leave empty to show the certificate alone.
@@ -89,7 +91,7 @@ const PROFILE = {
       ],
       projectsTitle: "Where I've volunteered",
       projects: [
-        { name: "HTU International Week", role: "Media, with the International Relations Office" },
+        { name: "HTU International Week", role: "Head of Media, with the International Relations Office" },
         { name: "Engineering Design Expo", role: "Media officer" },
         { name: "Engineering Managing Society", role: "Head of Media" },
         { name: "HTUMUN ’26", role: "Deputy Head of Media" },
@@ -101,6 +103,26 @@ const PROFILE = {
       photos: [],
     },
     {
+      title: "HTU International Week",
+      issuer: "Office of International Relations · Al Hussein Technical University",
+      role: "Head of Media",
+      date: "November 10 – 12, 2026",
+      badge: "Head of Media",
+      cover: "assets/awards/international-week/photo-1.jpg",
+      coverCaption: "The International Week team",
+      story: [
+        "As Head of Media, I led full coverage of all three days of International Week, from feed posts to live stories of every activity.",
+        "I worked side by side with my lovely media team and the logistics team, who kept the whole event moving.",
+      ],
+      crewTitle: "My media team",
+      crew: ["Saba Obaidat", "Raghad Malas", "Leen Ayasra", "Rand"],
+      photos: [
+        { src: "assets/awards/international-week/photo-2.jpg", caption: "International Day food corner" },
+        { src: "assets/awards/international-week/photo-3.jpg", caption: "With the team at the food stalls", focus: "50% 40%" },
+        { src: "assets/awards/international-week/photo-4.jpg", caption: "Coffee break between shoots" },
+      ],
+    },
+    {
       title: "HTU Media Best Recap Competition",
       issuer: "HTU Media · Dean of Student Affairs",
       role: "Winner",
@@ -108,10 +130,9 @@ const PROFILE = {
       badge: "Winner",
       certificate: "assets/awards/media/certificate.jpg",
       story: [
-        "My recap video won HTU Media's Best Recap competition, announced on stage as the best International Week video.",
-        "Write more here: the idea behind the edit, how you shot it, what you learned.",
+        "Our recap video won HTU Media's Best Recap competition, announced on stage as the best International Week video. I shared the win with my teammate Leen Ayasra.",
       ],
-      crew: [],
+      crew: ["Leen Ayasra"],
       photos: [
         { src: "assets/awards/media/photo-1.jpg", caption: "Receiving the Certificate of Achievement" },
         { src: "assets/awards/media/photo-2.jpg", caption: "“And the winners are…”" },
@@ -374,9 +395,9 @@ $("#awardsList").innerHTML = PROFILE.awards.map((a, i) => {
     <div class="award-main reveal">
       <div class="award-num">Award ${String(i + 1).padStart(2, "0")}</div>
       <div class="cert-frame">
-        <button type="button" class="cert" aria-label="View the ${esc(a.title)} certificate full size">
+        <button type="button" class="cert" aria-label="View the ${esc(a.title)} ${a.certificate ? "certificate" : "photo"} full size">
           ${a.badge ? `<span class="cert-badge ${i % 2 ? "rose" : ""}">★ ${esc(a.badge)}</span>` : ""}
-          <img src="${esc(a.certificate)}" alt="${esc(a.title)} certificate awarded to ${esc(PROFILE.fullName)}" loading="lazy">
+          <img src="${esc(a.certificate || a.cover)}" alt="${a.certificate ? `${esc(a.title)} certificate awarded to ${esc(PROFILE.fullName)}` : esc(a.coverCaption || a.title)}" loading="lazy">
         </button>
       </div>
       <div class="award-info">
@@ -386,7 +407,7 @@ $("#awardsList").innerHTML = PROFILE.awards.map((a, i) => {
         ${(a.story || []).map((s) => `<p class="story">${esc(s)}</p>`).join("")}
         ${a.projects && a.projects.length ? `<div class="projects"><span class="mono">${esc(a.projectsTitle || "Projects")}</span><ul>${a.projects.map((p) => `<li><strong>${esc(p.name)}</strong><span>${esc(p.role || "")}</span></li>`).join("")}</ul></div>` : ""}
         ${a.thanks ? `<p class="thanks"><span class="mono">Special thanks</span><strong>${esc(a.thanks.name)}</strong> ${esc(a.thanks.text || "")}</p>` : ""}
-        ${a.crew && a.crew.length ? `<div class="crew"><span class="mono">Worked with</span><ul class="chips">${a.crew.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>` : ""}
+        ${a.crew && a.crew.length ? `<div class="crew"><span class="mono">${esc(a.crewTitle || "Worked with")}</span><ul class="chips">${a.crew.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>` : ""}
       </div>
     </div>
     ${deck}
@@ -396,7 +417,7 @@ $("#awardsList").innerHTML = PROFILE.awards.map((a, i) => {
 /* ---------- stills ---------- */
 const STILLS = [
   ...PROFILE.stills,
-  ...(PROFILE.includeAwardPhotosInStills ? PROFILE.awards.flatMap((a) => (a.photos || []).map((p) => ({ src: p.src, caption: p.caption ? `${p.caption} · ${a.title}` : a.title }))) : []),
+  ...(PROFILE.includeAwardPhotosInStills ? PROFILE.awards.flatMap((a) => [...(a.cover ? [{ src: a.cover, caption: a.coverCaption }] : []), ...(a.photos || [])].map((p) => ({ src: p.src, caption: p.caption ? `${p.caption} · ${a.title}` : a.title }))) : []),
 ];
 $("#stillsGrid").innerHTML = STILLS.map((s, i) => `
   <button type="button" class="still reveal" data-i="${i}" aria-label="Open photo: ${esc(s.caption || "")}">
@@ -447,7 +468,7 @@ addEventListener("keydown", (e) => {
 });
 
 /* certificates: gentle 3D tilt + sheen, tap to view full size */
-const CERT_LIST = PROFILE.awards.map((a) => ({ src: a.certificate, caption: `${a.title} · ${a.role}` }));
+const CERT_LIST = PROFILE.awards.map((a) => ({ src: a.certificate || a.cover, caption: a.certificate ? `${a.title} · ${a.role}` : a.coverCaption || a.title }));
 document.querySelectorAll(".award-scene").forEach((scene) => {
   const i = +scene.dataset.award, cert = $(".cert", scene);
   cert.addEventListener("click", () => openLightbox(CERT_LIST, i));

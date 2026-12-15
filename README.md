@@ -41,6 +41,7 @@ Each award gets a folder in `assets/awards/` holding a straightened `certificate
   badge: "Winner",                       // label on the certificate
   certificate: "assets/awards/media/certificate.jpg",
   story: ["What the competition was.", "What you made and learned."],  // one paragraph per string
+  // no certificate? use cover: "photo.jpg" and coverCaption: "..." instead
   crew: ["Leen Ayasra"],                 // people you worked with; hidden when empty
   projectsTitle: "Where I've volunteered", // optional list with its heading
   projects: [{ name: "HTUMUN ’26", role: "Deputy Head of Media" }],
