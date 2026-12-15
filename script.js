@@ -125,17 +125,19 @@ const PROFILE = {
     {
       title: "HTU Media Best Recap Competition",
       issuer: "HTU Media · Dean of Student Affairs",
-      role: "Winner",
+      role: "1st place · Videography & editing",
       date: "2026",
-      badge: "Winner",
+      badge: "1st place",
       certificate: "assets/awards/media/certificate.jpg",
       story: [
-        "Our recap video won HTU Media's Best Recap competition, announced on stage as the best International Week video. I shared the win with my teammate Leen Ayasra.",
+        "First place! Our one-minute recap of International Week won the HTU Media club's Best Recap competition, announced on stage as the best International Week video.",
+        "Leen Ayasra and I shot it together, and I did all of the video editing, late nights included.",
       ],
       crew: ["Leen Ayasra"],
       photos: [
         { src: "assets/awards/media/photo-1.jpg", caption: "Receiving the Certificate of Achievement" },
         { src: "assets/awards/media/photo-2.jpg", caption: "“And the winners are…”" },
+        { src: "assets/awards/media/photo-3.jpg", caption: "Late-night edit of the winning recap" },
       ],
     },
     {
