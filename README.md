@@ -42,6 +42,9 @@ Each award gets a folder in `assets/awards/` holding a straightened `certificate
   certificate: "assets/awards/media/certificate.jpg",
   story: ["What the competition was.", "What you made and learned."],  // one paragraph per string
   crew: ["Leen Ayasra"],                 // people you worked with; hidden when empty
+  projectsTitle: "Where I've volunteered", // optional list with its heading
+  projects: [{ name: "HTUMUN ’26", role: "Deputy Head of Media" }],
+  thanks: { name: "Eng. Muna Saadeh", text: "for helping me." }, // optional
   photos: [                              // the swipeable deck; leave [] for none
     { src: "assets/awards/media/photo-1.jpg", caption: "Receiving the certificate" },
   ],

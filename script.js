@@ -21,7 +21,7 @@ const PROFILE = {
     road: ["This is the plot. Gold is what I've reached, pink is what I'm filming right now, lilac is still a dream.", "Keep scrolling. The road draws itself as you go.", "Spoiler: the ending involves building my own JARVIS."],
     work: ["The filmography. StockNest is the big one in production right now.", "Every project here started as a 'what if'."],
     screening: ["Welcome to the screening room! These are my reels and AI-generated films.", "Grab popcorn. 🍿"],
-    awards: ["Awards night! Swipe the photos to see how each one happened.", "Best Recap was my favourite. Media and me, a winning team. 🏆", "MUN, MicroMouse, SUMO… two months, four certificates. Busy fall!"],
+    awards: ["Awards night! Swipe the photos to see how each one happened.", "Best Recap was my favourite. Media and me, a winning team. 🏆", "172 volunteering hours in one year. Worth every minute. 💗", "MUN, MicroMouse, SUMO… busy fall!"],
     stills: ["Stills from the set. Tap any photo to see it big.", "I'm usually the one behind the camera, so these are rare!"],
     source: ["Behind the scenes, this is my real GitHub, loaded live.", "Robots, salons, bakeries, health data... I build a bit of everything."],
     quote: ["That's the whole philosophy, really."],
@@ -70,9 +70,35 @@ const PROFILE = {
      - badge: short label on the certificate ("Winner", "Organizer"...)
      - story: one or more paragraphs, write as much as you like
      - crew:  people you worked with, e.g. ["Leen Ayasra", "Sara ..."] (hidden when empty)
+     - projects: [{ name, role }] list, with its heading in projectsTitle (optional)
+     - thanks: { name, text }, a special thank-you line (optional)
      - photos: [{ src, caption }]; leave empty to show the certificate alone
      Put the files in assets/awards/<folder>/ */
   awards: [
+    {
+      title: "172 Hours of Volunteering",
+      issuer: "Al Hussein Technical University · Office of the President & Student Affairs",
+      role: "Volunteer",
+      date: "Academic year 2025 / 2026",
+      badge: "172 hours",
+      certificate: "assets/awards/volunteering/certificate.jpg",
+      story: [
+        "HTU thanked me for outstanding effort and active participation in serving the community: 172 hours of volunteer work in a single academic year.",
+        "Most of my volunteering happens behind a camera: covering events, helping HTU staff and giving student projects a voice. This one means a lot to me.",
+      ],
+      projectsTitle: "Where I've volunteered",
+      projects: [
+        { name: "HTU International Week", role: "Media, with the International Relations Office" },
+        { name: "Engineering Design Expo", role: "Media officer" },
+        { name: "Engineering Managing Society", role: "Head of Media" },
+        { name: "HTUMUN ’26", role: "Deputy Head of Media" },
+        { name: "SUMO Robot Contest", role: "Volunteer and event filming" },
+        { name: "MicroMouse National Contest", role: "Organizing team" },
+      ],
+      thanks: { name: "Eng. Muna Saadeh", text: "for helping me through this whole journey." },
+      crew: [],
+      photos: [],
+    },
     {
       title: "HTU Media Best Recap Competition",
       issuer: "HTU Media · Dean of Student Affairs",
@@ -325,6 +351,8 @@ $("#awardsList").innerHTML = PROFILE.awards.map((a, i) => {
         <h3>${esc(a.title)}</h3>
         <div class="issuer">${esc(a.issuer)}</div>
         ${(a.story || []).map((s) => `<p class="story">${esc(s)}</p>`).join("")}
+        ${a.projects && a.projects.length ? `<div class="projects"><span class="mono">${esc(a.projectsTitle || "Projects")}</span><ul>${a.projects.map((p) => `<li><strong>${esc(p.name)}</strong><span>${esc(p.role || "")}</span></li>`).join("")}</ul></div>` : ""}
+        ${a.thanks ? `<p class="thanks"><span class="mono">Special thanks</span><strong>${esc(a.thanks.name)}</strong> ${esc(a.thanks.text || "")}</p>` : ""}
         ${a.crew && a.crew.length ? `<div class="crew"><span class="mono">Worked with</span><ul class="chips">${a.crew.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>` : ""}
       </div>
     </div>
