@@ -12,7 +12,7 @@ const Sound = (() => {
     if (!ctx) {
       const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
       ctx = new AC();
-      music = new Audio(`${DIR}music.mp3`); music.loop = true; music.preload = "auto";
+      music = new Audio(`${DIR}music.mp3?v=2`); music.loop = true; music.preload = "auto";
       musicGain = ctx.createGain(); musicGain.gain.value = 0;
       ctx.createMediaElementSource(music).connect(musicGain).connect(ctx.destination);
       const at = parseFloat(store.get("musicAt") || "0"); if (at) music.addEventListener("loadedmetadata", () => { music.currentTime = Math.min(at, music.duration - 1); }, { once: true });
@@ -43,7 +43,7 @@ const Sound = (() => {
     const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; g.gain.value = vol; s.connect(g).connect(ctx.destination); s.start(); return { s, g };
   }
   // the little tune: four music-box notes, in the same key as the piano
-  const E = [329.63, 369.99, 415.3, 493.88, 554.37, 659.26, 739.99, 830.61, 987.77, 1108.73, 1318.51];
+  const E = [277.18, 311.12, 349.22, 415.3, 466.17, 554.37, 622.25, 698.46, 830.61, 932.33, 1108.73];
   const TUNES = [[5, 7, 8, 7], [4, 5, 7, 8], [8, 7, 5, 7], [5, 8, 9, 8], [7, 8, 10, 9], [9, 8, 7, 5]];
   let lastTune = 0, tuneNo = 0;
   function tune() {

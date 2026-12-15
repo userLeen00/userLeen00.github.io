@@ -20,6 +20,7 @@ $("#workGrid").innerHTML = PROFILE.work.map((w, i) => {
       <h3>${esc(w.title)}</h3><p>${esc(w.text)}</p>
       ${w.points ? `<ul class="points">${w.points.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
       <ul class="chips">${w.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+      ${w.download ? `<a class="btn btn-primary dl" href="${esc(w.download)}" aria-label="Download ${esc(w.title)}">Download it <span aria-hidden="true">↓</span></a>` : ""}
       ${w.link ? `<a class="more-link" href="${esc(w.link)}" ${ext(w.link)} aria-label="${esc(w.linkText || "View the code")}: ${esc(w.title)}">${esc(w.linkText || "View the code")} <span aria-hidden="true">→</span></a>` : `<span class="lock">${esc(w.lock || "")}</span>`}
     </div>
   </article>`;

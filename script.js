@@ -74,7 +74,8 @@ function layoutRoad(kind) {
 layoutRoad("all");
 $("#roadFilter").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { layoutRoad(b.dataset.kind); buildRoad(); } });
 
-$("#reelGrid").innerHTML = PROFILE.reels.map(reelHTML).join("");
+$("#reelGrid").innerHTML = PROFILE.reels.filter((r) => !r.tall).map(reelHTML).join("");
+$("#reelTall").innerHTML = PROFILE.reels.filter((r) => r.tall).map(reelHTML).join("");
 
 /* ---------- the HTUMUN door ---------- */
 (() => {

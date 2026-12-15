@@ -39,7 +39,7 @@ const reelHTML = (r) => {
   const media = r.embed
     ? `<iframe src="${esc(r.embed)}" title="${esc(r.title)}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`
     : `<video src="${esc(r.src)}" controls preload="none" ${r.feature ? "data-autosound" : ""} playsinline poster="${esc(r.poster || "")}" aria-label="${esc(r.title)}"></video>`;
-  return `<figure class="reel-item ${r.feature ? "feature" : ""}"><div class="reel">${media}</div><figcaption class="reel-cap"><strong>${esc(r.title)}</strong><span>${esc(r.note)}</span>${r.text ? `<p>${esc(r.text)}</p>` : ""}</figcaption></figure>`;
+  return `<figure class="reel-item ${r.feature ? "feature" : ""} ${r.tall ? "tall" : ""}"><div class="reel">${media}</div><figcaption class="reel-cap"><strong>${esc(r.title)}</strong><span>${esc(r.note)}</span>${r.text ? `<p>${esc(r.text)}</p>` : ""}</figcaption></figure>`;
 };
 // only one video talks at a time
 document.addEventListener("play", (e) => { if (e.target.muted) return; document.querySelectorAll("video[controls]").forEach((v) => { if (v !== e.target) v.pause(); }); }, true);

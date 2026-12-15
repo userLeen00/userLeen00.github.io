@@ -21,7 +21,7 @@ const PROFILE = {
     craft: ["People ask: media or tech? I never could pick just one.", "Media taught me how people feel. Computer science taught me how things actually work."],
     road: ["This is the real road. Pink is media, lilac is tech.", "Press Media or IT & software to see only one of them.", "Every stop here really happened. I have the photos to prove it."],
     mun: ["HTUMUN! I joined as a media member, and came back as Deputy Head of Media. Press it, there's a whole page inside.", "Three days, and new posts every single day."],
-    work: ["Press it! All my projects have their own page now.", "JARVIS is the pink one. Obviously.", "The apartments website is for my dad. 💗"],
+    work: ["Press it! All my projects have their own page now.", "JARVIS is the pink one. Obviously.", "Open Rent Nest. It is the biggest thing I have built. 💗"],
     screening: ["Welcome to the screening room! The first one won me 75 JD.", "Grab popcorn. 🍿"],
     awards: ["Every certificate is in there, and the moments behind it.", "Best Recap was a late-night edit. Worth it. 🏆", "172 volunteering hours in one year. 💗", "I film a robot called DeathRoll. Yes, it fights. 🤖"],
     stills: ["Two rows of memories. Drag them sideways!", "I'm usually behind the camera, so the ones with me in them are rare."],
@@ -81,13 +81,13 @@ const PROFILE = {
     {
       kind: "tech", icon: "chip", icon2: "globe", title: "IT, Web & Software", line: "How things work.",
       text: "It is one major, computer science, so here it is as one world. Networks, operating systems, databases, websites, robots, and an assistant that answers when I say “Hey Jarvis”.",
-      facts: [["3 of 3", "Cisco CCNA courses completed"], ["JARVIS", "my own desktop assistant"], ["StockNest & Rent Nest", "two full web systems"], ["In progress", "stress detection research"]],
+      facts: [["3 of 3", "Cisco CCNA courses completed"], ["JARVIS", "my own desktop assistant"], ["StockNest & Rent Nest", "two full web systems"], ["363 tests", "checking Rent Nest for me"]],
       chips: ["PHP & MySQL", "JavaScript", "Java", "Python", "Networking", "Operating systems", "Arduino & ESP32"],
       hero: { src: "assets/projects/stocknest-1.jpg", caption: "StockNest, my warehouse system" },
       tiles: [
         { src: "assets/projects/jarvis-3.jpg", caption: "JARVIS answering me", focus: "50% 30%" },
         { src: "assets/awards/stem-robot/photo-1.jpg", caption: "The robot we built in our STEM course" },
-        { src: "assets/projects/rentnest-1.jpg", caption: "Rent Nest, the website for my dad", focus: "100% 60%" },
+        { src: "assets/projects/rentnest-1.jpg", caption: "Rent Nest, the biggest system I built", focus: "100% 60%" },
         { src: "assets/awards/ccna/photo-1.jpg", caption: "With Israa Saadeh, my CCNA instructor", focus: "50% 35%" },
       ],
       link: { text: "See the projects", url: "projects.html" },
@@ -111,7 +111,7 @@ const PROFILE = {
     { year: 2, when: "January 2026", kind: "media", status: "done", title: "STEM Expo video competition", era: "1st place, 75 JD", text: "Little robots on a green track and a very loud crowd. I filmed it, produced it, and it won.", tags: ["1st place", "Filming", "Editing"], clip: { src: "assets/videos/stem-expo-short.mp4", poster: "assets/videos/stem-expo-winner.jpg", caption: "From the winning video" }, pics: ["assets/awards/stem-expo/photo-1.jpg"], link: "certificates.html#award-stem" },
     { year: 2, when: "February 2026", kind: "media", status: "done", title: "HTU Political Club promo", era: "Filmed and edited for the club", text: "A short promo for the club, shot around a ballot box and some very serious chairs.", tags: ["Volunteering", "Filming", "Editing"], pics: ["assets/videos/political-club.jpg", "assets/awards/political-club/photo-1.jpg"], link: "certificates.html#award-club" },
     { year: 2, when: "Second year", kind: "tech", status: "done", title: "Our STEM course robot", era: "Arduino Nano, ultrasonic sensors, four wheels", text: "We measured, wired, fixed and rebuilt it step by step until it moved.", tags: ["Arduino", "Robotics", "Teamwork"], pics: ["assets/awards/stem-robot/photo-1.jpg", "assets/awards/stem-robot/photo-2.jpg", "assets/awards/stem-robot/photo-4.jpg"], link: "certificates.html#award-robot" },
-    { year: 2, when: "Web course", kind: "tech", status: "done", title: "HTU Martial Arts gym website", era: "My first full website", text: "Sign-up, classes, coaches, memberships, loyalty points and an admin panel, from an empty folder to a working site.", tags: ["PHP", "MySQL", "HTML & CSS"], pics: ["assets/projects/gym-2.jpg", "assets/projects/gym-1.jpg"], link: "https://github.com/userLeen00/Website-HTUmaterial-Art" },
+    { year: 2, when: "Web course", kind: "tech", status: "done", title: "HTU Martial Arts gym website", era: "My first full website", text: "Sign-up, classes, coaches, memberships, loyalty points and an admin panel, from an empty folder to a working site.", tags: ["PHP", "MySQL", "HTML & CSS"], pics: ["assets/projects/gym-2.jpg", "assets/projects/gym-1.jpg"], link: "projects.html#htu-martial-arts" },
     { year: 2, when: "June 2026", kind: "tech", status: "done", title: "My Hakeem", era: "A doctor's appointment app, designed in Figma", text: "From paper-style wireframes to a prototype you can click. Check in with a QR code, and see how long you will wait.", tags: ["Figma", "Prototyping", "UX"], pics: ["assets/projects/hakeem-1.jpg", "assets/projects/hakeem-2.jpg"], link: "projects.html#my-hakeem" },
     { year: 3, when: "17 September 2026", kind: "media", status: "done", title: "SUMO Robot Contest", era: "Volunteer, on the floor with a camera", text: "Robots pushing each other out of a ring, and me trying to get low enough for the shot.", tags: ["Volunteering", "Filming"], pics: ["assets/awards/sumo/photo-1.jpg", "assets/awards/sumo/photo-2.jpg"], link: "certificates.html#award-sumo" },
     { year: 3, when: "26 – 28 September 2026", kind: "media", status: "done", title: "HTUMUN ’26", era: "Deputy Head of Media", text: "From media member to Deputy Head of Media. We posted every single day of the conference, with a team I love.", tags: ["Leadership", "Social media", "Certificate"], pics: ["assets/awards/htumun/photo-2.jpg", "assets/awards/htumun/photo-16.jpg", "assets/awards/htumun/photo-18.jpg"], link: "htumun.html#chapter-26" },
@@ -122,8 +122,7 @@ const PROFILE = {
     { year: 3, when: "December 2026", kind: "tech", status: "done", title: "StockNest", era: "A warehouse system, from database to screen", text: "Stock in, stock out, damaged items, move requests and reports, with a different view for each role.", tags: ["PHP", "MySQL", "Full system"], pics: ["assets/projects/stocknest-1.jpg", "assets/projects/stocknest-4.jpg"], link: "projects.html#stocknest" },
     { year: 3, when: "14 December 2026", kind: "media", status: "done", title: "172 hours of volunteering", era: "Honoured on stage by HTU", text: "They called my name for 172 hours in one academic year. Most of those hours were spent behind a camera.", tags: ["Certificate", "Volunteering"], pics: ["assets/awards/volunteering/photo-1.jpg", "assets/awards/volunteering/photo-3.jpg"], link: "certificates.html#award-hours" },
     { year: 3, when: "December 2026", kind: "tech", status: "done", title: "Study pages I built for myself", era: "Operating Systems and Computer Organization", text: "I couldn't learn from slides alone, so I built pages where you press a button and watch the computer think.", tags: ["JavaScript", "Simulators"], pics: ["assets/projects/os-3.jpg", "assets/projects/comporg-1.jpg"], link: "https://github.com/userLeen00/os-interactive-study" },
-    { year: 3, when: "Happening now", kind: "tech", status: "now", title: "Rent Nest", era: "A website and system for my dad's apartments", text: "A public website for visitors, and a private side where he can follow leases, payments and who is leaving soon.", tags: ["PHP", "MySQL", "For my dad"], pics: ["assets/projects/rentnest-1.jpg", "assets/projects/rentnest-3.jpg"], link: "projects.html#rent-nest" },
-    { year: 3, when: "Happening now", kind: "tech", status: "now", title: "Stress detection research", era: "My computing research project, still in progress", text: "Can a wristband tell when you are stressed, even if it has never met you? I'm testing it on the WESAD dataset.", tags: ["Python", "Machine learning"], pics: ["assets/projects/wesad-1.jpg"], link: "https://github.com/userLeen00/WESAD-Stress-Detection-CRP" },
+    { year: 3, when: "Happening now", kind: "tech", status: "now", title: "Rent Nest", era: "The biggest system I have built", text: "A whole rental business in one place: a website where visitors find an apartment, and a private side for leases, payments, contracts and a calendar that never books the same room twice.", tags: ["PHP", "MySQL", "Full system"], pics: ["assets/projects/rentnest-1.jpg", "assets/projects/rentnest-3.jpg", "assets/projects/rentnest-4.jpg"], link: "projects.html#rent-nest" },
     { year: 3, when: "Happening now", kind: "tech", status: "now", title: "JARVIS", era: "My own assistant. Yes, like the movie. But pink", text: "It already hears “Hey Jarvis”, answers out loud and decides which AI to ask. Next I want it to know my calendar, my mail and my music.", tags: ["Electron", "Voice", "AI"], pics: ["assets/projects/jarvis-1.jpg", "assets/projects/jarvis-3.jpg"], link: "projects.html#jarvis" },
     { year: 3, when: "Next", kind: "both", status: "next", title: "The next scene", era: "Still filming, still building", text: "More videos, more code, and hopefully more people to make them with. Maybe you?", tags: ["To be continued"], pics: [], note: "Save me a seat in the front row.", link: "#credits" },
   ],
@@ -133,58 +132,55 @@ const PROFILE = {
     { title: "JARVIS", type: "Desktop assistant · Still growing", wide: true, phone: true,
       text: "My own assistant for the Mac: a glowing pink orb that floats on my desktop. I say “Hey Jarvis” and it listens, on my Mac only, then answers in text or out loud.",
       points: ["Small questions go to Gemini, personal or harder ones go to Claude, and every answer says who replied.", "It always asks me before it uses Claude.", "Only Claude can see the facts about me, and my keys stay in the Mac's Keychain.", "Next: my calendar, my mail and my music."],
-      tags: ["Electron", "JavaScript", "Swift", "On-device voice"], link: "https://github.com/userLeen00/jarvis",
+      tags: ["Electron", "JavaScript", "Swift", "On-device voice"], lock: "Private code",
       shots: [{ src: "assets/projects/jarvis-1.jpg", caption: "JARVIS at home on my desktop" }, { src: "assets/projects/jarvis-2.jpg", caption: "“I'm listening…”" }, { src: "assets/projects/jarvis-3.jpg", caption: "I asked it what projects I have done" }] },
+    { title: "Rent Nest", type: "Rental system · PHP & MySQL · In progress", wide: true,
+      text: "The biggest thing I have built. Around 30 furnished apartments in Amman were run on paper: who is staying, until when, what was paid. I am moving all of it into one system that I designed, built and tested.",
+      points: ["Visitors walk around a little 3D building, see which apartments are free, switch between JD and USD, and ask for a viewing.", "The owner opens one page in the morning and sees who owes money, who is leaving soon and what is empty.", "Two leases can never overlap, even when one flat is rented room by room.", "It writes the contract as a PDF, and a payment is never deleted, only cancelled with a reason.", "363 automatic tests check the money and the dates for me."],
+      tags: ["PHP", "MySQL", "PDF contracts", "Calendar", "PHPUnit"], lock: "Private code · every name and number here is made up",
+      shots: [{ src: "assets/projects/rentnest-1.jpg", caption: "The website, with the 3D building" }, { src: "assets/projects/rentnest-2.jpg", caption: "The owner's morning page" }, { src: "assets/projects/rentnest-3.jpg", caption: "Four months of bookings on one calendar" }, { src: "assets/projects/rentnest-4.jpg", caption: "One lease: the rent, what is paid, what is left" }, { src: "assets/projects/rentnest-5.jpg", caption: "Who owes money, with a WhatsApp reminder" }, { src: "assets/projects/rentnest-6.jpg", caption: "The month report" }, { src: "assets/projects/rentnest-7.jpg", caption: "Viewing requests from visitors" }] },
     { title: "StockNest", type: "Warehouse system · PHP & MySQL",
       text: "An inventory system for a furniture warehouse. Staff record stock and damaged items, the manager follows move requests, and reports show what is running low.",
       tags: ["PHP", "MySQL", "Roles & reports"], lock: "Private code · screens show sample data",
       shots: [{ src: "assets/projects/stocknest-1.jpg", caption: "Products, with low stock in red" }, { src: "assets/projects/stocknest-2.jpg", caption: "Damage reports" }, { src: "assets/projects/stocknest-3.jpg", caption: "Move requests" }, { src: "assets/projects/stocknest-4.jpg", caption: "A stock report" }, { src: "assets/projects/stocknest-5.jpg", caption: "The front page" }] },
-    { title: "Rent Nest", type: "For my dad · In progress",
-      text: "My dad, Eng. Wael Shannak, rents furnished apartments in Jabal Al-Weibdeh. I'm building him a website with a little 3D building, and a system to manage it all.",
-      tags: ["PHP", "MySQL", "Website + system"], lock: "Private code · no real tenant data shown",
-      shots: [{ src: "assets/projects/rentnest-1.jpg", caption: "The home page" }, { src: "assets/projects/rentnest-2.jpg", caption: "About the apartments" }, { src: "assets/projects/rentnest-3.jpg", caption: "The owner's side, empty for the photo" }] },
-    { title: "Stress detection", type: "Research project · In progress",
-      text: "Can a wristband tell when you are stressed? I test machine learning models on people they have never seen. So far the best one reaches 89% balanced accuracy on the WESAD dataset.",
-      tags: ["Python", "Machine learning", "WESAD"], link: "https://github.com/userLeen00/WESAD-Stress-Detection-CRP",
-      shots: [{ src: "assets/projects/wesad-1.jpg", caption: "Thirteen models, compared fairly" }, { src: "assets/projects/wesad-2.jpg", caption: "What happens when I remove a sensor" }] },
     { title: "Robots", type: "Arduino & ESP32",
       text: "Two so far. A four-wheel robot with ultrasonic sensors that my team built in our STEM course, and a maze robot for the MicroMouse National Contest.",
       tags: ["Arduino Nano", "ESP32", "Sensors", "Soldering"], link: "certificates.html#award-robot", linkText: "The story",
       shots: [{ src: "assets/awards/stem-robot/photo-1.jpg", caption: "The STEM robot, finished" }, { src: "assets/awards/stem-robot/photo-3.jpg", caption: "Measuring every part" }, { src: "assets/awards/micromouse/photo-4.jpg", caption: "The MicroMouse robot, one day before the contest" }] },
     { title: "Operating Systems, explained", type: "Study page · JavaScript",
-      text: "I could not learn it by only reading slides, so I built the study page I wished I had: 40 screens with a scheduler, page faults and paging you can actually play with.",
-      tags: ["JavaScript", "Simulators", "One file"], link: "https://github.com/userLeen00/os-interactive-study",
+      text: "I could not learn it by only reading slides, so I built the study page I wished I had: 40 screens with a scheduler, page faults and paging you can actually play with. Download it and study with me, it works without internet.",
+      tags: ["JavaScript", "Simulators", "One file"], download: "https://github.com/userLeen00/os-interactive-study/archive/refs/heads/main.zip", link: "https://github.com/userLeen00/os-interactive-study",
       shots: [{ src: "assets/projects/os-1.jpg", caption: "The scheduling simulator" }, { src: "assets/projects/os-2.jpg", caption: "FIFO, OPT and LRU" }, { src: "assets/projects/os-3.jpg", caption: "The life of a process" }, { src: "assets/projects/os-4.jpg", caption: "The paging translator" }] },
     { title: "The Basic Computer, explained", type: "Study page · JavaScript",
-      text: "Press “Next beat” and watch values move between the registers. All 25 commands of the Computer Organization course, one step at a time.",
-      tags: ["JavaScript", "Simulators"], link: "https://github.com/userLeen00/computer-organization-interactive-explorer",
+      text: "Press “Next beat” and watch values move between the registers. All 25 commands of the Computer Organization course, one step at a time. Download it, it is yours too.",
+      tags: ["JavaScript", "Simulators"], download: "https://github.com/userLeen00/computer-organization-interactive-explorer/archive/refs/heads/main.zip", link: "https://github.com/userLeen00/computer-organization-interactive-explorer",
       shots: [{ src: "assets/projects/comporg-1.jpg", caption: "The cycle of each command" }, { src: "assets/projects/comporg-2.jpg", caption: "The ALU" }, { src: "assets/projects/comporg-3.jpg", caption: "Running real programs" }, { src: "assets/projects/comporg-4.jpg", caption: "Dark mode" }] },
     { title: "HTU Martial Arts", type: "Gym website · PHP",
       text: "A full gym website from scratch: classes, coaches, memberships, loyalty points, and an admin panel to run it.",
-      tags: ["PHP", "MySQL", "Admin panel"], link: "https://github.com/userLeen00/Website-HTUmaterial-Art",
+      tags: ["PHP", "MySQL", "Admin panel"], lock: "Private code",
       shots: [{ src: "assets/projects/gym-1.jpg", caption: "The home page" }, { src: "assets/projects/gym-2.jpg", caption: "Classes" }, { src: "assets/projects/gym-3.jpg", caption: "The coaches" }, { src: "assets/projects/gym-4.jpg", caption: "Membership and prices" }] },
     { title: "My Hakeem", type: "App design · Figma",
       text: "A healthcare appointment app, from paper-style wireframes to a clickable prototype. Scan a QR code to check in, and see how long you will wait.",
-      tags: ["Figma", "Prototyping", "UX"], link: "https://github.com/userLeen00/My-Hakeem-Prototype",
+      tags: ["Figma", "Prototyping", "UX"], lock: "Private project",
       shots: [{ src: "assets/projects/hakeem-1.jpg", caption: "Every screen, for every role" }, { src: "assets/projects/hakeem-2.jpg", caption: "The secretary and the manager" }] },
     { title: "A network for six cities", type: "Cisco Packet Tracer",
       text: "One head office in Amman and five branches, connected and talking to each other. I built it with static routes, then RIP, then OSPF.",
       tags: ["Routing", "Subnetting", "DHCP & DNS"], link: "https://github.com/userLeen00/Networking-Packet-Tracer", art: "network" },
-    { title: "Portfolios for Husam and Sama", type: "Websites for other people",
-      text: "A dark one where code compiles while you scroll, for a computer science student. And a paper one where a building rises, for an architecture student.",
-      tags: ["Web design", "Animation"], link: "https://github.com/userLeen00/husam-portfolio",
-      shots: [{ src: "assets/projects/friends-1.jpg", caption: "Husam's portfolio" }, { src: "assets/projects/friends-2.jpg", caption: "Sama's portfolio" }] },
   ],
 
   /* 🎬 Your videos. Put .mp4 files in assets/videos/ and use
      src: "assets/videos/name.mp4", or paste a YouTube / Vimeo
      embed link as embed: "https://www.youtube.com/embed/ID".
-     Leave src and embed empty to show a "coming soon" frame. */
+     tall: true is for phone-shaped (vertical) videos. */
   reels: [
     { title: "STEM Expo, the winning video", note: "1st place · 75 JD", src: "assets/videos/stem-expo-winner.mp4", poster: "assets/videos/stem-expo-winner.jpg", text: "One minute of tiny robots and a huge crowd. Filmed and produced by me.", feature: true },
+    { title: "Side quests", note: "International Week ’26 · Teaser", src: "assets/videos/international-week-teaser.mp4", poster: "assets/videos/international-week-teaser.jpg" },
+    { title: "The agenda, animated", note: "International Week ’26 · Day 1", src: "assets/videos/international-week-agenda.mp4", poster: "assets/videos/international-week-agenda.jpg" },
     { title: "Lines in the Sands", note: "HTUMUN ’26 · Theme teaser", src: "assets/videos/htumun-theme-teaser.mp4", poster: "assets/videos/htumun-theme-teaser.jpg" },
-    { title: "The countdown", note: "HTUMUN ’26 · Teaser", src: "assets/videos/htumun-countdown-teaser.mp4", poster: "assets/videos/htumun-countdown-teaser.jpg" },
     { title: "HTU Political Club", note: "Promo · 2026", src: "assets/videos/political-club.mp4", poster: "assets/videos/political-club.jpg" },
+    { title: "Meet the team", note: "HTUMUN ’26 · Team reveal", src: "assets/videos/htumun-team-reveal.mp4", poster: "assets/videos/htumun-team-reveal.jpg", tall: true },
+    { title: "Our website is live", note: "HTUMUN ’26 · Announcement", src: "assets/videos/htumun-website-live.mp4", poster: "assets/videos/htumun-website-live.jpg", tall: true },
+    { title: "The countdown", note: "HTUMUN ’26 · Teaser", src: "assets/videos/htumun-countdown-teaser.mp4", poster: "assets/videos/htumun-countdown-teaser.jpg", tall: true },
   ],
 
   /* 🏆 Awards. Each one has its certificate, a photo stack and a story.
@@ -596,18 +592,15 @@ const PROFILE = {
 };
 
 /* Repos to leave off the GitHub section */
-const HIDE_REPOS = ["userLeen00", "raghad-birthday"];
+const HIDE_REPOS = ["userLeen00", "raghad-birthday", "husam-portfolio", "sama-portfolio"];
 
 /* Fallback if GitHub can't be reached (fetched 2026-12-04) */
 const REPO_FALLBACK = [
   { name: "os-interactive-study", language: "HTML", description: "An interactive study page for Operating Systems, with simulators and drawings." },
   { name: "computer-organization-interactive-explorer", language: "HTML", description: "An interactive study page that shows how a simple computer works inside." },
-  { name: "WESAD-Stress-Detection-CRP", language: "Python", description: "" },
-  { name: "Website-HTUmaterial-Art", language: "PHP", description: "Gym website developed from scratch under requested requirements: coaches, courses, gym plans, timetable and loyalty points." },
   { name: "Java-Data-Structures", language: "Java", description: "" },
   { name: "CakeShopJava", language: "Java", description: "A customer interface to choose cakes from a menu and check out with a receipt, built twice: OOP and event-driven." },
   { name: "Database-Bakery", language: "", description: "A SQL database to manage a bakery." },
-  { name: "My-Hakeem-Prototype", language: "", description: "" },
   { name: "Networking-Packet-Tracer", language: "", description: "" },
 ].map((r) => ({ ...r, html_url: `https://github.com/userLeen00/${r.name}` }));
 
@@ -615,5 +608,5 @@ const REPO_FALLBACK = [
 /* 🇺🇳 The HTUMUN page (htumun.html) */
 const MUN = {
   team: "assets/awards/htumun/photo-16.jpg",
-  videos: ["assets/videos/htumun-theme-teaser.mp4", "assets/videos/htumun-countdown-teaser.mp4"],
+  videos: ["assets/videos/htumun-theme-teaser.mp4", "assets/videos/htumun-team-reveal.mp4", "assets/videos/htumun-website-live.mp4", "assets/videos/htumun-countdown-teaser.mp4"],
 };

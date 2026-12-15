@@ -19,6 +19,6 @@ justified("#photos25", then.photos);
 justified("#photosBefore", before);
 justified("#photosDays", now.photos.filter((p) => !before.includes(p)));
 
-$("#munReels").innerHTML = PROFILE.reels.filter((r) => MUN.videos.includes(r.src)).map((r) => reelHTML({ ...r, feature: false })).join("");
+$("#munReels").innerHTML = PROFILE.reels.filter((r) => MUN.videos.includes(r.src)).map((r) => reelHTML({ ...r, feature: !r.tall })).join("").replaceAll("data-autosound", "");
 $("#munCert").addEventListener("click", () => openLightbox([{ src: now.certificate, caption: "My HTUMUN ’26 certificate, Deputy Head of Media" }], 0));
 startReveal();
