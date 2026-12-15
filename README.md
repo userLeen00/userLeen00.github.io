@@ -12,8 +12,11 @@ Plain HTML, CSS and JavaScript. No build step and no dependencies.
 | --- | --- |
 | `content.js` | **Edit this one.** Every word, photo, date, name and link |
 | `index.html`, `script.js` | The main page |
+| `projects.html`, `work.js` | The projects page |
+| `certificates.html`, `awards.js` | The certificates page |
+| `sound.js`, `assets/sounds/` | Music, camera sounds, and the sound button |
 | `htumun.html`, `mun.js` | The HTUMUN page |
-| `core.js` | Shared by both pages: photo viewer, reveal on scroll |
+| `core.js` | Shared by every page: photo viewer, reveal on scroll |
 | `assets/photo-sizes.js` | Width ÷ height of each photo. Optional for new photos |
 
 ## Edit your content
@@ -25,12 +28,22 @@ Everything comes from the `PROFILE` object in [`content.js`](content.js):
 | `firstName`, `location`, `study`, `tagline` | Opening screen |
 | `camera` | `roll` is the list of photos that shuffle, `every` is the number of seconds |
 | `worlds` | The two big panels, Media and IT, Web & Software |
-| `road` | The road. `kind` is `"media"` (pink) or `"tech"` (lilac); `pics` appear beside the card, or write a `note` |
+| `years` | First, second and third year: the titles on the road and the signs |
+| `road` | The road. `year` says where the stop goes (1, 2 or 3). `kind` is `"media"` (pink) or `"tech"` (lilac); `pics` appear beside the card, or write a `note` |
 | `work` | Project cards. `shots` are the screenshots |
 | `reels` | Screening room videos. `feature: true` makes one big |
 | `awards` | Every event: certificate, story, people and photos. The album, the stills and the HTUMUN page all read from here, in this order |
 | `narrator` | What Mini Leen says |
 | `credits`, `socials` | The end of the page |
+
+## The sound
+
+Browsers only allow sound after a click, so the opening screen asks first. The button in the menu turns everything on and off, and the site remembers the choice.
+
+- To change the music, replace `assets/sounds/music.mp3`. Use music you are allowed to publish.
+- The volumes are in the `VOL` line at the top of `sound.js`.
+- A video with `feature: true`, and a road stop with a `clip`, play by themselves when you scroll to them (only if the sound is on).
+- Where the sounds come from: `assets/sounds/CREDITS.txt`. All are public domain.
 
 ## Add your videos
 

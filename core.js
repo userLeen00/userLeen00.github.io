@@ -1,4 +1,4 @@
-/* Shared by index.html and htumun.html: small helpers, photo list, photo viewer, reveal on scroll */
+/* Shared by every page: small helpers, photo list, photo viewer, reveal on scroll */
 const ICONS = {
   camera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.6l1.4-2h7l1.4 2h1.6A2.5 2.5 0 0 1 21 8.5v9A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="4"/></svg>',
   chip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>',
@@ -38,7 +38,7 @@ const captionOf = (src) => { const p = ALL_PICS.find((x) => x.src === src) || PR
 const reelHTML = (r) => {
   const media = r.embed
     ? `<iframe src="${esc(r.embed)}" title="${esc(r.title)}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`
-    : `<video src="${esc(r.src)}" controls preload="none" playsinline poster="${esc(r.poster || "")}" aria-label="${esc(r.title)}"></video>`;
+    : `<video src="${esc(r.src)}" controls preload="none" ${r.feature ? "data-autosound" : ""} playsinline poster="${esc(r.poster || "")}" aria-label="${esc(r.title)}"></video>`;
   return `<figure class="reel-item ${r.feature ? "feature" : ""}"><div class="reel">${media}</div><figcaption class="reel-cap"><strong>${esc(r.title)}</strong><span>${esc(r.note)}</span>${r.text ? `<p>${esc(r.text)}</p>` : ""}</figcaption></figure>`;
 };
 // only one video talks at a time

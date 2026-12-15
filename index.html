@@ -12,16 +12,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&family=Caveat:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261216b" />
+  <link rel="stylesheet" href="styles.css?v=20261216d" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%23f2a7c3' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23f2a7c3'/%3E%3C/svg%3E" />
 </head>
 <body>
   <!-- ========== OPENING TITLES ========== -->
-  <div class="intro" id="intro" aria-hidden="true">
+  <div class="intro" id="intro">
     <div class="letterbox top"></div>
     <div class="letterbox bottom"></div>
     <div class="intro-stage">
-      <div class="leader"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="70"/><line x1="100" y1="0" x2="100" y2="200"/><line x1="0" y1="100" x2="200" y2="100"/><path class="sweep" d="M100 100 L100 12 A88 88 0 0 1 100 12 Z"/></svg><span id="leaderNum">3</span></div>
+      <div class="gate">
+        <p class="gate-line">Before we start…</p>
+        <button type="button" class="gate-play" id="playSound"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 18v28l23-14z"/></svg><span>Play with sound</span></button>
+        <button type="button" class="gate-mute" id="playMute">Play without sound</button>
+      </div>
+      <div class="leader" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="70"/><line x1="100" y1="0" x2="100" y2="200"/><line x1="0" y1="100" x2="200" y2="100"/><path class="sweep" d="M100 100 L100 12 A88 88 0 0 1 100 12 Z"/></svg><span id="leaderNum">3</span></div>
       <p class="intro-presents"><span data-bind="studio">A Leen Shannak Production</span></p>
       <h1 class="intro-title">The Road <em>Ahead</em></h1>
     </div>
@@ -40,8 +45,8 @@
       <a href="#worlds-section">Two worlds</a>
       <a href="#road">My road</a>
       <a href="#mun">HTUMUN</a>
-      <a href="#work">Projects</a>
-      <a href="#awards">Awards</a>
+      <a href="projects.html">Projects</a>
+      <a href="certificates.html">Certificates</a>
       <a href="#credits">Say hi</a>
     </nav>
   </header>
@@ -127,7 +132,7 @@
             <span class="cam-count" id="camCount" aria-hidden="true">12</span>
           </button>
           <div class="print-slot" id="printSlot"><button type="button" class="print" id="print" aria-pressed="false" aria-label="Photo"></button></div>
-          <div class="print-foot"><button type="button" class="cam-pause" id="camPause">❚❚ Pause</button><a class="print-link" id="printLink" href="#awards" hidden>Read the full story →</a></div>
+          <div class="print-foot"><button type="button" class="cam-pause" id="camPause">❚❚ Pause</button><a class="print-link" id="printLink" href="certificates.html" hidden>Read the full story →</a></div>
         </div>
       </div>
 
@@ -159,14 +164,17 @@
 
     <!-- ROAD -->
     <section id="road" class="section road-section" data-scene="road">
+      <div class="road-top">
       <div class="section-head reveal">
         <h2>My road <em>so far.</em></h2>
-        <p>Every competition, project and certificate, in the order I lived them. Keep scrolling, the photos come out as you go.</p>
+        <p>Every competition, project and certificate, in the order I lived them. My actual work starts in second year, so press a sign if you want to jump there.</p>
         <div class="road-filter" id="roadFilter" role="group" aria-label="Show on the road">
           <button type="button" data-kind="all" aria-pressed="true">Everything</button>
           <button type="button" data-kind="media" aria-pressed="false"><span class="dot media"></span>Media</button>
           <button type="button" data-kind="tech" aria-pressed="false"><span class="dot tech"></span>IT &amp; software</button>
         </div>
+      </div>
+        <div class="guide reveal"><div class="signs" id="signs" role="group" aria-label="Jump to a year"></div><span class="guide-leen pose-wave" id="guideLeen" aria-hidden="true"></span></div>
       </div>
       <div class="road" id="road-wrap">
         <svg class="road-svg" id="roadSvg" aria-hidden="true">
@@ -184,7 +192,6 @@
       </div>
     </section>
 
-    <!-- WORK -->
     <!-- HTUMUN: a door to its own page -->
     <section id="mun" class="section mun-section" data-scene="mun">
       <a class="mun-door reveal" href="htumun.html">
@@ -199,15 +206,6 @@
       </a>
     </section>
 
-    <!-- WORK -->
-    <section id="work" class="section" data-scene="work">
-      <div class="section-head reveal">
-        <h2>Things I <em>built.</em></h2>
-        <p>Real screens from real projects. Tap any of them to see it big.</p>
-      </div>
-      <div class="work-grid" id="workGrid"></div>
-    </section>
-
     <!-- SCREENING ROOM -->
     <section id="screening" class="section screening" data-scene="screening">
       <div class="section-head reveal">
@@ -217,14 +215,32 @@
       <div class="filmstrip reveal"><div class="reel-grid" id="reelGrid"></div></div>
     </section>
 
-    <!-- AWARDS -->
-    <section id="awards" class="section awards-section" data-scene="awards">
-      <div class="section-head reveal">
-        <h2>Certificates, <em>and the moments behind them.</em></h2>
-        <p>Swipe the photo stacks to flip through them. Tap a certificate to read it properly.</p>
-      </div>
-      <div class="awards" id="awardsList"></div>
-      <div class="center"><button type="button" class="btn btn-ghost" id="awardsMore" aria-controls="awardsList" aria-expanded="false"></button></div>
+    <!-- PROJECTS: a door to projects.html -->
+    <section id="work" class="section mun-section" data-scene="work">
+      <a class="mun-door tech reveal" href="projects.html">
+        <span class="mun-fan" id="workFan" aria-hidden="true"></span>
+        <span class="mun-text">
+          <span class="mun-line">the other half of me</span>
+          <span class="mun-title">Things I built</span>
+          <span class="mun-copy">JARVIS, a warehouse system, a website for my dad, robots, and pages that helped me pass my courses.</span>
+          <span class="mun-count" id="workCount"></span>
+          <span class="btn btn-primary">See my projects <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
+    </section>
+
+    <!-- CERTIFICATES: a door to certificates.html -->
+    <section id="awards" class="section mun-section" data-scene="awards">
+      <a class="mun-door cert reveal" href="certificates.html">
+        <span class="mun-fan" id="awardsFan" aria-hidden="true"></span>
+        <span class="mun-text">
+          <span class="mun-line">and the moments behind them</span>
+          <span class="mun-title">Certificates</span>
+          <span class="mun-copy">Every certificate has a story, and usually a lot of photos. Open it and flip through them.</span>
+          <span class="mun-count" id="awardsCount"></span>
+          <span class="btn btn-primary">Open the certificates <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
     </section>
 
     <!-- STILLS -->
@@ -351,9 +367,10 @@
     </button>
   </aside>
 
-  <script src="assets/photo-sizes.js?v=20261216b"></script>
-  <script src="content.js?v=20261216b"></script>
-  <script src="core.js?v=20261216b"></script>
-  <script src="script.js?v=20261216b"></script>
+  <script src="assets/photo-sizes.js?v=20261216d"></script>
+  <script src="content.js?v=20261216d"></script>
+  <script src="core.js?v=20261216d"></script>
+  <script src="sound.js?v=20261216d"></script>
+  <script src="script.js?v=20261216d"></script>
 </body>
 </html>
