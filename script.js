@@ -82,7 +82,7 @@ $("#reelTall").innerHTML = PROFILE.reels.filter((r) => r.tall && !r.top && !r.fe
 /* ---------- the HTUMUN door ---------- */
 (() => {
   const now = PROFILE.awards.find((a) => a.id === "mun26"), then = PROFILE.awards.find((a) => a.id === "mun25");
-  const pick = [then.photos[0], now.photos.find((p) => /photo-2\.jpg/.test(p.src)), now.photos.find((p) => /photo-18\.jpg/.test(p.src)), now.photos.find((p) => /photo-21\.jpg/.test(p.src))];
+  const pick = [then.photos[0], now.photos.find((p) => /photo-2\.jpg/.test(p.src)), now.photos.find((p) => /photo-20\.jpg/.test(p.src)), now.photos.find((p) => /photo-21\.jpg/.test(p.src))];
   $("#munFan").innerHTML = pick.map((p, k) => `<span class="fan f${k}"><img src="${esc(p.src)}" alt="" loading="lazy" style="object-position:${esc(p.focus || "50% 50%")}"></span>`).join("");
   $("#munCount").textContent = `${now.photos.length + then.photos.length} photos · ${MUN.videos.length} videos · 1 certificate`;
 })();
@@ -90,7 +90,7 @@ $("#reelTall").innerHTML = PROFILE.reels.filter((r) => r.tall && !r.top && !r.fe
 /* ---------- the doors to the projects and certificates pages ---------- */
 (() => {
   const fan = (sel, list) => { $(sel).innerHTML = list.map((p, k) => `<span class="fan f${k}"><img src="${esc(p)}" alt="" loading="lazy"></span>`).join(""); };
-  fan("#workFan", ["assets/projects/stocknest-1.jpg", "assets/projects/jarvis-1.jpg", "assets/projects/rentnest-1.jpg", "assets/projects/os-1.jpg"]);
+  fan("#workFan", ["assets/projects/rentnest-1.jpg", "assets/projects/jarvis-1.jpg", "assets/projects/raghad-2.jpg", "assets/projects/os-1.jpg"]);
   fan("#awardsFan", ["assets/awards/volunteering/certificate.jpg", "assets/awards/media/photo-2.jpg", "assets/awards/stem-expo/photo-1.jpg", "assets/awards/ccna/photo-1.jpg"]);
   $("#workCount").textContent = `${PROFILE.work.length} projects, with real screenshots`;
   $("#awardsCount").textContent = `${PROFILE.awards.filter((a) => !a.page).length} stories, certificates included`;
@@ -121,7 +121,15 @@ $("#reelTall").innerHTML = PROFILE.reels.filter((r) => r.tall && !r.top && !r.fe
   strip.addEventListener("click", (e) => { if (moved) { moved = false; return; } const b = e.target.closest(".still"); if (b) openLightbox(list, +b.dataset.i); });
 })();
 
-$("#roll").innerHTML = `<dl>${PROFILE.credits.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
+$("#roll").innerHTML = `<dl>${PROFILE.credits.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${[].concat(v).map(esc).join("<br>")}</dd></div>`).join("")}</dl>`;
+(() => {
+  const { star: s, groups } = PROFILE.cast;
+  $("#cast").innerHTML = `<h3>The people <em>in my film</em></h3>
+    <div class="cast-star"><button type="button" class="cast-pic" aria-label="Open photo: ${esc(captionOf(s.src))}"><img src="${esc(s.src)}" alt="${esc(captionOf(s.src))}" loading="lazy"></button>
+      <div><strong>${esc(s.name)}</strong><span>${esc(s.role)}</span><p>${esc(s.text)}</p></div></div>
+    <dl>${groups.map(([k, names]) => `<div><dt>${esc(k)}</dt><dd>${names.map(esc).join("<br>")}</dd></div>`).join("")}</dl>`;
+  $("#cast .cast-pic").addEventListener("click", () => openLightbox([{ src: s.src, caption: captionOf(s.src) }], 0));
+})();
 $("#socials").innerHTML = PROFILE.socials.map((s) => `<a class="social" href="${esc(s.url)}" ${ext(s.url)}>${ICONS[s.icon] || ""}${esc(s.label)}</a>`).join("");
 
 /* ---------- GitHub (live, with fallback) ---------- */

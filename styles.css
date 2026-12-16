@@ -512,7 +512,7 @@ button.tile { cursor: zoom-in; }
 .tile img, .tile video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .9s var(--ease); }
 .world.tech .tile.big img { object-position: 0 0; }
 button.tile:hover img { transform: scale(1.04); }
-button.tile:focus-visible, .still:focus-visible, .pic:focus-visible, .shot:focus-visible, .phone:focus-visible, .jp:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+button.tile:focus-visible, .still:focus-visible, .pic:focus-visible, .shot:focus-visible, .phone:focus-visible, .jp:focus-visible, .cast-pic:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
 .tile figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 14px 10px; text-align: left; font-size: .84rem; line-height: 1.3; background: linear-gradient(transparent, rgba(14,7,9,.88)); }
 @media (max-width: 940px) { .world { grid-template-columns: minmax(0, 1fr); } .world.tech .world-text { order: 0; } }
 
@@ -806,3 +806,24 @@ button.tile:focus-visible, .still:focus-visible, .pic:focus-visible, .shot:focus
 #reelTop { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; gap: 30px clamp(18px, 3vw, 40px); }
 #reelTop .tall { grid-column: 2; grid-row: 1 / span 2; }
 @media (max-width: 780px) { #reelTop { grid-template-columns: minmax(0, 1fr); } #reelTop .tall { grid-column: auto; grid-row: auto; } }
+
+/* ---------- the cast, in the credits ---------- */
+.cast { max-width: 960px; margin: 0 auto 64px; }
+.cast h3 { font-family: var(--serif); font-weight: 300; font-size: clamp(1.7rem, 3.6vw, 2.6rem); line-height: 1.15; margin-bottom: 32px; }
+.cast h3 em { color: var(--rose); }
+.cast-star { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(20px, 4vw, 48px); align-items: center; text-align: left; margin-bottom: 48px; }
+.cast-star .cast-pic { display: block; width: 100%; background: #fbf4ee; padding: 12px 12px 34px; transform: rotate(-1.6deg); box-shadow: 0 30px 60px -26px #000; cursor: zoom-in; transition: transform .6s var(--ease); }
+.cast-star .cast-pic:hover { transform: rotate(0); }
+.cast-star img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.cast-star strong { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.15; }
+.cast-star span { display: block; color: var(--rose); font-size: .92rem; margin: 6px 0 14px; }
+.cast-star p { color: #c6afb7; }
+.cast dl { columns: 2; column-gap: 48px; }
+.cast dl div { break-inside: avoid; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-bottom: 20px; }
+.cast dt { text-align: right; color: var(--muted); font-size: .88rem; line-height: 1.45; padding-top: 4px; }
+.cast dd { text-align: left; font-family: var(--serif); font-size: 1.1rem; line-height: 1.5; }
+@media (max-width: 760px) { .cast-star { grid-template-columns: minmax(0, 1fr); text-align: center; } .cast dl { columns: 1; } }
+
+/* the quote sits on a foggy morning at HTU */
+.manifesto { background: linear-gradient(to bottom, var(--bg), rgba(14,7,9,.56) 30%, rgba(14,7,9,.56) 70%, var(--bg)), url("assets/stills/campus-fog.jpg") 50% 62% / cover no-repeat; border: 0; padding-block: clamp(140px, 20vw, 280px); }
+.manifesto p { text-shadow: 0 2px 24px rgba(14,7,9,.8); }

@@ -37,6 +37,7 @@ const PROFILE = {
     portrait: { src: "assets/awards/htumun-25/photo-1.jpg", date: "HTUMUN ’25", caption: "me, where it all started", focus: "46% 40%" },
     every: 2, // seconds between photos
     roll: [
+      "assets/awards/htumun/photo-20.jpg",
       "assets/awards/htumun/photo-2.jpg",
       "assets/awards/volunteering/photo-1.jpg",
       "assets/awards/htumun-25/photo-3.jpg",
@@ -51,7 +52,6 @@ const PROFILE = {
       "assets/awards/htumun/photo-6.jpg",
       "assets/awards/htumun-25/photo-4.jpg",
       "assets/awards/deathroll/photo-3.jpg",
-      "assets/awards/htumun/photo-20.jpg",
       "assets/awards/stem-expo/photo-2.jpg",
       "assets/awards/htumun/photo-3.jpg",
       "assets/awards/ccna/photo-2.jpg",
@@ -81,9 +81,9 @@ const PROFILE = {
     {
       kind: "tech", icon: "chip", icon2: "globe", title: "IT, Web & Software", line: "How things work.",
       text: "It is one major, computer science, so here it is as one world. Networks, operating systems, databases, websites, robots, and an assistant that answers when I say “Hey Jarvis”.",
-      facts: [["3 of 3", "Cisco CCNA courses completed"], ["JARVIS", "my own desktop assistant"], ["StockNest & Rent Nest", "two full web systems"], ["363 tests", "checking Rent Nest for me"]],
+      facts: [["3 of 3", "Cisco CCNA courses completed"], ["JARVIS", "my own desktop assistant"], ["Rent Nest", "a full rental system"], ["363 tests", "checking Rent Nest for me"]],
       chips: ["PHP & MySQL", "JavaScript", "Java", "Python", "Networking", "Operating systems", "Arduino & ESP32"],
-      hero: { src: "assets/projects/stocknest-1.jpg", caption: "StockNest, my warehouse system" },
+      hero: { src: "assets/projects/rentnest-3.jpg", caption: "Rent Nest, four months on one calendar" },
       tiles: [
         { src: "assets/projects/jarvis-3.jpg", caption: "JARVIS answering me", focus: "50% 30%" },
         { src: "assets/awards/stem-robot/photo-1.jpg", caption: "The robot we built in our STEM course" },
@@ -114,12 +114,12 @@ const PROFILE = {
     { year: 2, when: "Web course", kind: "tech", status: "done", title: "HTU Martial Arts gym website", era: "My first full website", text: "Sign-up, classes, coaches, memberships, loyalty points and an admin panel, from an empty folder to a working site.", tags: ["PHP", "MySQL", "HTML & CSS"], pics: ["assets/projects/gym-2.jpg", "assets/projects/gym-1.jpg"], link: "projects.html#htu-martial-arts" },
     { year: 2, when: "June 2026", kind: "tech", status: "done", title: "My Hakeem", era: "A doctor's appointment app, designed in Figma", text: "From paper-style wireframes to a prototype you can click. Check in with a QR code, and see how long you will wait.", tags: ["Figma", "Prototyping", "UX"], pics: ["assets/projects/hakeem-1.jpg", "assets/projects/hakeem-2.jpg"], link: "projects.html#my-hakeem" },
     { year: 3, when: "17 September 2026", kind: "media", status: "done", title: "SUMO Robot Contest", era: "Volunteer, on the floor with a camera", text: "Robots pushing each other out of a ring, and me trying to get low enough for the shot.", tags: ["Volunteering", "Filming"], pics: ["assets/awards/sumo/photo-1.jpg", "assets/awards/sumo/photo-2.jpg"], link: "certificates.html#award-sumo" },
-    { year: 3, when: "26 – 28 September 2026", kind: "media", status: "done", title: "HTUMUN ’26", era: "Deputy Head of Media", text: "From media member to Deputy Head of Media. We posted every single day of the conference, with a team I love.", tags: ["Leadership", "Social media", "Certificate"], pics: ["assets/awards/htumun/photo-2.jpg", "assets/awards/htumun/photo-16.jpg", "assets/awards/htumun/photo-18.jpg"], link: "htumun.html#chapter-26" },
+    { year: 3, when: "26 – 28 September 2026", kind: "media", status: "done", title: "HTUMUN ’26", era: "Deputy Head of Media", text: "From media member to Deputy Head of Media. We posted every single day of the conference, with a team I love.", tags: ["Leadership", "Social media", "Certificate"], pics: ["assets/awards/htumun/photo-20.jpg", "assets/awards/htumun/photo-2.jpg", "assets/awards/htumun/photo-16.jpg"], link: "htumun.html#chapter-26" },
     { year: 3, when: "5 October 2026", kind: "tech", status: "done", title: "MicroMouse National Contest", era: "Contestant, and recognised for helping organize it", text: "A maze, an ESP32 and a lot of soldering the night before.", tags: ["ESP32", "Robotics", "Certificate"], pics: ["assets/awards/micromouse/photo-4.jpg", "assets/awards/micromouse/photo-1.jpg"], link: "certificates.html#award-mouse" },
     { year: 3, when: "10 – 12 November 2026", kind: "media", status: "done", title: "HTU International Week", era: "Head of Media, then 1st place for Best Recap", text: "Three days of covering everything with my media team. Then one late night of editing with the city lights behind my screen, and our recap won first place.", tags: ["Head of Media", "1st place", "Editing"], pics: ["assets/awards/international-week/photo-2.jpg", "assets/awards/media/photo-3.jpg", "assets/awards/media/photo-2.jpg"], link: "certificates.html#award-week" },
     { year: 3, when: "November 2026", kind: "media", status: "done", title: "DeathRoll joins my camera roll", era: "Media for a combat robot team", text: "The team took 2nd place at RoboFight 2026. I'm the fifth member, the one who makes sure people see the fight.", tags: ["Filming", "Editing", "HTU Hackerspace"], pics: ["assets/awards/deathroll/photo-2.jpg", "assets/awards/deathroll/photo-3.jpg"], link: "certificates.html#award-deathroll" },
     { year: 3, when: "November 2026", kind: "tech", status: "done", title: "Kernel course", era: "Web and mobile apps with AI coding tools", text: "I attended the course taught by Eng. Abdullah Alghwairi, founder and CEO of Kernel.", tags: ["AI tools", "Apps"], pics: ["assets/awards/kernel/photo-1.jpg"], link: "certificates.html#award-kernel" },
-    { year: 3, when: "December 2026", kind: "tech", status: "done", title: "StockNest", era: "A warehouse system, from database to screen", text: "Stock in, stock out, damaged items, move requests and reports, with a different view for each role.", tags: ["PHP", "MySQL", "Full system"], pics: ["assets/projects/stocknest-1.jpg", "assets/projects/stocknest-4.jpg"], link: "projects.html#stocknest" },
+    { year: 3, when: "2 December 2026", kind: "tech", status: "done", title: "A birthday website for Raghad", era: "One friend, one very silly website", text: "Some people buy a card. I built Raghad Abusharaf a whole website, with a locked file, a countdown, and an unlock button that runs away from you.", tags: ["JavaScript", "Birthday"], pics: ["assets/projects/raghad-1.jpg"], link: "projects.html#a-birthday-website-for-raghad" },
     { year: 3, when: "14 December 2026", kind: "media", status: "done", title: "172 hours of volunteering", era: "Honoured on stage by HTU", text: "They called my name for 172 hours in one academic year. Most of those hours were spent behind a camera.", tags: ["Certificate", "Volunteering"], pics: ["assets/awards/volunteering/photo-1.jpg", "assets/awards/volunteering/photo-3.jpg"], link: "certificates.html#award-hours" },
     { year: 3, when: "December 2026", kind: "tech", status: "done", title: "Study pages I built for myself", era: "Operating Systems and Computer Organization", text: "I couldn't learn from slides alone, so I built pages where you press a button and watch the computer think.", tags: ["JavaScript", "Simulators"], pics: ["assets/projects/os-3.jpg", "assets/projects/comporg-1.jpg"], link: "https://github.com/userLeen00/os-interactive-study" },
     { year: 3, when: "Happening now", kind: "tech", status: "now", title: "Rent Nest", era: "The biggest system I have built", text: "A whole rental business in one place: a website where visitors find an apartment, and a private side for leases, payments, contracts and a calendar that never books the same room twice.", tags: ["PHP", "MySQL", "Full system"], pics: ["assets/projects/rentnest-1.jpg", "assets/projects/rentnest-3.jpg", "assets/projects/rentnest-4.jpg"], link: "projects.html#rent-nest" },
@@ -139,10 +139,11 @@ const PROFILE = {
       points: ["Visitors walk around a little 3D building, see which apartments are free, switch between JD and USD, and ask for a viewing.", "The owner opens one page in the morning and sees who owes money, who is leaving soon and what is empty.", "Two leases can never overlap, even when one flat is rented room by room.", "It writes the contract as a PDF, and a payment is never deleted, only cancelled with a reason.", "363 automatic tests check the money and the dates for me."],
       tags: ["PHP", "MySQL", "PDF contracts", "Calendar", "PHPUnit"], lock: "Private code · every name and number here is made up",
       shots: [{ src: "assets/projects/rentnest-1.jpg", caption: "The website, with the 3D building" }, { src: "assets/projects/rentnest-2.jpg", caption: "The owner's morning page" }, { src: "assets/projects/rentnest-3.jpg", caption: "Four months of bookings on one calendar" }, { src: "assets/projects/rentnest-4.jpg", caption: "One lease: the rent, what is paid, what is left" }, { src: "assets/projects/rentnest-5.jpg", caption: "Who owes money, with a WhatsApp reminder" }, { src: "assets/projects/rentnest-6.jpg", caption: "The month report" }, { src: "assets/projects/rentnest-7.jpg", caption: "Viewing requests from visitors" }] },
-    { title: "StockNest", type: "Warehouse system · PHP & MySQL",
-      text: "An inventory system for a furniture warehouse. Staff record stock and damaged items, the manager follows move requests, and reports show what is running low.",
-      tags: ["PHP", "MySQL", "Roles & reports"], lock: "Private code · screens show sample data",
-      shots: [{ src: "assets/projects/stocknest-1.jpg", caption: "Products, with low stock in red" }, { src: "assets/projects/stocknest-2.jpg", caption: "Damage reports" }, { src: "assets/projects/stocknest-3.jpg", caption: "Move requests" }, { src: "assets/projects/stocknest-4.jpg", caption: "A stock report" }, { src: "assets/projects/stocknest-5.jpg", caption: "The front page" }] },
+    { title: "A birthday website for Raghad", type: "A gift · JavaScript", wide: true, phone: true,
+      text: "My friend Raghad Abusharaf turned a year older on December 2, and a card was not enough. So I built a website. It opens with a locked file and a countdown, and when the time comes, everything goes wrong on purpose.",
+      points: ["The unlock button runs away from you.", "There is a cake, and you blow the candles out with your real microphone.", "Balloons to pop, a birthday aura to charge, a present to unwrap and a receipt for turning older.", "Every little sound effect is made by the code itself."],
+      tags: ["HTML & CSS", "JavaScript", "Web Audio", "Microphone"], lock: "Made for one person, so it stays with Raghad",
+      shots: [{ src: "assets/projects/raghad-3.jpg", caption: "Something suspicious is happening…" }, { src: "assets/projects/raghad-1.jpg", caption: "Raghad Abusharaf and me, with the birthday website" }, { src: "assets/projects/raghad-2.jpg", caption: "A cake you can really blow out" }] },
     { title: "Robots", type: "Arduino & ESP32",
       text: "Two so far. A four-wheel robot with ultrasonic sensors that my team built in our STEM course, and a maze robot for the MicroMouse National Contest.",
       tags: ["Arduino Nano", "ESP32", "Sensors", "Soldering"], link: "certificates.html#award-robot", linkText: "The story",
@@ -236,6 +237,11 @@ const PROFILE = {
         { src: "assets/awards/volunteering/photo-3.jpg", caption: "On stage at HTU", note: "HTU honoured its student volunteers, and this was my turn to walk up." },
         { src: "assets/awards/volunteering/photo-4.jpg", caption: "Seen from the crowd", focus: "50% 55%" },
         { src: "assets/awards/volunteering/photo-5.jpg", caption: "After the ceremony, all smiles" },
+        { src: "assets/awards/volunteering/photo-6.jpg", caption: "Back in my seat, still smiling", focus: "50% 30%" },
+        { src: "assets/awards/volunteering/photo-7.jpg", caption: "One each", focus: "50% 55%" },
+        { src: "assets/awards/volunteering/photo-8.jpg", caption: "The serious photo didn't last long" },
+        { src: "assets/awards/volunteering/photo-9.jpg", caption: "Three folders, three smiles" },
+        { src: "assets/awards/volunteering/photo-10.jpg", caption: "Up on stage", focus: "50% 60%" },
       ],
     },
     {
@@ -291,6 +297,7 @@ const PROFILE = {
         { src: "assets/awards/media/photo-1.jpg", caption: "Receiving the Certificate of Achievement" },
         { src: "assets/awards/media/photo-2.jpg", caption: "“And the winners are…”", note: "Best International Week video. Leen Ayasra and I filmed it, I edited it, and we won first place." },
         { src: "assets/awards/media/photo-3.jpg", caption: "Late-night edit of the winning recap", note: "Timeline full, city lights behind the screen. This edit won first place." },
+        { src: "assets/awards/media/photo-4.jpg", caption: "Everyone pointing at the winners", focus: "50% 60%", note: "Leen Ayasra and I are the two on the floor with the certificates." },
       ],
     },
     {
@@ -359,10 +366,12 @@ const PROFILE = {
       story: [
         "I came back, this time as Deputy Head of Media. For three days we posted every day: for the delegates, the chairs, the staff and the team.",
         "The months before it were just as good: teasers, an old train station, the Citadel, and long team dinners.",
+        "Dina Mohammad was our graphic designer. She worked so hard next to me, and she helped me through the whole journey.",
       ],
       crewTitle: "The people who went through it with me",
       crew: ["Dima Azazi", "Dina Mohammad", "Dania Abdeen", "Shahd Ashour"],
       photos: [
+        { src: "assets/awards/htumun/photo-20.jpg", caption: "With Dina Mohammad, at the old train station", date: "12 JUL 2026", note: "Dina was our graphic designer. She worked so hard with me, and helped me through the whole journey." },
         { src: "assets/awards/htumun/photo-16.jpg", caption: "The official HTUMUN team photo" },
         { src: "assets/awards/htumun/photo-1.jpg", caption: "On the podium at HTUMUN ’26" },
         { src: "assets/awards/htumun/photo-2.jpg", caption: "Reviewing shots with the media team", date: "26 SEP 2026" },
@@ -382,7 +391,6 @@ const PROFILE = {
         { src: "assets/awards/htumun/photo-17.jpg", caption: "Getting the shot from the train", focus: "50% 45%", date: "2026", note: "An old train, a lot of sun, and me leaning out of it with a camera." },
         { src: "assets/awards/htumun/photo-18.jpg", caption: "All aboard", focus: "50% 60%", date: "2026", note: "Filming day at the old train station." },
         { src: "assets/awards/htumun/photo-19.jpg", caption: "Mirror selfie, 1900s edition", focus: "50% 55%", date: "2026", note: "Red velvet, a golden mirror and the two of us. Of course we took a selfie." },
-        { src: "assets/awards/htumun/photo-20.jpg", caption: "At the old train station", date: "12 JUL 2026", note: "A hot July morning at the train station, filming for HTUMUN." },
         { src: "assets/awards/htumun/photo-21.jpg", caption: "The team at the Citadel", date: "2026", note: "All of us in black, with Amman behind us." },
         { src: "assets/awards/htumun/photo-22.jpg", caption: "Me, at the Citadel", focus: "50% 70%", date: "2026" },
         { src: "assets/awards/htumun/photo-23.jpg", caption: "Team dinner, the two of us", date: "17 FEB 2026", note: "Long before the conference, there were the dinners." },
@@ -605,13 +613,27 @@ const PROFILE = {
   stills: [],
   includeAwardPhotosInStills: true,
 
+  /* 💗 The cast, in the credits. "star" is the big photo, then one line per group. */
+  cast: {
+    star: { src: "assets/awards/htumun/photo-20.jpg", name: "Dina Mohammad", role: "Graphic designer, HTUMUN ’26", text: "Dina designed, I filmed, and we kept each other going. She worked so hard with me and helped me through our whole journey. This one is for her." },
+    groups: [
+      ["HTUMUN ’26", ["Dina Mohammad", "Dima Azazi", "Dania Abdeen", "Shahd Ashour"]],
+      ["HTUMUN ’25", ["Mira", "Sara Abu Saad"]],
+      ["International Week media team", ["Saba Obaidat", "Raghad Malas", "Leen Ayasra", "Rand"]],
+      ["First place with me, Best Recap", ["Leen Ayasra"]],
+      ["Built a robot with me", ["Noor Abu Nasser", "Heba Al-Mahamid"]],
+      ["The birthday girl", ["Raghad Abusharaf"]],
+      ["Taught me", ["Israa Saadeh", "Eng. Abdullah Alghwairi"]],
+    ],
+  },
+
   credits: [
     ["Directed by", "Leen Shannak"],
     ["Written by", "Leen Shannak"],
     ["Starring", "Mini Leen, and everyone in the photos"],
     ["Media & Design", "Leen Shannak"],
     ["Engineering", "Leen Shannak"],
-    ["Special thanks", "Eng. Muna Saadeh"],
+    ["Special thanks", ["Eng. Muna Saadeh", "Ms. Aqmar Al Shareef", "Bushra"]],
     ["Filmed at", "HTU, Jordan"],
   ],
 
