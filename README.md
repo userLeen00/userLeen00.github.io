@@ -31,7 +31,7 @@ Everything comes from the `PROFILE` object in [`content.js`](content.js):
 | `years` | First, second and third year: the titles on the road and the signs |
 | `road` | The road. `year` says where the stop goes (1, 2 or 3). `kind` is `"media"` (pink) or `"tech"` (lilac); `pics` appear beside the card, or write a `note` |
 | `work` | Project cards. `shots` are the screenshots |
-| `reels` | Screening room videos. `feature: true` makes one big |
+| `reels` | Screening room videos, in order. `feature: true` is the big one on top, `top: true` goes right under it, `tall: true` is for vertical ones |
 | `awards` | Every event: certificate, story, people and photos. The album, the stills and the HTUMUN page all read from here, in this order |
 | `narrator` | What Mini Leen says |
 | `credits`, `socials` | The end of the page |
@@ -122,5 +122,5 @@ then visit http://localhost:8000.
 - The camera prints the photos listed in `camera.roll`, and `camera.portrait` is the photo on the opening screen (both near the top of `content.js`).
 - Write the story on the back of any photo by adding `note: "..."` to it.
 - `stamp` on an award is the orange date on its photos. Add `date: "18 SEP 2026"` to one photo to change only that one.
-- The album makes one page per event by itself. The certificate always comes first.
+- The album makes the pages by itself: the story first, then as many pages as the photos need. The certificate always comes first.
 - After changing `styles.css` or any `.js` file, change the `?v=` number in `index.html` so visitors get the new version right away.

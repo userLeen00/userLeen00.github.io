@@ -74,8 +74,10 @@ function layoutRoad(kind) {
 layoutRoad("all");
 $("#roadFilter").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { layoutRoad(b.dataset.kind); buildRoad(); } });
 
-$("#reelGrid").innerHTML = PROFILE.reels.filter((r) => !r.tall).map(reelHTML).join("");
-$("#reelTall").innerHTML = PROFILE.reels.filter((r) => r.tall).map(reelHTML).join("");
+$("#reelFirst").innerHTML = PROFILE.reels.filter((r) => r.feature).map(reelHTML).join("");
+$("#reelTop").innerHTML = PROFILE.reels.filter((r) => r.top && !r.feature).map(reelHTML).join("");
+$("#reelGrid").innerHTML = PROFILE.reels.filter((r) => !r.tall && !r.top && !r.feature).map(reelHTML).join("");
+$("#reelTall").innerHTML = PROFILE.reels.filter((r) => r.tall && !r.top && !r.feature).map(reelHTML).join("");
 
 /* ---------- the HTUMUN door ---------- */
 (() => {
@@ -224,22 +226,37 @@ fetch(`https://api.github.com/users/${PROFILE.github}/repos?per_page=100&sort=pu
   }, (PROFILE.camera.every || 2) * 1000);
 })();
 
-/* ---------- the photo album: one spread per event ---------- */
+/* ---------- the photo album: every event gets as many pages as its photos need ---------- */
 (() => {
-  const pages = PROFILE.awards.filter((a) => a.pics.length || a.certificate), book = $("#book"), tabs = $("#albumTabs");
-  if (!pages.length) { $("#album").remove(); return; }
+  const events = PROFILE.awards.filter((a) => a.pics.length || a.certificate), book = $("#book"), tabs = $("#albumTabs");
+  if (!events.length) { $("#album").remove(); return; }
   const SHORT = (a) => a.short || a.title;
   // the certificate is always glued in first
   const inBook = (a) => [...(a.certificate ? [{ src: a.certificate, caption: "My certificate", date: "", cert: true }] : []), ...a.pics, ...(a.moreCertificates || [])];
+  // first spread: the story and up to 5 photos. Then up to 8 photos on each spread, shared out evenly
+  const pages = events.flatMap((a, ev) => {
+    const n = inBook(a).length, first = n === 6 ? 4 : Math.min(5, n), rest = n - first, more = Math.ceil(rest / 8);
+    const list = [{ a, ev, from: 0, to: first, part: 1 }];
+    for (let i = 0, from = first; i < more; i++) { const size = Math.floor(rest / more) + (i < rest % more ? 1 : 0); list.push({ a, ev, from, to: from + size, part: i + 2 }); from += size; }
+    return list;
+  });
   let at = 0, turning = false;
-  const snap = (p, k) => `<button type="button" class="snap s${k} ${p.cert ? "is-cert" : ""}" data-k="${k}" aria-label="Open photo: ${esc(p.caption)}, ${esc(p.date)}"><img src="${esc(p.src)}" alt="" loading="lazy" style="object-position:${esc(p.focus || "50% 50%")}">${stamp(p.date)}<span>${esc(p.caption)}</span></button>`;
+  const snap = (p, k) => `<button type="button" class="snap s${k % 4} ${p.cert ? "is-cert" : ""}" data-k="${k}" aria-label="Open photo: ${esc(p.caption)}, ${esc(p.date)}"><img src="${esc(p.src)}" alt="" loading="lazy" style="object-position:${esc(p.focus || "50% 50%")}">${stamp(p.date)}<span>${esc(p.caption)}</span></button>`;
   const draw = () => {
-    const a = pages[at], all = inBook(a), pics = all.slice(0, 4), right = pics.slice(1);
-    $("#pageL").innerHTML = `<span class="page-date">${esc(a.stamp || a.date)}</span><h3>${esc(a.title)}</h3><p>${esc((a.story || [])[0] || "")}</p>${right.length ? snap(pics[0], 0) : ""}<a href="${a.page || `certificates.html#award-${a.id}`}">the whole story →</a>`;
-    $("#pageR").className = `page page-r n${right.length || 1}`;
-    $("#pageR").innerHTML = (right.length ? right.map((p, k) => snap(p, k + 1)) : [snap(pics[0], 0)]).join("") + (all.length > 4 ? `<button type="button" class="more" data-k="4">+ ${all.length - 4} more, tap to see them</button>` : "");
+    const { a, from, to, part } = pages[at], pics = inBook(a).slice(from, to).map((p, i) => snap(p, from + i));
+    const L = $("#pageL"), R = $("#pageR");
+    if (part === 1) {
+      const right = pics.length > 1 ? pics.slice(1) : pics;
+      L.className = "page page-l";
+      L.innerHTML = `<span class="page-date">${esc(a.stamp || a.date)}</span><h3>${esc(a.title)}</h3><p>${esc((a.story || [])[0] || "")}</p>${pics.length > 1 ? pics[0] : ""}<a href="${a.page || `certificates.html#award-${a.id}`}">the whole story →</a>`;
+      R.className = `page page-r n${right.length}`; R.innerHTML = right.join("");
+    } else {
+      const half = Math.ceil(pics.length / 2);
+      L.className = `page page-l page-more n${half}`; L.innerHTML = `<span class="page-date">${esc(SHORT(a))}, page ${part}</span>` + pics.slice(0, half).join("");
+      R.className = `page page-r n${pics.length - half}`; R.innerHTML = pics.slice(half).join("");
+    }
     $("#albumCount").textContent = `${at + 1} / ${pages.length}`;
-    tabs.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-current", k === at ? "true" : "false"));
+    tabs.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-current", k === pages[at].ev ? "true" : "false"));
   };
   const go = (to) => {
     to = (to + pages.length) % pages.length;
@@ -253,11 +270,11 @@ fetch(`https://api.github.com/users/${PROFILE.github}/repos?per_page=100&sort=pu
       setTimeout(() => { book.classList.remove("in-l", "in-r"); turning = false; }, 380);
     }, 300);
   };
-  tabs.innerHTML = pages.map((a, k) => `<button type="button" data-k="${k}">${esc(SHORT(a))}</button>`).join("");
-  tabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) go(+b.dataset.k); });
+  tabs.innerHTML = events.map((a, k) => `<button type="button" data-k="${k}">${esc(SHORT(a))}</button>`).join("");
+  tabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) go(pages.findIndex((p) => p.ev === +b.dataset.k)); });
   $("#albumPrev").addEventListener("click", () => go(at - 1));
   $("#albumNext").addEventListener("click", () => go(at + 1));
-  book.addEventListener("click", (e) => { const b = e.target.closest("button[data-k]"); if (b) openLightbox(inBook(pages[at]), +b.dataset.k); });
+  book.addEventListener("click", (e) => { const b = e.target.closest("button[data-k]"); if (b) openLightbox(inBook(pages[at].a), +b.dataset.k); });
   let x0 = null;
   book.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
   book.addEventListener("touchend", (e) => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) go(at + (dx < 0 ? 1 : -1)); });

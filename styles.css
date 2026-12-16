@@ -337,8 +337,10 @@ em { font-family: var(--serif); font-style: italic; font-weight: 300; color: var
 .snap:hover, .snap:focus-visible { transform: rotate(0) scale(1.03); z-index: 3; }
 .snap:focus-visible { outline: 2px solid #b8466f; outline-offset: 3px; }
 .page-l .snap { width: min(100%, 330px); margin: 24px auto 0; }
-.n1 .snap, .n2 .snap, .n3 .snap:first-child { grid-column: 1 / -1; width: min(100%, 340px); margin-inline: auto; }
-.more { grid-column: 1 / -1; text-align: center; font-family: "Caveat", cursive; font-size: 1.2rem; color: #8a6270; }
+.n1 .snap, .page-r.n2 .snap, .page-more.n2 .snap, .n3 .snap:first-of-type { grid-column: 1 / -1; width: min(100%, 340px); margin-inline: auto; }
+.page-more { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 18px; align-content: center; align-items: normal; }
+.page-more .page-date { grid-column: 1 / -1; margin-bottom: 6px; }
+.page-more .snap { width: 100%; margin: 0; }
 .album-ui { justify-content: center; margin-top: 24px; }
 .book.out-r .page-r { animation: foldR .3s ease-in forwards; }
 .book.in-l .page-l { animation: foldL .38s ease-out reverse; }
@@ -475,8 +477,6 @@ em { font-family: var(--serif); font-style: italic; font-weight: 300; color: var
 
 /* ---------- album: certificates ---------- */
 .snap.is-cert img { aspect-ratio: 1.414; object-fit: contain; background: #fff; }
-.page button.more { font-family: "Caveat", cursive; font-size: 1.25rem; color: #a13a61; padding: 8px; }
-.page button.more:hover { text-decoration: underline; }
 .cert-more { display: flex; gap: 14px; margin-top: 20px; padding: 0 6px; }
 .cert-more button { flex: 0 0 120px; border-radius: 4px; overflow: hidden; border: 1px solid rgba(233,201,168,.35); transition: transform .4s var(--ease), border-color .3s; cursor: zoom-in; }
 .cert-more button:hover { transform: translateY(-3px); border-color: var(--champ); }
@@ -800,3 +800,9 @@ button.tile:focus-visible, .still:focus-visible, .pic:focus-visible, .shot:focus
 @media (max-width: 860px) { #rent-nest .work-visual { padding-right: clamp(14px, 2vw, 28px); } }
 .footer small { display: block; margin-top: 6px; opacity: .8; } .footer small a { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 620px) { .mun-page .nav nav a:nth-child(-n+3) { display: none; } }
+
+/* ---------- the videos on top ---------- */
+#reelFirst + .reel-grid, #reelTop + .reel-grid { margin-top: 38px; }
+#reelTop { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; gap: 30px clamp(18px, 3vw, 40px); }
+#reelTop .tall { grid-column: 2; grid-row: 1 / span 2; }
+@media (max-width: 780px) { #reelTop { grid-template-columns: minmax(0, 1fr); } #reelTop .tall { grid-column: auto; grid-row: auto; } }
