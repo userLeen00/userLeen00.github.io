@@ -90,7 +90,7 @@ $("#reelTall").innerHTML = PROFILE.reels.filter((r) => r.tall && !r.top && !r.fe
 /* ---------- the doors to the projects and certificates pages ---------- */
 (() => {
   const fan = (sel, list) => { $(sel).innerHTML = list.map((p, k) => `<span class="fan f${k}"><img src="${esc(p)}" alt="" loading="lazy"></span>`).join(""); };
-  fan("#workFan", ["assets/projects/rentnest-1.jpg", "assets/projects/jarvis-1.jpg", "assets/projects/raghad-2.jpg", "assets/projects/os-1.jpg"]);
+  fan("#workFan", ["assets/projects/sama-3.jpg", "assets/projects/jarvis-1.jpg", "assets/projects/raghad-2.jpg", "assets/projects/os-1.jpg"]);
   fan("#awardsFan", ["assets/awards/volunteering/certificate.jpg", "assets/awards/media/photo-2.jpg", "assets/awards/stem-expo/photo-1.jpg", "assets/awards/ccna/photo-1.jpg"]);
   $("#workCount").textContent = `${PROFILE.work.length} projects, with real screenshots`;
   $("#awardsCount").textContent = `${PROFILE.awards.filter((a) => !a.page).length} stories, certificates included`;
@@ -135,7 +135,7 @@ $("#socials").innerHTML = PROFILE.socials.map((s) => `<a class="social" href="${
 /* ---------- GitHub (live, with fallback) ---------- */
 const prettyName = (n) => n.replace(/[-_]+/g, " ");
 function renderRepos(repos, live) {
-  const list = repos.filter((r) => !HIDE_REPOS.includes(r.name) && !r.fork && r.size !== 0);
+  const list = repos.filter((r) => !HIDE_REPOS.some((w) => r.name.toLowerCase().includes(w)) && !r.fork && r.size !== 0);
   $("#repoGrid").innerHTML = list.map((r) => `
     <a class="repo reveal in" href="${esc(r.html_url)}" target="_blank" rel="noopener">
       <h3>${esc(prettyName(r.name))}</h3>

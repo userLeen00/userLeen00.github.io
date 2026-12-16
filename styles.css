@@ -793,11 +793,6 @@ button.tile:focus-visible, .still:focus-visible, .pic:focus-visible, .shot:focus
 .mun-reels { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px clamp(18px, 4vw, 56px); }
 @media (max-width: 780px) { #reelGrid, .mun-reels { grid-template-columns: minmax(0, 1fr); } .tall-row { grid-template-columns: minmax(0, 1fr); } .reel-item.tall { width: min(100%, 290px); margin-inline: auto; } }
 .work .dl { align-self: flex-start; margin-top: 18px; }
-#rent-nest { background: radial-gradient(circle at 25% 45%, #5a2a22, #1c0d0b 65%); --tone: #ffc3ac; }
-#rent-nest .work-type { color: #ffc3ac; }
-#rent-nest .work-visual { padding: clamp(14px, 2vw, 28px); padding-right: 0; }
-#rent-nest .shot-stage { border-radius: 14px; overflow: hidden; }
-@media (max-width: 860px) { #rent-nest .work-visual { padding-right: clamp(14px, 2vw, 28px); } }
 .footer small { display: block; margin-top: 6px; opacity: .8; } .footer small a { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 620px) { .mun-page .nav nav a:nth-child(-n+3) { display: none; } }
 

@@ -21,7 +21,7 @@ const PROFILE = {
     craft: ["People ask: media or tech? I never could pick just one.", "Media taught me how people feel. Computer science taught me how things actually work."],
     road: ["This is the real road. Pink is media, lilac is tech.", "Press Media or IT & software to see only one of them.", "Every stop here really happened. I have the photos to prove it."],
     mun: ["HTUMUN! I joined as a media member, and came back as Deputy Head of Media. Press it, there's a whole page inside.", "Three days, and new posts every single day."],
-    work: ["Press it! All my projects have their own page now.", "JARVIS is the pink one. Obviously.", "Open Rent Nest. It is the biggest thing I have built. 💗"],
+    work: ["Press it! All my projects have their own page now.", "JARVIS is the pink one. Obviously.", "Scroll down Sama's page and a building goes up. 💗"],
     screening: ["Welcome to the screening room! The first one is my favourite. Wait for the robots.", "Grab popcorn. 🍿"],
     awards: ["Every certificate is in there, and the moments behind it.", "Best Recap was a late-night edit. Worth it. 🏆", "172 volunteering hours in one year. 💗", "I film a robot called DeathRoll. Yes, it fights. 🤖"],
     stills: ["Two rows of memories. Drag them sideways!", "I'm usually behind the camera, so the ones with me in them are rare."],
@@ -81,13 +81,13 @@ const PROFILE = {
     {
       kind: "tech", icon: "chip", icon2: "globe", title: "IT, Web & Software", line: "How things work.",
       text: "It is one major, computer science, so here it is as one world. Networks, operating systems, databases, websites, robots, and an assistant that answers when I say “Hey Jarvis”.",
-      facts: [["3 of 3", "Cisco CCNA courses completed"], ["JARVIS", "my own desktop assistant"], ["Rent Nest", "a full rental system"], ["363 tests", "checking Rent Nest for me"]],
+      facts: [["3 of 3", "Cisco CCNA courses completed"], ["JARVIS", "my own desktop assistant"], ["3 websites", "made for my friends"], ["2 robots", "Arduino and ESP32"]],
       chips: ["PHP & MySQL", "JavaScript", "Java", "Python", "Networking", "Operating systems", "Arduino & ESP32"],
-      hero: { src: "assets/projects/rentnest-3.jpg", caption: "Rent Nest, four months on one calendar" },
+      hero: { src: "assets/projects/sama-3.jpg", caption: "Sama's portfolio, where the building goes up as you scroll" },
       tiles: [
         { src: "assets/projects/jarvis-3.jpg", caption: "JARVIS answering me", focus: "50% 30%" },
         { src: "assets/awards/stem-robot/photo-1.jpg", caption: "The robot we built in our STEM course" },
-        { src: "assets/projects/rentnest-1.jpg", caption: "Rent Nest, the biggest system I built", focus: "100% 60%" },
+        { src: "assets/projects/husam-1.jpg", caption: "Husam's portfolio, for someone who loves code", focus: "0% 40%" },
         { src: "assets/awards/ccna/photo-1.jpg", caption: "With Israa Saadeh, my CCNA instructor", focus: "50% 35%" },
       ],
       link: { text: "See the projects", url: "projects.html" },
@@ -120,9 +120,9 @@ const PROFILE = {
     { year: 3, when: "November 2026", kind: "media", status: "done", title: "DeathRoll joins my camera roll", era: "Media for a combat robot team", text: "The team took 2nd place at RoboFight 2026. I'm the fifth member, the one who makes sure people see the fight.", tags: ["Filming", "Editing", "HTU Hackerspace"], pics: ["assets/awards/deathroll/photo-2.jpg", "assets/awards/deathroll/photo-3.jpg"], link: "certificates.html#award-deathroll" },
     { year: 3, when: "November 2026", kind: "tech", status: "done", title: "Kernel course", era: "Web and mobile apps with AI coding tools", text: "I attended the course taught by Eng. Abdullah Alghwairi, founder and CEO of Kernel.", tags: ["AI tools", "Apps"], pics: ["assets/awards/kernel/photo-1.jpg"], link: "certificates.html#award-kernel" },
     { year: 3, when: "2 December 2026", kind: "tech", status: "done", title: "A birthday website for Raghad", era: "One friend, one very silly website", text: "Some people buy a card. I built Raghad Abusharaf a whole website, with a locked file, a countdown, and an unlock button that runs away from you.", tags: ["JavaScript", "Birthday"], pics: ["assets/projects/raghad-1.jpg"], link: "projects.html#a-birthday-website-for-raghad" },
+    { year: 3, when: "4 December 2026", kind: "tech", status: "done", title: "Two portfolios for two friends", era: "Husam writes code, Sama draws buildings", text: "Same job, two very different people. One page compiles code while you scroll, and the other one puts up a building.", tags: ["HTML & CSS", "JavaScript", "Design"], pics: ["assets/projects/sama-2.jpg", "assets/projects/husam-2.jpg"], link: "projects.html#sama-s-portfolio" },
     { year: 3, when: "14 December 2026", kind: "media", status: "done", title: "172 hours of volunteering", era: "Honoured on stage by HTU", text: "They called my name for 172 hours in one academic year. Most of those hours were spent behind a camera.", tags: ["Certificate", "Volunteering"], pics: ["assets/awards/volunteering/photo-1.jpg", "assets/awards/volunteering/photo-3.jpg"], link: "certificates.html#award-hours" },
     { year: 3, when: "December 2026", kind: "tech", status: "done", title: "Study pages I built for myself", era: "Operating Systems and Computer Organization", text: "I couldn't learn from slides alone, so I built pages where you press a button and watch the computer think.", tags: ["JavaScript", "Simulators"], pics: ["assets/projects/os-3.jpg", "assets/projects/comporg-1.jpg"], link: "https://github.com/userLeen00/os-interactive-study" },
-    { year: 3, when: "Happening now", kind: "tech", status: "now", title: "Rent Nest", era: "The biggest system I have built", text: "A whole rental business in one place: a website where visitors find an apartment, and a private side for leases, payments, contracts and a calendar that never books the same room twice.", tags: ["PHP", "MySQL", "Full system"], pics: ["assets/projects/rentnest-1.jpg", "assets/projects/rentnest-3.jpg", "assets/projects/rentnest-4.jpg"], link: "projects.html#rent-nest" },
     { year: 3, when: "Happening now", kind: "tech", status: "now", title: "JARVIS", era: "My own assistant. Yes, like the movie. But pink", text: "It already hears “Hey Jarvis”, answers out loud and decides which AI to ask. Next I want it to know my calendar, my mail and my music.", tags: ["Electron", "Voice", "AI"], pics: ["assets/projects/jarvis-1.jpg", "assets/projects/jarvis-3.jpg"], link: "projects.html#jarvis" },
     { year: 3, when: "Next", kind: "both", status: "next", title: "The next scene", era: "Still filming, still building", text: "More videos, more code, and hopefully more people to make them with. Maybe you?", tags: ["To be continued"], pics: [], note: "Save me a seat in the front row.", link: "#credits" },
   ],
@@ -134,16 +134,19 @@ const PROFILE = {
       points: ["Small questions go to Gemini, personal or harder ones go to Claude, and every answer says who replied.", "It always asks me before it uses Claude.", "Only Claude can see the facts about me, and my keys stay in the Mac's Keychain.", "Next: my calendar, my mail and my music."],
       tags: ["Electron", "JavaScript", "Swift", "On-device voice"], lock: "Private code",
       shots: [{ src: "assets/projects/jarvis-1.jpg", caption: "JARVIS at home on my desktop" }, { src: "assets/projects/jarvis-2.jpg", caption: "“I'm listening…”" }, { src: "assets/projects/jarvis-3.jpg", caption: "I asked it what projects I have done" }] },
-    { title: "Rent Nest", type: "Rental system · PHP & MySQL · In progress", wide: true,
-      text: "The biggest thing I have built. Around 30 furnished apartments in Amman were run on paper: who is staying, until when, what was paid. I am moving all of it into one system that I designed, built and tested.",
-      points: ["Visitors walk around a little 3D building, see which apartments are free, switch between JD and USD, and ask for a viewing.", "The owner opens one page in the morning and sees who owes money, who is leaving soon and what is empty.", "Two leases can never overlap, even when one flat is rented room by room.", "It writes the contract as a PDF, and a payment is never deleted, only cancelled with a reason.", "363 automatic tests check the money and the dates for me."],
-      tags: ["PHP", "MySQL", "PDF contracts", "Calendar", "PHPUnit"], lock: "Private code · every name and number here is made up",
-      shots: [{ src: "assets/projects/rentnest-1.jpg", caption: "The website, with the 3D building" }, { src: "assets/projects/rentnest-2.jpg", caption: "The owner's morning page" }, { src: "assets/projects/rentnest-3.jpg", caption: "Four months of bookings on one calendar" }, { src: "assets/projects/rentnest-4.jpg", caption: "One lease: the rent, what is paid, what is left" }, { src: "assets/projects/rentnest-5.jpg", caption: "Who owes money, with a WhatsApp reminder" }, { src: "assets/projects/rentnest-6.jpg", caption: "The month report" }, { src: "assets/projects/rentnest-7.jpg", caption: "Viewing requests from visitors" }] },
     { title: "A birthday website for Raghad", type: "A gift · JavaScript", wide: true, phone: true,
       text: "My friend Raghad Abusharaf turned a year older on December 2, and a card was not enough. So I built a website. It opens with a locked file and a countdown, and when the time comes, everything goes wrong on purpose.",
       points: ["The unlock button runs away from you.", "There is a cake, and you blow the candles out with your real microphone.", "Balloons to pop, a birthday aura to charge, a present to unwrap and a receipt for turning older.", "Every little sound effect is made by the code itself."],
       tags: ["HTML & CSS", "JavaScript", "Web Audio", "Microphone"], lock: "Made for one person, so it stays with Raghad",
       shots: [{ src: "assets/projects/raghad-3.jpg", caption: "Something suspicious is happening…" }, { src: "assets/projects/raghad-1.jpg", caption: "Raghad Abusharaf and me, with the birthday website" }, { src: "assets/projects/raghad-2.jpg", caption: "A cake you can really blow out" }] },
+    { title: "Sama's portfolio", type: "Website for a friend · Architecture",
+      text: "Sama studies architecture, so I made the whole page a drawing sheet. While you scroll, a crane puts up a building floor by floor, until the roof goes on and evening comes. There is even a cat in one of the windows.",
+      tags: ["HTML & CSS", "JavaScript", "Scroll animation"], lock: "Designed and built by Leen Shannak",
+      shots: [{ src: "assets/projects/sama-3.jpg", caption: "Evening, and the building is finished" }, { src: "assets/projects/sama-2.jpg", caption: "Halfway up, with the crane still working" }, { src: "assets/projects/sama-1.jpg", caption: "The first sheet, before anything is built" }] },
+    { title: "Husam's portfolio", type: "Website for a friend · Computer science",
+      text: "Husam studies computer science, so the page is a dark code editor. His code writes itself while you scroll, the tests pass one by one, and little bugs walk across the screen until you squash them.",
+      tags: ["HTML & CSS", "JavaScript", "Scroll animation"], lock: "Designed and built by Leen Shannak",
+      shots: [{ src: "assets/projects/husam-1.jpg", caption: "The first screen" }, { src: "assets/projects/husam-2.jpg", caption: "The code fills in as you scroll" }, { src: "assets/projects/husam-3.jpg", caption: "Husam's years, told as a commit history" }] },
     { title: "Robots", type: "Arduino & ESP32",
       text: "Two so far. A four-wheel robot with ultrasonic sensors that my team built in our STEM course, and a maze robot for the MicroMouse National Contest.",
       tags: ["Arduino Nano", "ESP32", "Sensors", "Soldering"], link: "certificates.html#award-robot", linkText: "The story",
@@ -633,7 +636,7 @@ const PROFILE = {
     ["Starring", "Mini Leen, and everyone in the photos"],
     ["Media & Design", "Leen Shannak"],
     ["Engineering", "Leen Shannak"],
-    ["Special thanks", ["Eng. Muna Saadeh", "Ms. Aqmar Al Shareef", "Bushra"]],
+    ["Special thanks", ["Eng. Muna Saadeh", "Ms. Aqmar Al Shareef", "Bushra Alsoub"]],
     ["Filmed at", "HTU, Jordan"],
   ],
 
@@ -644,8 +647,8 @@ const PROFILE = {
   ],
 };
 
-/* Repos to leave off the GitHub section */
-const HIDE_REPOS = ["userLeen00", "raghad-birthday", "husam-portfolio", "sama-portfolio"];
+/* Repos to leave off the GitHub section: any repo with one of these words in its name */
+const HIDE_REPOS = ["userleen00", "birthday", "portfolio"];
 
 /* Fallback if GitHub can't be reached (fetched 2026-12-04) */
 const REPO_FALLBACK = [
