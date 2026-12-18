@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&family=Caveat:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261216j" />
+  <link rel="stylesheet" href="styles.css?v=20261218a" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%23f2a7c3' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23f2a7c3'/%3E%3C/svg%3E" />
 </head>
 <body>
@@ -27,9 +27,14 @@
         <button type="button" class="gate-mute" id="playMute">Play without sound</button>
       </div>
       <div class="leader" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="70"/><line x1="100" y1="0" x2="100" y2="200"/><line x1="0" y1="100" x2="200" y2="100"/><path class="sweep" d="M100 100 L100 12 A88 88 0 0 1 100 12 Z"/></svg><span id="leaderNum">3</span></div>
+      <div class="shoot" aria-hidden="true">
+        <div class="walker" id="walker"><span class="walk-leen" id="walkLeen"></span></div>
+        <div class="finder"><i></i><i></i><i></i><i></i><b></b></div>
+      </div>
       <p class="intro-presents"><span data-bind="studio">A Leen Shannak Production</span></p>
       <h1 class="intro-title">The Road <em>Ahead</em></h1>
     </div>
+    <div class="shot-flash" aria-hidden="true"></div>
     <button class="intro-skip" id="introSkip" type="button">Skip intro ›</button>
   </div>
 
@@ -368,10 +373,10 @@
     </button>
   </aside>
 
-  <script src="assets/photo-sizes.js?v=20261216j"></script>
-  <script src="content.js?v=20261216j"></script>
-  <script src="core.js?v=20261216j"></script>
-  <script src="sound.js?v=20261216j"></script>
-  <script src="script.js?v=20261216j"></script>
+  <script src="assets/photo-sizes.js?v=20261218a"></script>
+  <script src="content.js?v=20261218a"></script>
+  <script src="core.js?v=20261218a"></script>
+  <script src="sound.js?v=20261218a"></script>
+  <script src="script.js?v=20261218a"></script>
 </body>
 </html>

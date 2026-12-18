@@ -822,3 +822,41 @@ button.tile:focus-visible, .still:focus-visible, .pic:focus-visible, .shot:focus
 /* the quote sits on a foggy morning at HTU */
 .manifesto { background: linear-gradient(to bottom, var(--bg), rgba(14,7,9,.56) 30%, rgba(14,7,9,.56) 70%, var(--bg)), url("assets/stills/campus-fog.jpg") 50% 62% / cover no-repeat; border: 0; padding-block: clamp(140px, 20vw, 280px); }
 .manifesto p { text-shadow: 0 2px 24px rgba(14,7,9,.8); }
+
+/* ---------- the opening: Leen walks in, stops, focuses and takes the photo ---------- */
+.shoot { position: fixed; inset: 0; visibility: hidden; pointer-events: none; }
+.walking .shoot { visibility: visible; }
+.walking .leader { opacity: 0 !important; transition: opacity .12s; }
+.shoot::before { content: ""; position: absolute; left: 50%; bottom: 12vh; width: min(760px, 120vw); height: 58vh; transform: translateX(-50%); background: radial-gradient(ellipse at 50% 70%, rgba(242,167,195,.2), transparent 68%); opacity: 0; transition: opacity 1.8s; }
+.walking .shoot::before { opacity: 1; }
+.walker { --h: min(48vh, 480px); position: absolute; left: 50%; bottom: calc(12vh + 14px); height: var(--h); width: calc(var(--h) * .62); margin-left: calc(var(--h) * -.381); transform: translateX(calc(-50vw - 100%)); }
+.walking .walker { animation: walkin 2.1s cubic-bezier(.3,.28,.62,1) forwards; }
+@keyframes walkin { to { transform: none; } }
+.walk-leen { display: block; height: 100%; transform-origin: 50% 100%; }
+.walk-leen .leg, .walk-leen .arm-l-down, .walk-leen .arm-r-down { transform-origin: 470px 266px; }
+.walk-leen .arm-l-down { transform-origin: 447px 214px; } .walk-leen .arm-r-down { transform-origin: 493px 214px; }
+.walking:not(.standing) .walk-leen { animation: bob .35s ease-in-out infinite; }
+.walking:not(.standing) .walk-leen .leg-l, .walking:not(.standing) .walk-leen .arm-r-down { animation: stride .7s ease-in-out infinite; }
+.walking:not(.standing) .walk-leen .leg-r, .walking:not(.standing) .walk-leen .arm-l-down { animation: stride .7s ease-in-out -.35s infinite; }
+@keyframes stride { 0%, 100% { transform: rotate(17deg); } 50% { transform: rotate(-17deg); } }
+@keyframes bob { 0%, 100% { transform: rotate(1.5deg); } 50% { transform: translateY(-2.2%) rotate(1.5deg); } }
+.focusing .walk-leen { animation: refocus .62s ease-in-out; }
+@keyframes refocus { 0%, 100% { filter: none; } 45% { filter: blur(5px); } }
+.finder { position: absolute; left: 50%; bottom: calc(12vh + 2px); width: min(440px, 80vw); height: calc(min(48vh, 480px) + 34px); transform: translateX(-50%) scale(1.08); opacity: 0; transition: opacity .25s, transform .4s var(--ease); }
+.focusing .finder { opacity: 1; transform: translateX(-50%); } .shot .finder { opacity: 0; transition-duration: .08s; }
+.finder i { position: absolute; left: 0; top: 0; width: 30px; height: 30px; border: solid #fff; border-width: 2px 0 0 2px; }
+.finder i:nth-child(2) { left: auto; right: 0; transform: rotate(90deg); } .finder i:nth-child(3) { left: auto; top: auto; right: 0; bottom: 0; transform: rotate(180deg); } .finder i:nth-child(4) { top: auto; bottom: 0; transform: rotate(-90deg); }
+.finder b { position: absolute; left: 50%; top: 33%; width: 23%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 2px solid #fff; border-radius: 6px; }
+.focusing .finder b { animation: lock .75s steps(1) forwards; }
+@keyframes lock { 0% { border-color: #fff; } 27% { border-color: var(--rose); } 35% { border-color: transparent; } 43%, 100% { border-color: var(--rose); } }
+.shot-flash { position: absolute; inset: 0; z-index: 2; background: #fff; opacity: 0; pointer-events: none; }
+.shot .shot-flash { animation: shotflash .7s ease-out; }
+@keyframes shotflash { 0% { opacity: .9; } 12% { opacity: .9; } 13% { opacity: 0; } 32% { opacity: 0; } 33% { opacity: .22; } 100% { opacity: 0; } }
+.shot .walker { animation: none; transform: none; filter: none; }
+.shot .walk-leen { animation: negative .23s steps(1); }
+@keyframes negative { 0%, 99% { filter: grayscale(1) brightness(1.5) contrast(.8); } 100% { filter: none; } }
+.shot .intro-presents, .shot .intro-title { position: relative; z-index: 1; }
+.intro.rolling .intro-stage { position: static; }
+.intro-presents, .intro-title { position: absolute !important; left: 16px; right: 16px; }
+.intro-presents { top: calc(12vh + 5vh); } .intro-title { top: calc(12vh + 5vh + 34px); font-size: clamp(2.8rem, min(10vw, 13vh), 6.6rem); }
+@media (max-width: 620px) { .intro-skip { bottom: calc(6vh - 18px); } }

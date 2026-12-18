@@ -414,29 +414,39 @@ function startNarrator() {
   document.querySelectorAll("[data-scene]").forEach((el) => sceneIO.observe(el));
 }
 
-/* ---------- opening titles: press play, 3, 2, 1 ---------- */
+/* ---------- opening titles: press play, 3, 2, 1, Leen walks in, stops, and takes your photo ---------- */
 (() => {
-  const intro = $("#intro"), BEAT = 900;
+  const intro = $("#intro"), BEAT = 900, WALK = 3 * BEAT; // the times below match assets/sounds/walkin.mp3
+  const timers = [], at = (ms, fn) => timers.push(setTimeout(fn, ms));
   narrator.classList.add("hidden-start");
-  const finish = () => {
+  const finish = (early) => {
     if (intro.classList.contains("done")) return;
+    timers.forEach(clearTimeout); if (early) Sound.hushIntro();
     intro.classList.add("done"); intro.inert = true; document.body.classList.remove("intro-on");
     store.set("introSeen", "1"); Sound.music();
     setTimeout(startNarrator, 700);
   };
   if (reduceMotion || store.get("introSeen") || location.hash) { intro.classList.add("done"); intro.inert = true; store.set("introSeen", "1"); startNarrator(); return; }
   document.body.classList.add("intro-on");
-  $("#introSkip").addEventListener("click", finish);
-  addEventListener("keydown", (e) => { if (e.key === "Escape") finish(); });
+  const walker = $("#walker"); $("#walkLeen").append($(".leen-svg").cloneNode(true));
+  $("#introSkip").addEventListener("click", () => finish(true));
+  addEventListener("keydown", (e) => { if (e.key === "Escape") finish(true); });
+  let started = false;
   const roll = async (withSound) => {
-    if (intro.classList.contains("rolling")) return;
-    if (withSound) await Sound.countdown(); else Sound.set(false);
+    if (started) return; started = true;
+    if (withSound) await Sound.countdown(WALK / 1000); else Sound.set(false);
+    if (intro.classList.contains("done")) { Sound.hushIntro(); return; }
     intro.classList.add("rolling");
     const num = $("#leaderNum");
-    [3, 2, 1].forEach((n, k) => setTimeout(() => { num.textContent = n; intro.classList.remove("blink"); void intro.offsetWidth; intro.classList.add("blink"); }, k * BEAT));
-    setTimeout(() => intro.classList.add("titles"), 3 * BEAT);
-    setTimeout(() => Sound.music(), 3 * BEAT + 1500);
-    setTimeout(finish, 3 * BEAT + 2700);
+    [3, 2, 1].forEach((n, k) => at(k * BEAT, () => { num.textContent = n; intro.classList.remove("blink"); void intro.offsetWidth; intro.classList.add("blink"); }));
+    at(WALK, () => intro.classList.add("walking"));
+    at(WALK + 2100, () => intro.classList.add("standing"));
+    at(WALK + 2650, () => walker.classList.add("pose-photo"));
+    at(WALK + 2900, () => intro.classList.add("focusing"));
+    at(WALK + 3650, () => { intro.classList.add("shot"); walker.classList.add("flashing"); });
+    at(WALK + 4050, () => intro.classList.add("titles"));
+    at(WALK + 4700, () => Sound.music());
+    at(WALK + 6700, () => finish(false));
   };
   $("#playSound").addEventListener("click", () => roll(true));
   $("#playMute").addEventListener("click", () => roll(false));

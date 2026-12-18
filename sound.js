@@ -36,11 +36,14 @@ const Sound = (() => {
   document.addEventListener("visibilitychange", mix);
   addEventListener("pagehide", () => { if (music) store.set("musicAt", String(music.currentTime)); });
 
+  const intro = []; // the sounds of the opening, so Skip can stop them
+  function hushIntro() { intro.splice(0).forEach((h) => { ramp(h.g, 0, 0.15); h.s.stop(ctx.currentTime + 0.5); }); }
+
   /* ---------- one-shots ---------- */
-  async function hit(name, vol) {
+  async function hit(name, vol, at = 0) {
     if (!on || !ctx) return null;
     const b = await load(name); if (!b) return null;
-    const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; g.gain.value = vol; s.connect(g).connect(ctx.destination); s.start(); return { s, g };
+    const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; g.gain.value = vol; s.connect(g).connect(ctx.destination); s.start(at); return { s, g, t: at || ctx.currentTime };
   }
   // the little tune: four music-box notes, in the same key as the piano
   const E = [329.63, 369.99, 415.3, 493.88, 554.37, 659.26, 739.99, 830.61, 987.77, 1108.73, 1318.51];
@@ -111,7 +114,7 @@ const Sound = (() => {
     else {
       document.querySelectorAll("video").forEach((x) => { if (!x.paused && !x.muted) { x._byUs = true; x.pause(); } });
       if (film && film.g) ramp(film.g, 0, 0.15);
-      if (count) { ramp(count.g, 0, 0.1); count = null; }
+      hushIntro();
     }
     mix(); seen.forEach((_, x) => check(x));
   }
@@ -126,13 +129,20 @@ const Sound = (() => {
     else if (!document.getElementById("intro") || store.get("introSeen")) { wake(); mix(); }
   }
 
-  let count = null;
   return {
     set, tune,
     get on() { return on; },
     shutter: () => hit("shutter", VOL.shutter),
     // the 3, 2, 1. Resolves when the sound really starts, so picture and sound stay together
-    async countdown() { holdMusic = true; set(true); const h = await Promise.race([hit("countdown", 0.8), new Promise((r) => setTimeout(() => r(null), 1500))]); count = h; },
+    // "after" seconds later the walk and the camera click follow on the same clock, so every step lands on its frame
+    async countdown(after) {
+      holdMusic = true; set(true); const ready = load("walkin");
+      const late = new Promise((r) => setTimeout(() => r(null), 2500));
+      await Promise.race([Promise.all([load("countdown"), ready]), late]);
+      const h = await Promise.race([hit("countdown", 0.8), late]); if (!h) return;
+      intro.push(h); hit("walkin", 0.9, h.t + after).then((w) => w && intro.push(w));
+    },
+    hushIntro() { hushIntro(); },
     music() { holdMusic = false; mix(); },
     _state: () => ({ on, ctx: ctx && ctx.state, music: music && !music.paused, gain: musicGain && musicGain.gain.value, film: film && film.g ? film.g.gain.value : 0, tunes: tuneNo }),
   };
